@@ -1,6 +1,7 @@
 import { lazy, Suspense, type ReactNode } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom'
 import { AuthProvider, useAuth } from './lib/auth'
+import { useCloudSync } from './lib/cloudSync'
 import { SettingsProvider } from './state/settings'
 import { LESSON_TOPICS } from './course/lessonTopics'
 import Layout from './components/Layout'
@@ -28,7 +29,8 @@ const EarTraining = lazy(() => import('./pages/EarTraining'))
 
 function Protected({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth()
-  if (loading) return <div className="grid min-h-screen place-items-center text-muted">Loading…</div>
+  const synced = useCloudSync(user)
+  if (loading || !synced) return <div className="grid min-h-screen place-items-center text-muted">Loading…</div>
   if (!user) return <Navigate to="/login" replace />
   return <>{children}</>
 }

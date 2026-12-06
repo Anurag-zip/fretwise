@@ -6,6 +6,7 @@ import Fretboard, { type Dot } from '../components/Fretboard'
 import { audio, playNote, strum } from '../audio/engine'
 import { useAuth } from '../lib/auth'
 import { useSettings } from '../state/settings'
+import { earKey } from '../state/sync'
 import { STANDARD_TUNING } from '../theory/exercises'
 import { STRING_NAMES } from '../theory/licks'
 import { fmt, mod, SHARP_NAMES } from '../theory/notes'
@@ -44,7 +45,7 @@ const ROUND_SECONDS = 60
 
 /** Personal bests per mode, saved for each user. */
 function useBests(uid: string) {
-  const storageKey = `fretwise.ear.${uid}`
+  const storageKey = earKey(uid)
   const [bests, setBests] = useState<Record<string, number>>(() => {
     try {
       return JSON.parse(localStorage.getItem(storageKey) ?? '{}') as Record<string, number>

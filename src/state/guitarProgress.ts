@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
 import type { StepStatus } from '../course/guitarPath'
+import { guitarKey as key } from './sync'
 
 // Guitar Path progress, stored per user in localStorage (same pattern as progress.ts):
 // step status, notes, the last step opened, practice seconds per day and best scores.
@@ -16,7 +17,6 @@ interface Stored {
 }
 
 const EMPTY: Stored = { status: {}, notes: {}, lastStep: null, practice: {}, best: {} }
-const key = (uid: string) => `fretwise.guitar.${uid}`
 
 function load(uid: string): Stored {
   try {

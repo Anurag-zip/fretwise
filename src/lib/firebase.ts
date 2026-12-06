@@ -14,12 +14,16 @@ export const firebaseConfigured = Boolean(config.apiKey && config.authDomain && 
 let app: FirebaseApp | null = null
 let auth: Auth | null = null
 
-export function getFirebaseAuth(): Auth | null {
+export function getFirebaseApp(): FirebaseApp | null {
   if (!firebaseConfigured) return null
-  if (!auth) {
-    app = initializeApp(config)
-    auth = getAuth(app)
-  }
+  app ??= initializeApp(config)
+  return app
+}
+
+export function getFirebaseAuth(): Auth | null {
+  const a = getFirebaseApp()
+  if (!a) return null
+  auth ??= getAuth(a)
   return auth
 }
 
