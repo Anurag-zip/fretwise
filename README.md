@@ -19,6 +19,10 @@ Fretwise is a React + TypeScript web app with Google sign-in. All the music theo
 | **Tuner** | Mic-based YIN pitch detection. 25 tunings (standard, E♭/D/C♯/C/B standard, Drop D/C♯/C/B/A, open D/E/G/A/C, DADGAD, 7- & 8-string, bass) + custom tuning editor, reference tones, A4 calibration. |
 | **Metronome** | Sample-accurate Web Audio scheduler, accents, subdivisions, tap tempo. A mini player stays on every page (Space to start/stop). |
 | **Practice** | Endless exercises in 6 categories (finger warm-ups, strength & independence, legato, scale sequences, speed & shredding, fingerpicking) for 5 levels from Beginner to Expert. Each one shows the notes on the fretboard and in tab with fingering and pick strokes, a start → goal tempo, play-along with count-in and click, step-by-step instructions and the scale or chords it uses. |
+| **Guitar Path** | A 12-stage roadmap (142 steps) from first chords to mastery, with two parallel tracks (fingerstyle & classical, Indian & world music). Every step has a hand-written lesson (numbered steps, common mistakes and fixes, tips), SVG diagrams (chord boxes, fretboards, scale shapes, playable tab with pick strokes, strum patterns in 4/4, 3/4, 6/8, 5/4 and 7/8, rhythm grids, hand positions, guitar anatomy), ready-made exercises with start → goal BPM, a "done when" check, status, notes and weekly practice time. All tabs are original. |
+| **Guitar practice engine** | Six endless modes: one-minute chord changes (with personal bests), strumming, picking, scales, fretboard note quiz and rhythm reading. |
+| **Knowledge Library** | The 243 guitar-specific theory topics (sections AH–AR), each with an automatic diagram and links to the steps that use it. |
+| **Riffs & Solos** | A soloing guide, jam tracks with generated example solos, and a lick library written once in scale degrees and placed in every key and position. |
 | **Music Theory** | The complete syllabus: 48 sections → 116 sub-headings → 1,322 topics, from acoustics and notation to jazz, Indian classical theory and guitar technique. Search and filter by importance, level, guitar relevance and status; a "Next up" suggestion; each topic has a live Wikipedia summary, video search with suggested channels, deeper reading, links into the app tools, a status (Not started / Learning / Done) and personal notes saved per user. 32 hand-written guitar lessons (with videos and practice checklists) appear on their matching topics. |
 
 <p float="left">
@@ -37,10 +41,13 @@ Fretwise is a React + TypeScript web app with Google sign-in. All the music theo
 ```
 src/
   theory/     notes.ts · scales.ts · chords.ts · patterns.ts · tunings.ts · exercises.ts  ← pure music-theory engine (+ tests)
+              guitarPractice.ts (Guitar Path practice engine) · tabSpec.ts (ASCII tab parser) · licks.ts · jam.ts
   audio/      engine.ts (synth) · metronome.ts · pitch.ts (YIN)
   course/     music-theory-syllabus.json · syllabus.ts (types + helpers) · curriculum.ts (32 lessons) · lessonTopics.ts (lesson → topic map)
-  components/ Fretboard · ChordDiagram · Tab · TheoryUI · Layout · Modal · MetronomeControls
-  pages/      Login · Home · Scales · Chords · Practice · Tuner · Metronome · Theory · TheorySection · TheoryTopic
+              guitar-path.json · guitarPath.ts (helpers) · guitar/ (types, content/stage-01…12.ts, autoDiagram.ts, image-credits.ts)
+  components/ Fretboard · ChordDiagram · Tab · TheoryUI · Layout · Modal · MetronomeControls · guitar/ · solos/
+  pages/      Login · Home · Scales · Chords · Practice · Tuner · Metronome · Theory · TheorySection · TheoryTopic · Solos
+              GuitarHome · GuitarStage · GuitarStep · GuitarLibrary · GuitarLibraryTopic · GuitarPractice
 ```
 
 ## Getting started
@@ -65,6 +72,13 @@ Without Firebase keys the login page offers a **local demo account** so you can 
 ### Deploy (Vercel)
 
 Import the GitHub repo at [vercel.com/new](https://vercel.com/new), add the four `VITE_FIREBASE_*` variables under **Environment Variables**, deploy. `vercel.json` already handles client-side routes.
+
+### Adding photos to Guitar Path steps
+
+Step pages can show an optional photo. Put it in `public/guitar/` named after the step id (`GP-012.webp` or `GP-012.jpg`);
+if no file exists, nothing is shown. Use your own photos or images from **Wikimedia Commons** only (never hotlink other
+sites), and record every Commons image in `src/course/guitar/image-credits.ts` (step id, alt text, author, licence,
+Commons file page). The credit appears as the photo's caption. See `public/guitar/README.md`.
 
 ## Roadmap
 
