@@ -22,6 +22,9 @@ const GuitarStep = lazy(() => import('./pages/GuitarStep'))
 const GuitarLibrary = lazy(() => import('./pages/GuitarLibrary'))
 const GuitarLibraryTopic = lazy(() => import('./pages/GuitarLibraryTopic'))
 const GuitarPractice = lazy(() => import('./pages/GuitarPractice'))
+const Circle = lazy(() => import('./pages/Circle'))
+const Progressions = lazy(() => import('./pages/Progressions'))
+const EarTraining = lazy(() => import('./pages/EarTraining'))
 
 function Protected({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth()
@@ -61,6 +64,9 @@ export default function App() {
                 <Route path="solos" element={<Solos />} />
                 <Route path="tuner" element={<Tuner />} />
                 <Route path="metronome" element={<Metronome />} />
+                <Route path="circle" element={<Circle />} />
+                <Route path="progressions" element={<Progressions />} />
+                <Route path="ear" element={<EarTraining />} />
                 <Route path="theory" element={<Theory />} />
                 <Route path="theory/:sectionId" element={<TheorySection />} />
                 <Route path="theory/topic/:topicId" element={<TheoryTopic />} />

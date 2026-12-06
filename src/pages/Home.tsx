@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { BookOpen, Dumbbell, Grid3x3, Guitar, Sparkles, Timer, Waves } from 'lucide-react'
+import { BookOpen, CircleDot, Dumbbell, Ear, Grid3x3, Guitar, ListMusic, Map, Sparkles, Timer, Waves } from 'lucide-react'
 import { useAuth } from '../lib/auth'
 import { useProgress } from '../state/progress'
 import { useSyllabus } from '../state/syllabus'
@@ -9,12 +9,16 @@ import { SCALES } from '../theory/scales'
 import { TUNINGS } from '../theory/tunings'
 
 const TOOLS = [
+  { to: '/guitar', title: 'Guitar Path', icon: Map, text: 'A 142-step roadmap from holding the guitar to improvising, with diagrams, tab and a practice engine for every step.' },
   { to: '/scales', title: 'Scales & modes', icon: Waves, text: `${SCALES.length} scales on a 24-fret neck with box and 3-notes-per-string patterns, triads, playback and fingering guidance.` },
   { to: '/practice', title: 'Practice', icon: Dumbbell, text: 'Finger warm-ups, strength, legato, scales, shredding and fingerpicking: endless exercises from beginner to expert.' },
   { to: '/solos', title: 'Riffs & Solos', icon: Sparkles, text: 'How solos and riffs are designed, what to play over any backing track, and 5,000+ searchable licks with tab.' },
   { to: '/chords', title: 'Chord library', icon: Grid3x3, text: '500+ chords with 2,000+ voicings. Tap ⓘ to see how each chord is built.' },
   { to: '/tuner', title: 'Tuner', icon: Guitar, text: `${TUNINGS.length} tunings — standard, drop, open, 7/8-string, bass — plus custom.` },
-  { to: '/metronome', title: 'Metronome', icon: Timer, text: 'Accents, subdivisions and tap tempo. Keeps playing while you browse.' },
+  { to: '/metronome', title: 'Metronome', icon: Timer, text: 'Accents, subdivisions, tap tempo and a speed trainer that raises the tempo for you. Keeps playing while you browse.' },
+  { to: '/circle', title: 'Circle of fifths', icon: CircleDot, text: 'Every key at a glance: key signatures, relative minors, the chords in each key and the keys next door.' },
+  { to: '/progressions', title: 'Progression builder', icon: ListMusic, text: 'Build a chord progression, hear it loop, see what scales fit, then jam over it. Share it with a link.' },
+  { to: '/ear', title: 'Ear training', icon: Ear, text: 'A fretboard note game plus interval and chord-quality drills, with streaks and personal bests.' },
 ]
 
 const ROUTINE = [

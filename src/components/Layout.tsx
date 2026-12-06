@@ -1,7 +1,7 @@
-import { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { metronome } from '../audio/metronome'
-import { BookOpen, Dumbbell, Grid3x3, Guitar, Home, LogOut, Map, Music2, Sparkles, Timer, Waves } from 'lucide-react'
+import { BookOpen, ChevronDown, CircleDot, Dumbbell, Ear, Grid3x3, Guitar, Home, ListMusic, LogOut, Map, Music2, Sparkles, Timer, Waves } from 'lucide-react'
 import { useAuth } from '../lib/auth'
 import { MetronomeDock } from './MetronomeControls'
 
@@ -12,10 +12,61 @@ const NAV = [
   { to: '/chords', label: 'Chords', icon: Grid3x3 },
   { to: '/practice', label: 'Practice', icon: Dumbbell },
   { to: '/solos', label: 'Riffs & Solos', icon: Sparkles },
-  { to: '/tuner', label: 'Tuner', icon: Guitar },
-  { to: '/metronome', label: 'Metronome', icon: Timer },
   { to: '/theory', label: 'Music Theory', icon: BookOpen },
 ]
+
+/** Smaller tools, grouped under one menu on wide screens. */
+const TOOLS = [
+  { to: '/tuner', label: 'Tuner', icon: Guitar },
+  { to: '/metronome', label: 'Metronome', icon: Timer },
+  { to: '/circle', label: 'Circle of fifths', icon: CircleDot },
+  { to: '/progressions', label: 'Progression builder', icon: ListMusic },
+  { to: '/ear', label: 'Ear training', icon: Ear },
+]
+
+function ToolsMenu() {
+  const [open, setOpen] = useState(false)
+  const { pathname } = useLocation()
+  const ref = useRef<HTMLDivElement>(null)
+  const active = TOOLS.some((t) => pathname.startsWith(t.to))
+  useEffect(() => setOpen(false), [pathname])
+  useEffect(() => {
+    if (!open) return
+    const onDown = (e: PointerEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setOpen(false)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('pointerdown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+  return (
+    <div className="relative" ref={ref}>
+      <button
+        className={`flex items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium transition ${active || open ? 'bg-panel-2 text-amber' : 'text-muted hover:text-cream'}`}
+        aria-haspopup="true"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+      >
+        Tools <ChevronDown size={14} className={`transition ${open ? 'rotate-180' : ''}`} />
+      </button>
+      {open && (
+        <div className="absolute left-0 top-full z-40 mt-2 w-56 rounded-xl border border-line bg-panel p-1.5 shadow-xl">
+          {TOOLS.map(({ to, label, icon: Icon }) => (
+            <NavLink key={to} to={to} className={({ isActive }) => `flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm ${isActive ? 'bg-panel-2 text-amber' : 'text-muted hover:bg-panel-2 hover:text-cream'}`}>
+              <Icon size={15} /> {label}
+            </NavLink>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
 
 export default function Layout() {
   const { user, signOut } = useAuth()
@@ -48,6 +99,7 @@ export default function Layout() {
                 {label}
               </NavLink>
             ))}
+            <ToolsMenu />
           </nav>
           <div className="ml-auto flex items-center gap-3">
             {user?.photoURL ? (
@@ -62,8 +114,8 @@ export default function Layout() {
         </div>
         {/* mobile nav */}
         <nav className="flex gap-1 overflow-x-auto px-3 pb-2 md:hidden">
-          {NAV.map(({ to, label, icon: Icon, end }) => (
-            <NavLink key={to} to={to} end={end} className={({ isActive }) => `flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium ${isActive ? 'bg-panel-2 text-amber' : 'text-muted'}`}>
+          {[...NAV, ...TOOLS].map(({ to, label, icon: Icon, ...rest }) => (
+            <NavLink key={to} to={to} end={'end' in rest} className={({ isActive }) => `flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium ${isActive ? 'bg-panel-2 text-amber' : 'text-muted'}`}>
               <Icon size={14} />
               {label}
             </NavLink>
