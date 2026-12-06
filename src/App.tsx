@@ -16,6 +16,12 @@ const Metronome = lazy(() => import('./pages/Metronome'))
 const Theory = lazy(() => import('./pages/Theory'))
 const TheorySection = lazy(() => import('./pages/TheorySection'))
 const TheoryTopic = lazy(() => import('./pages/TheoryTopic'))
+const GuitarHome = lazy(() => import('./pages/GuitarHome'))
+const GuitarStage = lazy(() => import('./pages/GuitarStage'))
+const GuitarStep = lazy(() => import('./pages/GuitarStep'))
+const GuitarLibrary = lazy(() => import('./pages/GuitarLibrary'))
+const GuitarLibraryTopic = lazy(() => import('./pages/GuitarLibraryTopic'))
+const GuitarPractice = lazy(() => import('./pages/GuitarPractice'))
 
 function Protected({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth()
@@ -58,6 +64,12 @@ export default function App() {
                 <Route path="theory" element={<Theory />} />
                 <Route path="theory/:sectionId" element={<TheorySection />} />
                 <Route path="theory/topic/:topicId" element={<TheoryTopic />} />
+                <Route path="guitar" element={<GuitarHome />} />
+                <Route path="guitar/stage/:n" element={<GuitarStage />} />
+                <Route path="guitar/step/:id" element={<GuitarStep />} />
+                <Route path="guitar/library" element={<GuitarLibrary />} />
+                <Route path="guitar/library/:topicId" element={<GuitarLibraryTopic />} />
+                <Route path="guitar/practice" element={<GuitarPractice />} />
                 <Route path="course" element={<Navigate to="/theory" replace />} />
                 <Route path="course/:id" element={<LegacyLesson />} />
               </Route>

@@ -1,12 +1,13 @@
 import { useEffect } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { metronome } from '../audio/metronome'
-import { BookOpen, Dumbbell, Grid3x3, Guitar, Home, LogOut, Music2, Sparkles, Timer, Waves } from 'lucide-react'
+import { BookOpen, Dumbbell, Grid3x3, Guitar, Home, LogOut, Map, Music2, Sparkles, Timer, Waves } from 'lucide-react'
 import { useAuth } from '../lib/auth'
 import { MetronomeDock } from './MetronomeControls'
 
 const NAV = [
   { to: '/', label: 'Home', icon: Home, end: true },
+  { to: '/guitar', label: 'Guitar', icon: Map },
   { to: '/scales', label: 'Scales', icon: Waves },
   { to: '/chords', label: 'Chords', icon: Grid3x3 },
   { to: '/practice', label: 'Practice', icon: Dumbbell },
