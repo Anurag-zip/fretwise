@@ -268,7 +268,7 @@ describe('practice exercises', () => {
   })
 
   it('open chord shapes contain the right notes', () => {
-    const tones: Record<string, number[]> = { '': [0, 4, 7], m: [0, 3, 7], '7': [0, 4, 7, 10], maj7: [0, 4, 7, 11], m7: [0, 3, 7, 10] }
+    const tones: Record<string, number[]> = { '': [0, 4, 7], m: [0, 3, 7], '7': [0, 4, 7, 10], maj7: [0, 4, 7, 11], m7: [0, 3, 7, 10], sus2: [0, 2, 7], sus4: [0, 5, 7], m7b5: [0, 3, 6, 10] }
     for (const [name, shape] of Object.entries(CHORD_SHAPES)) {
       const [, root, suffix] = /^([A-G][#b]?)(.*)$/.exec(name)!
       const want = new Set(tones[suffix].map((i) => (pcOf(root) + i) % 12))

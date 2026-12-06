@@ -17,6 +17,8 @@ let stopActive: (() => void) | null = null
 interface Props {
   slots: (ExNote | null)[]
   perBeat: number
+  /** Beats per bar (default 4), for bar lines and the click accent. */
+  beatsPerBar?: number
   /** One chord per bar: plays a strummed backing under the phrase when given. */
   backing?: ChordInKey[]
   /** Pitch class → spelled note name, for fretboard labels. */
@@ -27,12 +29,14 @@ interface Props {
   barLabel?: (bar: number) => string | undefined
   /** Smaller controls, no fretboard: for examples inside text. */
   compact?: boolean
+  /** String labels for other tunings (low to high); standard tuning by default. */
+  stringNames?: string[]
 }
 
 type Sound = 'both' | 'guitar' | 'backing'
 
 /** Tab (and optionally the fretboard) of a phrase, with playback at the metronome tempo. */
-export default function PhrasePlayer({ slots, perBeat, backing, names, rootPc, fretboard, barLabel, compact }: Props) {
+export default function PhrasePlayer({ slots, perBeat, beatsPerBar = 4, backing, names, rootPc, fretboard, barLabel, compact, stringNames = STRING_NAMES }: Props) {
   const metro = useMetronome()
   const { settings } = useSettings()
   const [playing, setPlaying] = useState(false)
@@ -55,7 +59,7 @@ export default function PhrasePlayer({ slots, perBeat, backing, names, rootPc, f
     if (playing) return stop()
     stopActive?.()
     metronome.stop()
-    const perBar = perBeat * 4
+    const perBar = perBeat * beatsPerBar
     const seq = lickSequence(slots).map((m) => (sound === 'backing' ? null : m))
     const bars = Math.ceil(slots.length / perBar)
     stopRef.current = playSequence(
@@ -70,14 +74,15 @@ export default function PhrasePlayer({ slots, perBeat, backing, names, rootPc, f
       },
       perBeat,
       {
-        countIn: 4,
+        countIn: beatsPerBar,
+        beatsPerBar,
         click: !backing || sound === 'guitar',
         loop,
         onSchedule:
           backing && sound !== 'guitar'
             ? (i, when) => {
                 if (i % perBeat) return
-                const beat = (i / perBeat) % 4
+                const beat = (i / perBeat) % beatsPerBar
                 const chord = backing[Math.floor(i / perBar) % bars] ?? backing[backing.length - 1]
                 const v = voicing(chord)
                 // bass on 1 and 3, a light strum on every beat
@@ -148,7 +153,7 @@ export default function PhrasePlayer({ slots, perBeat, backing, names, rootPc, f
           </div>
         )}
       </div>
-      <Tab notes={slots} perBeat={perBeat} stringNames={STRING_NAMES} active={step} barLabel={label} onNoteClick={(i) => {
+      <Tab notes={slots} perBeat={perBeat} beatsPerBar={beatsPerBar} stringNames={stringNames} active={step} barLabel={label} onNoteClick={(i) => {
           const n = slots[i]
           if (playing || !n) return
           setStep(i)
