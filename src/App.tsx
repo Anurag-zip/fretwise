@@ -1,23 +1,34 @@
 import { lazy, Suspense, type ReactNode } from 'react'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom'
 import { AuthProvider, useAuth } from './lib/auth'
 import { SettingsProvider } from './state/settings'
+import { LESSON_TOPICS } from './course/lessonTopics'
 import Layout from './components/Layout'
 import Login from './pages/Login'
 import Home from './pages/Home'
 
 const Scales = lazy(() => import('./pages/Scales'))
 const Chords = lazy(() => import('./pages/Chords'))
+const Practice = lazy(() => import('./pages/Practice'))
+const Solos = lazy(() => import('./pages/Solos'))
 const Tuner = lazy(() => import('./pages/Tuner'))
 const Metronome = lazy(() => import('./pages/Metronome'))
-const Course = lazy(() => import('./pages/Course'))
-const Lesson = lazy(() => import('./pages/Lesson'))
+const Theory = lazy(() => import('./pages/Theory'))
+const TheorySection = lazy(() => import('./pages/TheorySection'))
+const TheoryTopic = lazy(() => import('./pages/TheoryTopic'))
 
 function Protected({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth()
   if (loading) return <div className="grid min-h-screen place-items-center text-muted">Loading…</div>
   if (!user) return <Navigate to="/login" replace />
   return <>{children}</>
+}
+
+/** Old /course/:lessonId links land on the syllabus topic that now holds that lesson. */
+function LegacyLesson() {
+  const { id = '' } = useParams()
+  const topic = LESSON_TOPICS[id]
+  return <Navigate to={topic ? `/theory/topic/${topic}` : '/theory'} replace />
 }
 
 const Fallback = () => <div className="py-20 text-center text-muted">Loading…</div>
@@ -40,10 +51,15 @@ export default function App() {
                 <Route index element={<Home />} />
                 <Route path="scales" element={<Scales />} />
                 <Route path="chords" element={<Chords />} />
+                <Route path="practice" element={<Practice />} />
+                <Route path="solos" element={<Solos />} />
                 <Route path="tuner" element={<Tuner />} />
                 <Route path="metronome" element={<Metronome />} />
-                <Route path="course" element={<Course />} />
-                <Route path="course/:id" element={<Lesson />} />
+                <Route path="theory" element={<Theory />} />
+                <Route path="theory/:sectionId" element={<TheorySection />} />
+                <Route path="theory/topic/:topicId" element={<TheoryTopic />} />
+                <Route path="course" element={<Navigate to="/theory" replace />} />
+                <Route path="course/:id" element={<LegacyLesson />} />
               </Route>
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>

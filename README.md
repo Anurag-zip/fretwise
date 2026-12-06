@@ -18,7 +18,8 @@ Fretwise is a React + TypeScript web app with Google sign-in. All the music theo
 | **Chord library** | 529 chords / 2,069 voicings. ⓘ shows the formula, notes, how it's built, what it's used for and every chord tone on the neck. |
 | **Tuner** | Mic-based YIN pitch detection. 25 tunings (standard, E♭/D/C♯/C/B standard, Drop D/C♯/C/B/A, open D/E/G/A/C, DADGAD, 7- & 8-string, bass) + custom tuning editor, reference tones, A4 calibration. |
 | **Metronome** | Sample-accurate Web Audio scheduler, accents, subdivisions, tap tempo. A mini player stays on every page (Space to start/stop). |
-| **Theory course** | 32 lessons in 8 modules (foundations → advanced harmony). Each has a video, live Wikipedia summary, a guitar-focused explanation, practice checklist and links into the tools. Progress is saved per user. |
+| **Practice** | Endless exercises in 6 categories (finger warm-ups, strength & independence, legato, scale sequences, speed & shredding, fingerpicking) for 5 levels from Beginner to Expert. Each one shows the notes on the fretboard and in tab with fingering and pick strokes, a start → goal tempo, play-along with count-in and click, step-by-step instructions and the scale or chords it uses. |
+| **Music Theory** | The complete syllabus: 48 sections → 116 sub-headings → 1,322 topics, from acoustics and notation to jazz, Indian classical theory and guitar technique. Search and filter by importance, level, guitar relevance and status; a "Next up" suggestion; each topic has a live Wikipedia summary, video search with suggested channels, deeper reading, links into the app tools, a status (Not started / Learning / Done) and personal notes saved per user. 32 hand-written guitar lessons (with videos and practice checklists) appear on their matching topics. |
 
 <p float="left">
   <img src="docs/chord-info.png" width="49%" />
@@ -30,16 +31,16 @@ Fretwise is a React + TypeScript web app with Google sign-in. All the music theo
 - **React 19 + TypeScript + Vite**, React Router, Tailwind CSS v4
 - **Firebase Authentication** (Google provider only)
 - **Web Audio API** — synth, metronome scheduler, microphone analysis
-- **Vitest** — tests for spelling, scale integrity, diatonic chords, pattern generation and pitch detection
+- **Vitest** — tests for spelling, scale integrity, diatonic chords, pattern generation, practice exercises, the syllabus data and pitch detection
 - Chord voicings from [`@tombatossals/chords-db`](https://github.com/tombatossals/chords-db) (MIT)
 
 ```
 src/
-  theory/     notes.ts · scales.ts · chords.ts · patterns.ts · tunings.ts  ← pure music-theory engine (+ tests)
+  theory/     notes.ts · scales.ts · chords.ts · patterns.ts · tunings.ts · exercises.ts  ← pure music-theory engine (+ tests)
   audio/      engine.ts (synth) · metronome.ts · pitch.ts (YIN)
-  course/     curriculum.ts  ← all lesson content, easy to edit
-  components/ Fretboard · ChordDiagram · Layout · Modal · MetronomeControls
-  pages/      Login · Home · Scales · Chords · Tuner · Metronome · Course · Lesson
+  course/     music-theory-syllabus.json · syllabus.ts (types + helpers) · curriculum.ts (32 lessons) · lessonTopics.ts (lesson → topic map)
+  components/ Fretboard · ChordDiagram · Tab · TheoryUI · Layout · Modal · MetronomeControls
+  pages/      Login · Home · Scales · Chords · Practice · Tuner · Metronome · Theory · TheorySection · TheoryTopic
 ```
 
 ## Getting started
@@ -67,7 +68,7 @@ Import the GitHub repo at [vercel.com/new](https://vercel.com/new), add the four
 
 ## Roadmap
 
-- [ ] Sync course progress to Firestore (cross-device)
+- [ ] Sync Music Theory progress and notes to Firestore (cross-device)
 - [ ] Circle-of-fifths interactive page
 - [ ] Fretboard note-finding game & interval ear-training quiz
 - [ ] Speed trainer (auto-increase BPM every N bars)

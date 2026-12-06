@@ -1,0 +1,3140 @@
+{
+ "title": "Guitar Path",
+ "source": "Music_Theory_and_Guitar_Complete_Syllabus_v3.xlsx — sheet \"Guitar Path\"",
+ "note": "theoryRefs point at ids in music-theory-syllabus.json: \"AH.1.1\" = one topic, \"F.3\" = a whole sub-heading, \"A\" = a whole section.",
+ "importanceScale": {
+  "3": "Must Know",
+  "2": "Important",
+  "1": "Good to Know",
+  "0": "Not Important (skip for now)"
+ },
+ "stages": [
+  {
+   "id": "stage-1",
+   "number": 1,
+   "title": "First Steps",
+   "timeframe": "Weeks 1–4",
+   "note": null,
+   "parallel": false,
+   "steps": [
+    {
+     "id": "GP-001",
+     "skill": "Know your guitar, strings & picks",
+     "howToPractise": "Name every part out loud; restring one set yourself; try 3 pick thicknesses and keep the one that feels controlled.",
+     "doneWhen": "You can restring and set up your strap/pick without help.",
+     "songs": [],
+     "theoryRefs": [
+      "AH.1.1",
+      "AH.1.2",
+      "AH.1.3",
+      "AH.1.4",
+      "AH.1.5",
+      "AH.1.11",
+      "AH.1.13",
+      "AH.1.10",
+      "AH.2.10",
+      "A.3.1"
+     ],
+     "suggestedTime": "1 week",
+     "video": {
+      "label": "Know your guitar, strings & picks",
+      "url": "https://www.youtube.com/results?search_query=Know+your+guitar%2C+strings+%26+picks+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-002",
+     "skill": "Tune your guitar (tuner, 5th-fret & harmonics)",
+     "howToPractise": "Tune with a clip-on/app every time you pick up the guitar; after week 2 tune by 5th-fret method and check with the tuner.",
+     "doneWhen": "Tuned with a tuner in under 1 min and by ear in under 3 min.",
+     "songs": [],
+     "theoryRefs": [
+      "AH.1.6",
+      "AH.1.7",
+      "AH.1.8",
+      "B.1.9",
+      "A.2.7"
+     ],
+     "suggestedTime": "Daily",
+     "video": {
+      "label": "Tune your guitar (tuner, 5th-fret & har…",
+      "url": "https://www.youtube.com/results?search_query=Tune+your+guitar+%28tuner%2C+5th-fret+%26+harmonics%29+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-003",
+     "skill": "Posture, pick grip & relaxed hands",
+     "howToPractise": "Check posture in a mirror; hold pick between thumb pad and side of index finger; fretting thumb behind the neck; shake out tension every 5 min.",
+     "doneWhen": "You can play 10 min with no wrist, shoulder or thumb pain.",
+     "songs": [],
+     "theoryRefs": [
+      "AH.2.1",
+      "AH.2.2",
+      "AH.2.3",
+      "AH.2.5",
+      "AH.2.6",
+      "AS.1.16"
+     ],
+     "suggestedTime": "1 week",
+     "video": {
+      "label": "Posture, pick grip & relaxed hands",
+      "url": "https://www.youtube.com/results?search_query=Posture%2C+pick+grip+%26+relaxed+hands+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-004",
+     "skill": "Clean notes: the 1-2-3-4 'spider'",
+     "howToPractise": "Frets 1–4 on every string, one finger per fret, press just behind the fret; 60 bpm, one note per click.",
+     "doneWhen": "Every note rings with no buzz at 60 bpm, 3 times in a row.",
+     "songs": [],
+     "theoryRefs": [
+      "AH.2.8",
+      "AM.1.20",
+      "AH.2.4",
+      "AH.2.7",
+      "F.6.9"
+     ],
+     "suggestedTime": "2 weeks",
+     "video": {
+      "label": "Clean notes: the 1-2-3-4 'spider'",
+      "url": "https://www.youtube.com/results?search_query=Clean+notes%3A+the+1-2-3-4+%27spider%27+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-005",
+     "skill": "Read tab & chord diagrams",
+     "howToPractise": "Read 5 tab riffs and 5 chord boxes; write one riff you know as tab.",
+     "doneWhen": "You can play a new easy riff straight from tab.",
+     "songs": [
+      "'Seven Nation Army' riff, 'Smoke on the Water' riff"
+     ],
+     "theoryRefs": [
+      "AQ.1.1",
+      "AQ.1.2",
+      "AQ.1.3",
+      "B.2.18",
+      "D.4.4",
+      "AQ.1.7",
+      "AQ.1.8",
+      "AQ.1.4"
+     ],
+     "suggestedTime": "1 week",
+     "video": {
+      "label": "Read tab & chord diagrams",
+      "url": "https://www.youtube.com/results?search_query=Read+tab+%26+chord+diagrams+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-006",
+     "skill": "Keep time with a metronome",
+     "howToPractise": "Clap & count 1-2-3-4 at 60 bpm; then play the open low E on beats, then on the 'ands'.",
+     "doneWhen": "Stay locked to the click for 2 min at 60, 80 & 100 bpm.",
+     "songs": [],
+     "theoryRefs": [
+      "C.1",
+      "C.2",
+      "C.2.1",
+      "C.4.2",
+      "AE.1.19",
+      "AK.1.16"
+     ],
+     "suggestedTime": "Daily 5 min",
+     "video": {
+      "label": "Keep time with a metronome",
+      "url": "https://www.youtube.com/results?search_query=Keep+time+with+a+metronome+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-007",
+     "skill": "First single-note riffs with down & up strokes",
+     "howToPractise": "Learn 3 riffs on the low strings, all downstrokes first, then alternate down-up.",
+     "doneWhen": "You can play each riff from memory along with the recording.",
+     "songs": [
+      "'Seven Nation Army', 'Smoke on the Water', 'Iron Man'"
+     ],
+     "theoryRefs": [
+      "AL.1.1"
+     ],
+     "suggestedTime": "2 weeks",
+     "video": {
+      "label": "First single-note riffs with down & up…",
+      "url": "https://www.youtube.com/results?search_query=First+single-note+riffs+with+down+%26+up+strokes+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-008",
+     "skill": "Musical alphabet & notes on strings 6 and 5",
+     "howToPractise": "Say each note name while playing frets 0–12 on the E and A strings; natural notes first, then sharps/flats.",
+     "doneWhen": "Find any natural note on strings 6 & 5 in under 3 seconds.",
+     "songs": [],
+     "theoryRefs": [
+      "B.1",
+      "AI.1.2",
+      "AI.1.1",
+      "AI.1.22",
+      "B.1.5"
+     ],
+     "suggestedTime": "2 weeks",
+     "video": {
+      "label": "Musical alphabet & notes on strings 6 a…",
+      "url": "https://www.youtube.com/results?search_query=Musical+alphabet+%26+notes+on+strings+6+and+5+guitar+lesson"
+     },
+     "importance": 3
+    }
+   ]
+  },
+  {
+   "id": "stage-2",
+   "number": 2,
+   "title": "Open Chords, Strumming & First Songs",
+   "timeframe": "Months 1–3",
+   "note": null,
+   "parallel": false,
+   "steps": [
+    {
+     "id": "GP-009",
+     "skill": "First open chords: Em, Am, C, G, D",
+     "howToPractise": "Learn two at a time; build the shape, strum once, then pick each string to check it rings.",
+     "doneWhen": "All 5 chords ring clean with every note audible.",
+     "songs": [
+      "'A Horse with No Name', 'Knockin' on Heaven's Door'"
+     ],
+     "theoryRefs": [
+      "AJ.1.1",
+      "AJ.1.2",
+      "I.1.1",
+      "I.1.2",
+      "I.1.3",
+      "I.1.4"
+     ],
+     "suggestedTime": "3 weeks",
+     "video": {
+      "label": "First open chords: Em, Am, C, G, D",
+      "url": "https://www.youtube.com/results?search_query=First+open+chords%3A+Em%2C+Am%2C+C%2C+G%2C+D+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-010",
+     "skill": "Chord changes ('one-minute changes')",
+     "howToPractise": "Pick a pair (G–C, Em–D…), count clean changes in 60 s, write the score down daily.",
+     "doneWhen": "30+ clean changes per minute for every common pair.",
+     "songs": [
+      "'Knockin' on Heaven's Door', 'Riptide'"
+     ],
+     "theoryRefs": [
+      "AJ.1.7",
+      "AJ.1.8"
+     ],
+     "suggestedTime": "Daily 5 min",
+     "video": {
+      "label": "Chord changes ('one-minute changes')",
+      "url": "https://www.youtube.com/results?search_query=Chord+changes+%28%27one-minute+changes%27%29+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-011",
+     "skill": "More open chords: E, A, Dm, 7ths, sus & add9",
+     "howToPractise": "Add E, A, Dm; then A7, B7, C7, D7, E7, G7; then sus2/sus4 and Cadd9.",
+     "doneWhen": "You can play all 20 common open chords from memory.",
+     "songs": [
+      "'Wonderwall', 'Let It Be'"
+     ],
+     "theoryRefs": [
+      "AJ.1.3",
+      "AJ.1.4",
+      "AJ.1.5",
+      "AJ.1.6",
+      "I.1.7",
+      "J.1.2"
+     ],
+     "suggestedTime": "3 weeks",
+     "video": {
+      "label": "More open chords: E, A, Dm, 7ths, sus &…",
+      "url": "https://www.youtube.com/results?search_query=More+open+chords%3A+E%2C+A%2C+Dm%2C+7ths%2C+sus+%26+add9+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-012",
+     "skill": "Strumming: 8th-note patterns",
+     "howToPractise": "Keep the hand moving down-up constantly; only contact the strings where the pattern says. Start D-D-U-U-D-U.",
+     "doneWhen": "Play the pattern 2 min non-stop at 80 bpm while changing chords.",
+     "songs": [
+      "'Stand By Me', 'Let It Be'"
+     ],
+     "theoryRefs": [
+      "AN.1.1",
+      "AL.1.22",
+      "AN.1.2",
+      "AN.1.5",
+      "C.4.1",
+      "C.4.6"
+     ],
+     "suggestedTime": "4 weeks",
+     "video": {
+      "label": "Strumming: 8th-note patterns",
+      "url": "https://www.youtube.com/results?search_query=Strumming%3A+8th-note+patterns+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-013",
+     "skill": "Accents, muted strums & the 'chuck'",
+     "howToPractise": "Add a percussive muted strum on beats 2 & 4; accent beat 1.",
+     "doneWhen": "Your strumming sounds like it has a snare drum in it.",
+     "songs": [
+      "'Wonderwall', 'Riptide'"
+     ],
+     "theoryRefs": [
+      "AN.1.4",
+      "AN.1.3",
+      "C.4.7",
+      "AM.1.19",
+      "AH.2.9",
+      "AN.1.6",
+      "C.4.8"
+     ],
+     "suggestedTime": "2 weeks",
+     "video": {
+      "label": "Accents, muted strums & the 'chuck'",
+      "url": "https://www.youtube.com/results?search_query=Accents%2C+muted+strums+%26+the+%27chuck%27+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-014",
+     "skill": "Strumming & picking in 3/4 and 6/8",
+     "howToPractise": "Count '1-2-3' and '1-2-3-4-5-6'; strum and arpeggiate in both.",
+     "doneWhen": "You can feel and play waltz (3/4) and 6/8 grooves.",
+     "songs": [
+      "'House of the Rising Sun' (6/8), 'Perfect' – Ed Sheeran (6/8), 'Scarborough Fair' (3/4)"
+     ],
+     "theoryRefs": [
+      "AN.1.5",
+      "C.3"
+     ],
+     "suggestedTime": "2 weeks",
+     "video": {
+      "label": "Strumming & picking in 3/4 and 6/8",
+      "url": "https://www.youtube.com/results?search_query=Strumming+%26+picking+in+3%2F4+and+6%2F8+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-015",
+     "skill": "Indian rhythms on guitar: Keherwa & Dadra",
+     "howToPractise": "Learn the 8-beat Keherwa and 6-beat Dadra strums; play along to film songs with tabla.",
+     "doneWhen": "You can accompany a Bollywood song in Keherwa and one in Dadra.",
+     "songs": [
+      "Any favourite Hindi film song in Keherwa / Dadra"
+     ],
+     "theoryRefs": [
+      "AN.1.15",
+      "AA.3.7",
+      "AA.3.1",
+      "AA.3.2",
+      "AA.3.4",
+      "AA.3.3",
+      "AA.3.6"
+     ],
+     "suggestedTime": "2 weeks",
+     "video": {
+      "label": "Indian rhythms on guitar: Keherwa & Dad…",
+      "url": "https://www.youtube.com/results?search_query=Indian+rhythms+on+guitar%3A+Keherwa+%26+Dadra+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-016",
+     "skill": "Arpeggiated (picked) chords",
+     "howToPractise": "Pick the bass note, then the treble strings one at a time; keep fingers down so notes ring.",
+     "doneWhen": "Pick through a 4-chord song smoothly at 70 bpm.",
+     "songs": [
+      "'House of the Rising Sun', 'Nothing Else Matters' intro, 'Every Breath You Take'"
+     ],
+     "theoryRefs": [
+      "AN.1.12",
+      "D.3.6"
+     ],
+     "suggestedTime": "2 weeks",
+     "video": {
+      "label": "Arpeggiated (picked) chords",
+      "url": "https://www.youtube.com/results?search_query=Arpeggiated+%28picked%29+chords+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-017",
+     "skill": "Capo & moving songs to your key",
+     "howToPractise": "Play the same shapes with the capo on frets 2, 3, 5; find the capo spot that fits your voice.",
+     "doneWhen": "You can pick the right capo position for any song you sing.",
+     "songs": [
+      "'Let It Be' shapes in 3 keys"
+     ],
+     "theoryRefs": [
+      "AH.3.9",
+      "H.2.2",
+      "AU.1.4",
+      "H.2.1",
+      "B.3.6",
+      "H.2.3",
+      "H.2"
+     ],
+     "suggestedTime": "1 week",
+     "video": {
+      "label": "Capo & moving songs to your key",
+      "url": "https://www.youtube.com/results?search_query=Capo+%26+moving+songs+to+your+key+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-018",
+     "skill": "Sing while you play",
+     "howToPractise": "Strum on autopilot first; then hum, then sing. Start with very simple patterns.",
+     "doneWhen": "Sing and play a full song without stopping the strum.",
+     "songs": [
+      "'Knockin' on Heaven's Door', 'Riptide'"
+     ],
+     "theoryRefs": [
+      "AU.1"
+     ],
+     "suggestedTime": "Ongoing",
+     "video": {
+      "label": "Sing while you play",
+      "url": "https://www.youtube.com/results?search_query=Sing+while+you+play+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-019",
+     "skill": "Your first 10 songs",
+     "howToPractise": "Learn 10 songs using only open chords; play them start to finish.",
+     "doneWhen": "10 songs played start-to-finish from memory.",
+     "songs": [
+      "'Let It Be', 'Stand By Me', 'Wonderwall', 'Riptide', 'Knockin' on Heaven's Door', 'Perfect', 'House of the Rising Sun'"
+     ],
+     "theoryRefs": [
+      "AS.1.8",
+      "AS.1.17",
+      "AS.1.18",
+      "AS.1.19",
+      "AS.1.10"
+     ],
+     "suggestedTime": "6 weeks",
+     "video": {
+      "label": "Your first 10 songs",
+      "url": "https://www.youtube.com/results?search_query=Your+first+10+songs+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-020",
+     "skill": "Build a practice routine that sticks",
+     "howToPractise": "Split practice: warm-up, technique, theory, songs, fun. Keep a log; record yourself weekly.",
+     "doneWhen": "30 days of logged practice.",
+     "songs": [],
+     "theoryRefs": [
+      "AS.1",
+      "AS.1.1"
+     ],
+     "suggestedTime": "Daily",
+     "video": {
+      "label": "Build a practice routine that sticks",
+      "url": "https://www.youtube.com/results?search_query=Build+a+practice+routine+that+sticks+guitar+lesson"
+     },
+     "importance": 3
+    }
+   ]
+  },
+  {
+   "id": "stage-3",
+   "number": 3,
+   "title": "Power Chords, Barre Chords & the Fretboard",
+   "timeframe": "Months 3–5",
+   "note": null,
+   "parallel": false,
+   "steps": [
+    {
+     "id": "GP-021",
+     "skill": "Power chords (root on strings 6 and 5)",
+     "howToPractise": "Slide one shape around; mute unused strings with the fretting hand.",
+     "doneWhen": "Switch between any two power chords cleanly at 100 bpm.",
+     "songs": [
+      "'Smells Like Teen Spirit', 'You Really Got Me', 'Smoke on the Water'"
+     ],
+     "theoryRefs": [
+      "AJ.3.1",
+      "I.1.8",
+      "X.1.1",
+      "AM.1.14"
+     ],
+     "suggestedTime": "2 weeks",
+     "video": {
+      "label": "Power chords (root on strings 6 and 5)",
+      "url": "https://www.youtube.com/results?search_query=Power+chords+%28root+on+strings+6+and+5%29+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-022",
+     "skill": "Palm muting & chugging",
+     "howToPractise": "Rest the picking-hand edge on the strings at the bridge; alternate muted and open hits.",
+     "doneWhen": "Even, tight palm-muted 8ths at 120 bpm.",
+     "songs": [
+      "'Basket Case', 'Enter Sandman'"
+     ],
+     "theoryRefs": [
+      "AL.1.9",
+      "AJ.3.5",
+      "AN.1.10"
+     ],
+     "suggestedTime": "2 weeks",
+     "video": {
+      "label": "Palm muting & chugging",
+      "url": "https://www.youtube.com/results?search_query=Palm+muting+%26+chugging+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-023",
+     "skill": "Classic riffs & rock rhythm",
+     "howToPractise": "Learn 5 classic riffs; play along with recordings.",
+     "doneWhen": "5 riffs played with the record.",
+     "songs": [
+      "'Back in Black', 'Sunshine of Your Love', 'Come As You Are'"
+     ],
+     "theoryRefs": [
+      "X.1.2",
+      "S.1.10",
+      "AF.2.11",
+      "T.1.12",
+      "X.1.23",
+      "X.1.24",
+      "AP.1.22",
+      "AP.1.1"
+     ],
+     "suggestedTime": "4 weeks",
+     "video": {
+      "label": "Classic riffs & rock rhythm",
+      "url": "https://www.youtube.com/results?search_query=Classic+riffs+%26+rock+rhythm+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-024",
+     "skill": "Drop D & lower tunings",
+     "howToPractise": "Retune the low E to D; play one-finger power chords; try a half-step-down song.",
+     "doneWhen": "Retune quickly and play a Drop D song.",
+     "songs": [
+      "'Everlong', 'Killing in the Name'"
+     ],
+     "theoryRefs": [
+      "AH.3.1",
+      "AH.3.2"
+     ],
+     "suggestedTime": "1 week",
+     "video": {
+      "label": "Drop D & lower tunings",
+      "url": "https://www.youtube.com/results?search_query=Drop+D+%26+lower+tunings+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-025",
+     "skill": "E-shape barre chords",
+     "howToPractise": "Start with the index barre alone, then add fingers; move major/minor/7/m7 shapes up the neck.",
+     "doneWhen": "Clean F major barre held for 10 s; move it to any root on string 6.",
+     "songs": [
+      "'Creep'"
+     ],
+     "theoryRefs": [
+      "AJ.2.1",
+      "AJ.2.5"
+     ],
+     "suggestedTime": "4 weeks",
+     "video": {
+      "label": "E-shape barre chords",
+      "url": "https://www.youtube.com/results?search_query=E-shape+barre+chords+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-026",
+     "skill": "A-shape barre chords & moveable shapes",
+     "howToPractise": "Add root-5 barres; combine E- and A-shape to play any chord in one area of the neck.",
+     "doneWhen": "Play any major/minor chord in 2 places on the neck.",
+     "songs": [
+      "'Hotel California'"
+     ],
+     "theoryRefs": [
+      "AJ.2.2",
+      "AJ.2.4",
+      "AI.1.20"
+     ],
+     "suggestedTime": "3 weeks",
+     "video": {
+      "label": "A-shape barre chords & moveable shapes",
+      "url": "https://www.youtube.com/results?search_query=A-shape+barre+chords+%26+moveable+shapes+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-027",
+     "skill": "Octaves & every note on every string",
+     "howToPractise": "Use octave shapes to find notes on strings 4–1; quiz yourself daily with an app.",
+     "doneWhen": "Name any note on any string in under 3 seconds.",
+     "songs": [],
+     "theoryRefs": [
+      "AI.1.4",
+      "AI.1.3",
+      "AI.1.5",
+      "AI.1.8",
+      "B.4.4",
+      "AI.1.22"
+     ],
+     "suggestedTime": "4 weeks",
+     "video": {
+      "label": "Octaves & every note on every string",
+      "url": "https://www.youtube.com/results?search_query=Octaves+%26+every+note+on+every+string+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-028",
+     "skill": "Intervals on the fretboard",
+     "howToPractise": "Learn the shape for every interval from a root on strings 6, 5, 4; play then sing each one.",
+     "doneWhen": "Play & name any interval above any note.",
+     "songs": [],
+     "theoryRefs": [
+      "E.1",
+      "E.2",
+      "AI.1.6",
+      "AI.1.7"
+     ],
+     "suggestedTime": "3 weeks",
+     "video": {
+      "label": "Intervals on the fretboard",
+      "url": "https://www.youtube.com/results?search_query=Intervals+on+the+fretboard+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-029",
+     "skill": "Hammer-ons, pull-offs & slides",
+     "howToPractise": "Hammer-on/pull-off drills on each string; slides between two notes in time.",
+     "doneWhen": "Even legato notes at 80 bpm; slides land in tune.",
+     "songs": [
+      "'Wish You Were Here' intro"
+     ],
+     "theoryRefs": [
+      "AM.1.1",
+      "AM.1.2",
+      "AA.6.3",
+      "AM.1.5"
+     ],
+     "suggestedTime": "3 weeks",
+     "video": {
+      "label": "Hammer-ons, pull-offs & slides",
+      "url": "https://www.youtube.com/results?search_query=Hammer-ons%2C+pull-offs+%26+slides+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-030",
+     "skill": "Rhythm reading: 16ths, dots, ties & rests",
+     "howToPractise": "Read and clap 8 bars a day; play them on one string.",
+     "doneWhen": "Read any 16th-note rhythm at 70 bpm.",
+     "songs": [],
+     "theoryRefs": [
+      "C.1.4",
+      "C.1.5",
+      "C.1.3",
+      "B.2.25",
+      "B.2.26",
+      "C.1.1",
+      "C.1.2",
+      "C.4.4",
+      "C.4.3",
+      "C.4.26"
+     ],
+     "suggestedTime": "3 weeks",
+     "video": {
+      "label": "Rhythm reading: 16ths, dots, ties & res…",
+      "url": "https://www.youtube.com/results?search_query=Rhythm+reading%3A+16ths%2C+dots%2C+ties+%26+rests+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-031",
+     "skill": "Hear the physics: harmonics, sustain & tone",
+     "howToPractise": "Play natural harmonics at frets 12, 7, 5; compare picking near the bridge vs neck; hear 'beats' between two slightly out-of-tune strings.",
+     "doneWhen": "Find harmonics at 12/7/5/4 on every string.",
+     "songs": [],
+     "theoryRefs": [
+      "A.1",
+      "A.2",
+      "A.3",
+      "A.4",
+      "A.5",
+      "AM.1.12",
+      "AI.1.21"
+     ],
+     "suggestedTime": "1 week",
+     "video": {
+      "label": "Hear the physics: harmonics, sustain &…",
+      "url": "https://www.youtube.com/results?search_query=Hear+the+physics%3A+harmonics%2C+sustain+%26+tone+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-032",
+     "skill": "Pickups, amp & basic tone",
+     "howToPractise": "Try every pickup position; set amp EQ flat then adjust; compare clean, crunch & distortion.",
+     "doneWhen": "You can dial in a clean, a crunch and a lead tone.",
+     "songs": [],
+     "theoryRefs": [
+      "AR.1.1",
+      "AR.1.2",
+      "AR.1.3",
+      "AR.1.4",
+      "AR.1.5",
+      "AR.1.15"
+     ],
+     "suggestedTime": "1 week",
+     "video": {
+      "label": "Pickups, amp & basic tone",
+      "url": "https://www.youtube.com/results?search_query=Pickups%2C+amp+%26+basic+tone+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-033",
+     "skill": "Ear training 1: intervals & chord quality",
+     "howToPractise": "10 min a day with an ear-training app; sing intervals from songs you know.",
+     "doneWhen": "90% correct on intervals and major/minor/dim/aug chords.",
+     "songs": [],
+     "theoryRefs": [
+      "AE.1.1",
+      "AE.1.2",
+      "AE.1.3",
+      "AE.1.17",
+      "A.4.5",
+      "E.2.1",
+      "AE.1.20"
+     ],
+     "suggestedTime": "Daily 10 min",
+     "video": {
+      "label": "Ear training 1: intervals & chord quali…",
+      "url": "https://www.youtube.com/results?search_query=Ear+training+1%3A+intervals+%26+chord+quality+guitar+lesson"
+     },
+     "importance": 3
+    }
+   ]
+  },
+  {
+   "id": "stage-4",
+   "number": 4,
+   "title": "Lead Guitar Foundations: Pentatonic & Blues",
+   "timeframe": "Months 5–8",
+   "note": null,
+   "parallel": false,
+   "steps": [
+    {
+     "id": "GP-034",
+     "skill": "Minor pentatonic box 1",
+     "howToPractise": "Learn box 1 in A (5th fret); play up/down with alternate picking; improvise over an A-minor backing track.",
+     "doneWhen": "Box 1 at 100 bpm 8ths; a 1-minute solo over a backing track.",
+     "songs": [
+      "'Layla' riff (D minor pentatonic)"
+     ],
+     "theoryRefs": [
+      "AK.1.1",
+      "F.3.2",
+      "F.1.1",
+      "AG.1.2"
+     ],
+     "suggestedTime": "3 weeks",
+     "video": {
+      "label": "Minor pentatonic box 1",
+      "url": "https://www.youtube.com/results?search_query=Minor+pentatonic+box+1+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-035",
+     "skill": "String bending in tune",
+     "howToPractise": "Bend half & whole steps on the G and B strings, checking pitch against the fretted target note or a tuner.",
+     "doneWhen": "9 out of 10 bends hit pitch.",
+     "songs": [],
+     "theoryRefs": [
+      "AM.1.6",
+      "AM.1.7",
+      "AM.1.8"
+     ],
+     "suggestedTime": "4 weeks",
+     "video": {
+      "label": "String bending in tune",
+      "url": "https://www.youtube.com/results?search_query=String+bending+in+tune+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-036",
+     "skill": "Vibrato",
+     "howToPractise": "Slow, wide, even vibrato after a bend and on fretted notes; then try wrist vs finger vibrato.",
+     "doneWhen": "Even vibrato in rhythm (8ths, then triplets).",
+     "songs": [],
+     "theoryRefs": [
+      "AM.1.10",
+      "D.3.4"
+     ],
+     "suggestedTime": "Ongoing",
+     "video": {
+      "label": "Vibrato",
+      "url": "https://www.youtube.com/results?search_query=Vibrato+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-037",
+     "skill": "12-bar blues & shuffle rhythm",
+     "howToPractise": "Play the 12-bar form in E and A with the shuffle (boogie) pattern.",
+     "doneWhen": "Play 3 choruses of a shuffle 12-bar without losing your place.",
+     "songs": [
+      "'Pride and Joy' (rhythm), 'Johnny B. Goode'"
+     ],
+     "theoryRefs": [
+      "W.1",
+      "M.2.6",
+      "T.3.3",
+      "W.1.2",
+      "W.1.9",
+      "AN.1.9",
+      "C.4.5",
+      "W.1.14"
+     ],
+     "suggestedTime": "3 weeks",
+     "video": {
+      "label": "12-bar blues & shuffle rhythm",
+      "url": "https://www.youtube.com/results?search_query=12-bar+blues+%26+shuffle+rhythm+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-038",
+     "skill": "Blues soloing: blues scale & blue notes",
+     "howToPractise": "Add the ♭5 to box 1; use call-and-response with the 12-bar changes.",
+     "doneWhen": "A 3-chorus blues solo with bends, vibrato & a turnaround.",
+     "songs": [
+      "'The Thrill Is Gone', 'Red House'"
+     ],
+     "theoryRefs": [
+      "AK.1.3",
+      "F.3.3",
+      "W.1.4",
+      "W.1.15",
+      "W.1.13",
+      "AP.1.2"
+     ],
+     "suggestedTime": "4 weeks",
+     "video": {
+      "label": "Blues soloing: blues scale & blue notes",
+      "url": "https://www.youtube.com/results?search_query=Blues+soloing%3A+blues+scale+%26+blue+notes+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-039",
+     "skill": "Connect all 5 pentatonic boxes",
+     "howToPractise": "Learn boxes 2–5; slide between boxes; play one lick in all 5 positions.",
+     "doneWhen": "Play A minor pentatonic across the whole neck.",
+     "songs": [
+      "'Stairway to Heaven' solo"
+     ],
+     "theoryRefs": [
+      "AK.1.4",
+      "AK.1.15"
+     ],
+     "suggestedTime": "4 weeks",
+     "video": {
+      "label": "Connect all 5 pentatonic boxes",
+      "url": "https://www.youtube.com/results?search_query=Connect+all+5+pentatonic+boxes+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-040",
+     "skill": "Major pentatonic & mixing major/minor",
+     "howToPractise": "Major pentatonic = minor pentatonic 3 frets lower; mix both over a blues.",
+     "doneWhen": "Switch major/minor pentatonic on purpose over a 12-bar.",
+     "songs": [
+      "'Johnny B. Goode', 'Sweet Home Alabama' solos"
+     ],
+     "theoryRefs": [
+      "AK.1.2",
+      "F.3.1",
+      "W.1.5",
+      "F.3.4",
+      "F.3.12"
+     ],
+     "suggestedTime": "3 weeks",
+     "video": {
+      "label": "Major pentatonic & mixing major/minor",
+      "url": "https://www.youtube.com/results?search_query=Major+pentatonic+%26+mixing+major%2Fminor+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-041",
+     "skill": "Phrasing: space, rhythm & call-and-response",
+     "howToPractise": "Solo with only 3 notes; leave gaps; answer each phrase.",
+     "doneWhen": "Record a solo that 'speaks' in phrases.",
+     "songs": [],
+     "theoryRefs": [
+      "AG.1.6",
+      "AG.1.5",
+      "AG.1.8",
+      "AG.1.16",
+      "AG.1.1",
+      "AG.1.11",
+      "AG.1.10"
+     ],
+     "suggestedTime": "Ongoing",
+     "video": {
+      "label": "Phrasing: space, rhythm & call-and-resp…",
+      "url": "https://www.youtube.com/results?search_query=Phrasing%3A+space%2C+rhythm+%26+call-and-response+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-042",
+     "skill": "Learn 3 full solos",
+     "howToPractise": "Learn by ear (with tab as backup); copy bends, vibrato and timing exactly.",
+     "doneWhen": "Play 3 classic solos with the recording.",
+     "songs": [
+      "'Comfortably Numb' (2nd solo), 'Stairway to Heaven', 'Hotel California' outro"
+     ],
+     "theoryRefs": [
+      "AE.1.12",
+      "AD.1.12",
+      "AG.1.17",
+      "V.2.10"
+     ],
+     "suggestedTime": "8 weeks",
+     "video": {
+      "label": "Learn 3 full solos",
+      "url": "https://www.youtube.com/results?search_query=Learn+3+full+solos+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-043",
+     "skill": "Double stops & Chuck Berry licks",
+     "howToPractise": "Bend-and-hold double stops on strings 2–3; play 3rds and 6ths.",
+     "doneWhen": "Play a Chuck Berry-style intro.",
+     "songs": [
+      "'Johnny B. Goode' intro"
+     ],
+     "theoryRefs": [
+      "AJ.3.4"
+     ],
+     "suggestedTime": "2 weeks",
+     "video": {
+      "label": "Double stops & Chuck Berry licks",
+      "url": "https://www.youtube.com/results?search_query=Double+stops+%26+Chuck+Berry+licks+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-044",
+     "skill": "Trills, rakes & pentatonic legato",
+     "howToPractise": "Trills for 10 s per finger pair; rake into bends; hammer/pull pentatonic runs.",
+     "doneWhen": "Smooth legato runs in box 1.",
+     "songs": [],
+     "theoryRefs": [
+      "AM.1.4",
+      "AM.1.15",
+      "AM.1.3"
+     ],
+     "suggestedTime": "3 weeks",
+     "video": {
+      "label": "Trills, rakes & pentatonic legato",
+      "url": "https://www.youtube.com/results?search_query=Trills%2C+rakes+%26+pentatonic+legato+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-045",
+     "skill": "Ear training 2: transcribe riffs & bass lines",
+     "howToPractise": "Transcribe one short riff per week; sing then find.",
+     "doneWhen": "4 riffs transcribed without tab.",
+     "songs": [],
+     "theoryRefs": [
+      "AE.1.11",
+      "AE.1.6",
+      "AE.1.10",
+      "AE.1.7",
+      "AS.1.9",
+      "AD.1.10",
+      "AE.1.9"
+     ],
+     "suggestedTime": "Weekly",
+     "video": {
+      "label": "Ear training 2: transcribe riffs & bass…",
+      "url": "https://www.youtube.com/results?search_query=Ear+training+2%3A+transcribe+riffs+%26+bass+lines+guitar+lesson"
+     },
+     "importance": 3
+    }
+   ]
+  },
+  {
+   "id": "stage-5",
+   "number": 5,
+   "title": "Theory on the Guitar: Scales, Keys & Progressions",
+   "timeframe": "Months 8–12",
+   "note": null,
+   "parallel": false,
+   "steps": [
+    {
+     "id": "GP-046",
+     "skill": "Major scale & its formula",
+     "howToPractise": "Learn one 2-octave major-scale shape; play it in 5 keys; sing it in do-re-mi or sargam.",
+     "doneWhen": "Spell & play any major scale.",
+     "songs": [
+      "Play 'Happy Birthday' by ear in G"
+     ],
+     "theoryRefs": [
+      "F.2.1",
+      "F.1",
+      "B.1.5"
+     ],
+     "suggestedTime": "3 weeks",
+     "video": {
+      "label": "Major scale & its formula",
+      "url": "https://www.youtube.com/results?search_query=Major+scale+%26+its+formula+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-047",
+     "skill": "Keys, key signatures & the circle of fifths",
+     "howToPractise": "Walk the circle of fifths on the fretboard (each key's root, scale & I-IV-V).",
+     "doneWhen": "Name the key signature and I-IV-V of any key.",
+     "songs": [],
+     "theoryRefs": [
+      "H.1"
+     ],
+     "suggestedTime": "3 weeks",
+     "video": {
+      "label": "Keys, key signatures & the circle of fi…",
+      "url": "https://www.youtube.com/results?search_query=Keys%2C+key+signatures+%26+the+circle+of+fifths+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-048",
+     "skill": "Diatonic chords from the scale",
+     "howToPractise": "Harmonize the major scale as triads on strings 5-4-3 and 4-3-2; say the Roman numerals out loud.",
+     "doneWhen": "Play I ii iii IV V vi vii° in 3 keys.",
+     "songs": [],
+     "theoryRefs": [
+      "I.2.1",
+      "I.2.4",
+      "I.2.5",
+      "I.2.6",
+      "F.6.7",
+      "I.1.9",
+      "AK.1.18",
+      "AK.1.17",
+      "I.1.14",
+      "I.2.7",
+      "V.2.9"
+     ],
+     "suggestedTime": "3 weeks",
+     "video": {
+      "label": "Diatonic chords from the scale",
+      "url": "https://www.youtube.com/results?search_query=Diatonic+chords+from+the+scale+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-049",
+     "skill": "Roman numerals & the Nashville Number System",
+     "howToPractise": "Write 10 favourite songs as numbers; play each in 3 keys.",
+     "doneWhen": "Transpose any song chart instantly.",
+     "songs": [],
+     "theoryRefs": [
+      "I.2.3",
+      "AD.1.1",
+      "K.1.5",
+      "K.1",
+      "AQ.1.10",
+      "B.2.16",
+      "B.2.17",
+      "AQ.1.5"
+     ],
+     "suggestedTime": "3 weeks",
+     "video": {
+      "label": "Roman numerals & the Nashville Number S…",
+      "url": "https://www.youtube.com/results?search_query=Roman+numerals+%26+the+Nashville+Number+System+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-050",
+     "skill": "Harmonic function & cadences",
+     "howToPractise": "Hear tonic/predominant/dominant; end phrases with V–I, IV–I and V–vi.",
+     "doneWhen": "Recognise the main cadences by ear.",
+     "songs": [],
+     "theoryRefs": [
+      "L.1",
+      "M.1",
+      "L.1.5",
+      "L.1.6"
+     ],
+     "suggestedTime": "3 weeks",
+     "video": {
+      "label": "Harmonic function & cadences",
+      "url": "https://www.youtube.com/results?search_query=Harmonic+function+%26+cadences+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-051",
+     "skill": "Common progressions in every key",
+     "howToPractise": "Play I–V–vi–IV, I–vi–IV–V, ii–V–I, 12-bar & the Andalusian progression in 5 keys.",
+     "doneWhen": "Play each progression in any key without notes.",
+     "songs": [
+      "'Let It Be', 'Stand By Me', 'Hit the Road Jack', 'Autumn Leaves'"
+     ],
+     "theoryRefs": [
+      "M.2"
+     ],
+     "suggestedTime": "4 weeks",
+     "video": {
+      "label": "Common progressions in every key",
+      "url": "https://www.youtube.com/results?search_query=Common+progressions+in+every+key+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-052",
+     "skill": "Natural minor & relative keys",
+     "howToPractise": "Play A minor and C major shapes side by side; hear the difference over drones.",
+     "doneWhen": "Find the relative minor/major of any key.",
+     "songs": [
+      "'Hit the Road Jack'"
+     ],
+     "theoryRefs": [
+      "F.2.2",
+      "F.2.5",
+      "F.2.6",
+      "AK.1.6",
+      "H.1.7",
+      "H.1.8"
+     ],
+     "suggestedTime": "2 weeks",
+     "video": {
+      "label": "Natural minor & relative keys",
+      "url": "https://www.youtube.com/results?search_query=Natural+minor+%26+relative+keys+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-053",
+     "skill": "Harmonic & melodic minor",
+     "howToPractise": "Play both in A; hear the raised 7th create V–i.",
+     "doneWhen": "Use harmonic minor over a V7–i cadence.",
+     "songs": [
+      "'Hava Nagila' (Phrygian dominant)"
+     ],
+     "theoryRefs": [
+      "F.2.3",
+      "F.2.4",
+      "AK.1.7",
+      "AK.1.8",
+      "L.2",
+      "I.2.8",
+      "I.2.9",
+      "I.2.2"
+     ],
+     "suggestedTime": "3 weeks",
+     "video": {
+      "label": "Harmonic & melodic minor",
+      "url": "https://www.youtube.com/results?search_query=Harmonic+%26+melodic+minor+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-054",
+     "skill": "Seventh chords on guitar",
+     "howToPractise": "Learn maj7, 7, m7, m7♭5 shapes with roots on strings 6, 5 and 4.",
+     "doneWhen": "Play every diatonic 7th chord in a key.",
+     "songs": [
+      "'Fly Me to the Moon', 'Autumn Leaves'"
+     ],
+     "theoryRefs": [
+      "J.1",
+      "AJ.4.2",
+      "J.1.12"
+     ],
+     "suggestedTime": "4 weeks",
+     "video": {
+      "label": "Seventh chords on guitar",
+      "url": "https://www.youtube.com/results?search_query=Seventh+chords+on+guitar+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-055",
+     "skill": "Triads & inversions across the neck",
+     "howToPractise": "Play C, F, G triads in every inversion on each string set.",
+     "doneWhen": "Play any triad in 3 inversions on the top 3 strings.",
+     "songs": [],
+     "theoryRefs": [
+      "AI.1.15",
+      "AI.1.16",
+      "AJ.4.1",
+      "I.1.10",
+      "I.1.11",
+      "I.1.16",
+      "I.1.7",
+      "I.1.5",
+      "I.1.6",
+      "AJ.4.10",
+      "AJ.4.11",
+      "AJ.4.15"
+     ],
+     "suggestedTime": "4 weeks",
+     "video": {
+      "label": "Triads & inversions across the neck",
+      "url": "https://www.youtube.com/results?search_query=Triads+%26+inversions+across+the+neck+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-056",
+     "skill": "Sus, add, 6 & 9 chords",
+     "howToPractise": "Swap plain chords for sus/add/6/9 versions in songs you know.",
+     "doneWhen": "Recolour a song with 3 new chord types.",
+     "songs": [
+      "'Every Breath You Take'"
+     ],
+     "theoryRefs": [
+      "J.2",
+      "J.3.1",
+      "K.1.10",
+      "K.1.2",
+      "K.1.1"
+     ],
+     "suggestedTime": "2 weeks",
+     "video": {
+      "label": "Sus, add, 6 & 9 chords",
+      "url": "https://www.youtube.com/results?search_query=Sus%2C+add%2C+6+%26+9+chords+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-057",
+     "skill": "Song form & full song analysis",
+     "howToPractise": "Map 5 songs into sections (verse, chorus, bridge) with their progressions.",
+     "doneWhen": "Write a one-page breakdown of a song you love.",
+     "songs": [],
+     "theoryRefs": [
+      "T.1",
+      "T.3",
+      "AD.1.15",
+      "AD.1.11",
+      "M.2.23",
+      "H.1.18"
+     ],
+     "suggestedTime": "3 weeks",
+     "video": {
+      "label": "Song form & full song analysis",
+      "url": "https://www.youtube.com/results?search_query=Song+form+%26+full+song+analysis+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-058",
+     "skill": "Melody by ear & phrase structure",
+     "howToPractise": "Play melodies you can sing (nursery, film songs) by ear in 2 keys.",
+     "doneWhen": "Play 5 melodies by ear.",
+     "songs": [],
+     "theoryRefs": [
+      "S.1",
+      "S.2"
+     ],
+     "suggestedTime": "Ongoing",
+     "video": {
+      "label": "Melody by ear & phrase structure",
+      "url": "https://www.youtube.com/results?search_query=Melody+by+ear+%26+phrase+structure+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-059",
+     "skill": "Write your first song",
+     "howToPractise": "Choose a progression, write a riff or melody, structure it verse–chorus.",
+     "doneWhen": "One finished, recorded song.",
+     "songs": [],
+     "theoryRefs": [
+      "AF.1",
+      "AF.2.11",
+      "AF.2.4",
+      "AF.2.5"
+     ],
+     "suggestedTime": "4 weeks",
+     "video": {
+      "label": "Write your first song",
+      "url": "https://www.youtube.com/results?search_query=Write+your+first+song+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-060",
+     "skill": "Secondary dominants & borrowed chords",
+     "howToPractise": "Add V/V, V/vi and the minor iv to songs; hear the colour.",
+     "doneWhen": "Spot one secondary dominant & one borrowed chord by ear.",
+     "songs": [
+      "'Something' (Beatles), 'Creep'"
+     ],
+     "theoryRefs": [
+      "Q.1",
+      "Q.2",
+      "L.1.18",
+      "L.1.19"
+     ],
+     "suggestedTime": "4 weeks",
+     "video": {
+      "label": "Secondary dominants & borrowed chords",
+      "url": "https://www.youtube.com/results?search_query=Secondary+dominants+%26+borrowed+chords+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-061",
+     "skill": "Key changes",
+     "howToPractise": "Play a song, then repeat the last chorus up a half/whole step; try a pivot-chord change.",
+     "doneWhen": "Modulate smoothly in your own song.",
+     "songs": [
+      "'Love on Top' (Beyoncé)"
+     ],
+     "theoryRefs": [
+      "R.1"
+     ],
+     "suggestedTime": "2 weeks",
+     "video": {
+      "label": "Key changes",
+      "url": "https://www.youtube.com/results?search_query=Key+changes+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-062",
+     "skill": "Dynamics, articulation & expression",
+     "howToPractise": "Play one song very soft, then very loud; add staccato/legato and accents.",
+     "doneWhen": "A recording with clear dynamic shape.",
+     "songs": [],
+     "theoryRefs": [
+      "D.1",
+      "D.2",
+      "D.3",
+      "D.4",
+      "AN.1.17"
+     ],
+     "suggestedTime": "Ongoing",
+     "video": {
+      "label": "Dynamics, articulation & expression",
+      "url": "https://www.youtube.com/results?search_query=Dynamics%2C+articulation+%26+expression+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-063",
+     "skill": "Non-chord tones in solos",
+     "howToPractise": "Use passing tones, neighbours and bends as appoggiaturas over chords.",
+     "doneWhen": "A solo using passing & neighbour tones on purpose.",
+     "songs": [],
+     "theoryRefs": [
+      "P.1"
+     ],
+     "suggestedTime": "2 weeks",
+     "video": {
+      "label": "Non-chord tones in solos",
+      "url": "https://www.youtube.com/results?search_query=Non-chord+tones+in+solos+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-064",
+     "skill": "Funk rhythm: 16th scratch & ghost notes",
+     "howToPractise": "Keep 16ths moving; mute most hits; land chord stabs on accents.",
+     "doneWhen": "Tight funk groove at 100 bpm for 2 min.",
+     "songs": [
+      "'Get Lucky', 'Play That Funky Music'"
+     ],
+     "theoryRefs": [
+      "AN.1.7",
+      "C.4.14",
+      "X.1.12",
+      "AP.1.5"
+     ],
+     "suggestedTime": "4 weeks",
+     "video": {
+      "label": "Funk rhythm: 16th scratch & ghost notes",
+      "url": "https://www.youtube.com/results?search_query=Funk+rhythm%3A+16th+scratch+%26+ghost+notes+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-065",
+     "skill": "Reggae & ska skank",
+     "howToPractise": "Short off-beat chord chops on 2 & 4 (reggae) or every off-beat (ska).",
+     "doneWhen": "Play a reggae groove with the recording.",
+     "songs": [
+      "'Three Little Birds'"
+     ],
+     "theoryRefs": [
+      "AN.1.8",
+      "X.1.16",
+      "AP.1.16"
+     ],
+     "suggestedTime": "1 week",
+     "video": {
+      "label": "Reggae & ska skank",
+      "url": "https://www.youtube.com/results?search_query=Reggae+%26+ska+skank+guitar+lesson"
+     },
+     "importance": 2
+    }
+   ]
+  },
+  {
+   "id": "stage-6",
+   "number": 6,
+   "title": "Fretboard Mastery: CAGED, 3NPS, Modes & Arpeggios",
+   "timeframe": "Months 12–18",
+   "note": null,
+   "parallel": false,
+   "steps": [
+    {
+     "id": "GP-066",
+     "skill": "CAGED chord shapes across the neck",
+     "howToPractise": "Play C, A, G, E, D shapes of one chord up the neck; then for every major/minor chord.",
+     "doneWhen": "Play any chord in all 5 CAGED shapes.",
+     "songs": [],
+     "theoryRefs": [
+      "AI.1.9",
+      "AI.1.10",
+      "AJ.2.3"
+     ],
+     "suggestedTime": "4 weeks",
+     "video": {
+      "label": "CAGED chord shapes across the neck",
+      "url": "https://www.youtube.com/results?search_query=CAGED+chord+shapes+across+the+neck+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-067",
+     "skill": "CAGED scales & arpeggios",
+     "howToPractise": "Build the major scale and arpeggio around each CAGED chord shape.",
+     "doneWhen": "Play the major scale in 5 positions in any key.",
+     "songs": [],
+     "theoryRefs": [
+      "AI.1.11",
+      "AK.1.5",
+      "AI.1.17"
+     ],
+     "suggestedTime": "6 weeks",
+     "video": {
+      "label": "CAGED scales & arpeggios",
+      "url": "https://www.youtube.com/results?search_query=CAGED+scales+%26+arpeggios+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-068",
+     "skill": "3-notes-per-string scales",
+     "howToPractise": "Learn the 7 3NPS major shapes; practise diagonal and horizontal runs.",
+     "doneWhen": "Run a 3-octave scale with alternate picking at 100 bpm.",
+     "songs": [],
+     "theoryRefs": [
+      "AI.1.12",
+      "AI.1.14",
+      "AI.1.13"
+     ],
+     "suggestedTime": "4 weeks",
+     "video": {
+      "label": "3-notes-per-string scales",
+      "url": "https://www.youtube.com/results?search_query=3-notes-per-string+scales+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-069",
+     "skill": "Modes of the major scale (by sound)",
+     "howToPractise": "Play each mode over a drone in the same key (E Dorian, E Lydian…); find its colour note.",
+     "doneWhen": "Hear and play all 7 modes from one root.",
+     "songs": [
+      "Dorian: 'Oye Como Va'",
+      "Mixolydian: 'Sweet Home Alabama'",
+      "Lydian: 'Flying in a Blue Dream'"
+     ],
+     "theoryRefs": [
+      "G.1",
+      "AK.1.9",
+      "F.6.1",
+      "F.6.2",
+      "F.6.4",
+      "G.1.15"
+     ],
+     "suggestedTime": "6 weeks",
+     "video": {
+      "label": "Modes of the major scale (by sound)",
+      "url": "https://www.youtube.com/results?search_query=Modes+of+the+major+scale+%28by+sound%29+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-070",
+     "skill": "Chord-scale relationships",
+     "howToPractise": "For each chord type learn the scale(s) that fit; solo over a vamp with the matching mode.",
+     "doneWhen": "Choose the right scale for any diatonic chord instantly.",
+     "songs": [],
+     "theoryRefs": [
+      "F.6.3",
+      "G.1.13",
+      "K.1.7",
+      "V.1.3"
+     ],
+     "suggestedTime": "3 weeks",
+     "video": {
+      "label": "Chord-scale relationships",
+      "url": "https://www.youtube.com/results?search_query=Chord-scale+relationships+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-071",
+     "skill": "Arpeggios & chord-tone soloing",
+     "howToPractise": "Solo using only chord tones, then target the 3rd of each chord on beat 1.",
+     "doneWhen": "Outline a progression clearly with arpeggios.",
+     "songs": [],
+     "theoryRefs": [
+      "AI.1.18",
+      "AG.1.3",
+      "AG.1.12",
+      "V.2.4",
+      "AI.1.17"
+     ],
+     "suggestedTime": "6 weeks",
+     "video": {
+      "label": "Arpeggios & chord-tone soloing",
+      "url": "https://www.youtube.com/results?search_query=Arpeggios+%26+chord-tone+soloing+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-072",
+     "skill": "Scale sequences & intervallic patterns",
+     "howToPractise": "Play scales in 3s, 4s, 6ths and 3rds, ascending & descending.",
+     "doneWhen": "Sequences in 3 positions at 100 bpm.",
+     "songs": [],
+     "theoryRefs": [
+      "AK.1.12",
+      "AK.1.13"
+     ],
+     "suggestedTime": "4 weeks",
+     "video": {
+      "label": "Scale sequences & intervallic patterns",
+      "url": "https://www.youtube.com/results?search_query=Scale+sequences+%26+intervallic+patterns+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-073",
+     "skill": "See scale degrees anywhere",
+     "howToPractise": "Name the degree of every note you play over a drone; find all the 3rds, then all the 7ths.",
+     "doneWhen": "Instantly locate any degree of a key around a root.",
+     "songs": [],
+     "theoryRefs": [
+      "AI.1.19",
+      "F.6.8",
+      "S.1.16"
+     ],
+     "suggestedTime": "Ongoing",
+     "video": {
+      "label": "See scale degrees anywhere",
+      "url": "https://www.youtube.com/results?search_query=See+scale+degrees+anywhere+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-074",
+     "skill": "Improvise with modes & over changes",
+     "howToPractise": "Alternate modal vamps and changing progressions; build motifs; vary rhythm only.",
+     "doneWhen": "A 2-minute solo over a modal vamp and one over changes.",
+     "songs": [],
+     "theoryRefs": [
+      "AG.1.19",
+      "AG.1.4",
+      "AG.1.9",
+      "AG.1.7",
+      "V.2.6",
+      "AG.1.20",
+      "AG.1.15"
+     ],
+     "suggestedTime": "6 weeks",
+     "video": {
+      "label": "Improvise with modes & over changes",
+      "url": "https://www.youtube.com/results?search_query=Improvise+with+modes+%26+over+changes+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-075",
+     "skill": "Open tunings & DADGAD",
+     "howToPractise": "Retune; find the new chord and scale shapes; use droning open strings.",
+     "doneWhen": "Play one song each in Open G and DADGAD.",
+     "songs": [
+      "'Kashmir' (DADGAD), 'Start Me Up' (Open G)"
+     ],
+     "theoryRefs": [
+      "AH.3.3",
+      "AH.3.4",
+      "AO.1.9"
+     ],
+     "suggestedTime": "3 weeks",
+     "video": {
+      "label": "Open tunings & DADGAD",
+      "url": "https://www.youtube.com/results?search_query=Open+tunings+%26+DADGAD+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-076",
+     "skill": "Slide guitar",
+     "howToPractise": "Open D/E tuning, slide over the fret wire, mute behind the slide.",
+     "doneWhen": "Play a slide blues in tune.",
+     "songs": [
+      "'Dust My Broom'"
+     ],
+     "theoryRefs": [
+      "AM.1.16",
+      "W.1.12",
+      "AH.1.15"
+     ],
+     "suggestedTime": "4 weeks",
+     "video": {
+      "label": "Slide guitar",
+      "url": "https://www.youtube.com/results?search_query=Slide+guitar+guitar+lesson"
+     },
+     "importance": 1
+    }
+   ]
+  },
+  {
+   "id": "stage-7",
+   "number": 7,
+   "title": "Technique Expansion & Styles",
+   "timeframe": "Months 18–24",
+   "note": null,
+   "parallel": false,
+   "steps": [
+    {
+     "id": "GP-077",
+     "skill": "Alternate-picking speed building",
+     "howToPractise": "Short bursts at a speed just above comfort; track bpm weekly; fix pick angle & escape motion.",
+     "doneWhen": "16ths at 120 bpm clean across strings.",
+     "songs": [],
+     "theoryRefs": [
+      "AL.1.2",
+      "AL.1.15",
+      "AL.1.11",
+      "AL.1.10",
+      "AS.1.3"
+     ],
+     "suggestedTime": "Ongoing",
+     "video": {
+      "label": "Alternate-picking speed building",
+      "url": "https://www.youtube.com/results?search_query=Alternate-picking+speed+building+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-078",
+     "skill": "Economy & sweep picking",
+     "howToPractise": "Sweep 3-string then 5-string arpeggios slowly, muting each note after it sounds.",
+     "doneWhen": "Clean 5-string sweep at 80 bpm triplets.",
+     "songs": [],
+     "theoryRefs": [
+      "AL.1.3",
+      "AL.1.4",
+      "AK.1.14"
+     ],
+     "suggestedTime": "8 weeks",
+     "video": {
+      "label": "Economy & sweep picking",
+      "url": "https://www.youtube.com/results?search_query=Economy+%26+sweep+picking+guitar+lesson"
+     },
+     "importance": 1
+    },
+    {
+     "id": "GP-079",
+     "skill": "Hybrid picking & country chicken pickin'",
+     "howToPractise": "Pick + middle/ring fingers; snap strings; banjo-roll patterns.",
+     "doneWhen": "A country lick with snapped notes in time.",
+     "songs": [],
+     "theoryRefs": [
+      "AL.1.5",
+      "AL.1.14",
+      "AL.1.27",
+      "AP.1.6",
+      "X.1.15",
+      "AM.1.9"
+     ],
+     "suggestedTime": "6 weeks",
+     "video": {
+      "label": "Hybrid picking & country chicken pickin'",
+      "url": "https://www.youtube.com/results?search_query=Hybrid+picking+%26+country+chicken+pickin%27+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-080",
+     "skill": "String skipping & crosspicking",
+     "howToPractise": "Skip strings in arpeggios; bluegrass-style crosspicking rolls.",
+     "doneWhen": "String-skipping arpeggio at 90 bpm.",
+     "songs": [
+      "'Sweet Child O' Mine' intro"
+     ],
+     "theoryRefs": [
+      "AL.1.7",
+      "AL.1.23",
+      "AL.1.6"
+     ],
+     "suggestedTime": "4 weeks",
+     "video": {
+      "label": "String skipping & crosspicking",
+      "url": "https://www.youtube.com/results?search_query=String+skipping+%26+crosspicking+guitar+lesson"
+     },
+     "importance": 1
+    },
+    {
+     "id": "GP-081",
+     "skill": "Legato & cross-string legato",
+     "howToPractise": "3-note-per-string legato runs; pentatonic legato; hammer-ons from nowhere.",
+     "doneWhen": "1 octave of legato with even volume.",
+     "songs": [],
+     "theoryRefs": [
+      "AM.1.22",
+      "AK.1.19"
+     ],
+     "suggestedTime": "6 weeks",
+     "video": {
+      "label": "Legato & cross-string legato",
+      "url": "https://www.youtube.com/results?search_query=Legato+%26+cross-string+legato+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-082",
+     "skill": "Two-hand tapping",
+     "howToPractise": "Tap with the picking-hand finger; tap triads on one string.",
+     "doneWhen": "A tapped arpeggio sequence in time.",
+     "songs": [
+      "'Eruption' (tapping section)"
+     ],
+     "theoryRefs": [
+      "AM.1.11"
+     ],
+     "suggestedTime": "4 weeks",
+     "video": {
+      "label": "Two-hand tapping",
+      "url": "https://www.youtube.com/results?search_query=Two-hand+tapping+guitar+lesson"
+     },
+     "importance": 1
+    },
+    {
+     "id": "GP-083",
+     "skill": "Pinch, artificial & tapped harmonics",
+     "howToPractise": "Catch the thumb edge right after the pick; find the 'sweet spots'.",
+     "doneWhen": "Pinch harmonics on demand.",
+     "songs": [
+      "'La Grange' (ZZ Top)"
+     ],
+     "theoryRefs": [
+      "AL.1.12",
+      "AM.1.13",
+      "AJ.4.14",
+      "AM.1.24"
+     ],
+     "suggestedTime": "3 weeks",
+     "video": {
+      "label": "Pinch, artificial & tapped harmonics",
+      "url": "https://www.youtube.com/results?search_query=Pinch%2C+artificial+%26+tapped+harmonics+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-084",
+     "skill": "Whammy bar, volume swells & tremolo picking",
+     "howToPractise": "Dives & flutters; swell notes with the volume knob; fast tremolo on one note.",
+     "doneWhen": "Use each effect in a short solo.",
+     "songs": [],
+     "theoryRefs": [
+      "AM.1.17",
+      "AM.1.18",
+      "AL.1.8",
+      "AM.1.21"
+     ],
+     "suggestedTime": "3 weeks",
+     "video": {
+      "label": "Whammy bar, volume swells & tremolo pic…",
+      "url": "https://www.youtube.com/results?search_query=Whammy+bar%2C+volume+swells+%26+tremolo+picking+guitar+lesson"
+     },
+     "importance": 1
+    },
+    {
+     "id": "GP-085",
+     "skill": "Metal rhythm: gallops & tight down-picking",
+     "howToPractise": "Down-picked 8ths for endurance; gallop rhythms; chromatic riffs.",
+     "doneWhen": "2 minutes of down-picked 8ths at 160 bpm.",
+     "songs": [
+      "'The Trooper', 'Master of Puppets'"
+     ],
+     "theoryRefs": [
+      "AN.1.11",
+      "AL.1.16",
+      "AP.1.3",
+      "X.1.7",
+      "X.1.9",
+      "X.1.8"
+     ],
+     "suggestedTime": "6 weeks",
+     "video": {
+      "label": "Metal rhythm: gallops & tight down-pick…",
+      "url": "https://www.youtube.com/results?search_query=Metal+rhythm%3A+gallops+%26+tight+down-picking+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-086",
+     "skill": "Shred & neo-classical",
+     "howToPractise": "Harmonic-minor runs, pedal-point licks, sweeps & sequences at speed.",
+     "doneWhen": "One neo-classical etude at target tempo.",
+     "songs": [],
+     "theoryRefs": [
+      "X.1.10",
+      "AP.1.21"
+     ],
+     "suggestedTime": "8 weeks",
+     "video": {
+      "label": "Shred & neo-classical",
+      "url": "https://www.youtube.com/results?search_query=Shred+%26+neo-classical+guitar+lesson"
+     },
+     "importance": 1
+    },
+    {
+     "id": "GP-087",
+     "skill": "Exotic & symmetrical scales",
+     "howToPractise": "Learn whole-tone, diminished, Phrygian dominant, Hungarian minor & double harmonic shapes.",
+     "doneWhen": "Improvise with 3 exotic scales.",
+     "songs": [
+      "'Misirlou'"
+     ],
+     "theoryRefs": [
+      "AK.1.11",
+      "F.4",
+      "F.5",
+      "F.3.6",
+      "F.3.7",
+      "F.3.8",
+      "F.3.9",
+      "F.3.11",
+      "AK.1.10",
+      "AP.1.17"
+     ],
+     "suggestedTime": "4 weeks",
+     "video": {
+      "label": "Exotic & symmetrical scales",
+      "url": "https://www.youtube.com/results?search_query=Exotic+%26+symmetrical+scales+guitar+lesson"
+     },
+     "importance": 1
+    },
+    {
+     "id": "GP-088",
+     "skill": "Odd meters & polyrhythm",
+     "howToPractise": "Count 5/4 as 3+2, 7/8 as 2+2+3; play 3-over-4 accents.",
+     "doneWhen": "Groove comfortably in 5/4 and 7/8.",
+     "songs": [
+      "'Take Five' (5/4), 'Money' (7/4), 'Schism' (Tool)"
+     ],
+     "theoryRefs": [
+      "C.3.8",
+      "C.3.9",
+      "C.3.10",
+      "C.3.11",
+      "C.4.9",
+      "C.4.24",
+      "C.4.11",
+      "C.4.10",
+      "AP.1.14",
+      "X.1.11",
+      "C.4.12",
+      "C.4.26",
+      "C.4.28",
+      "C.3.13",
+      "C.4.18"
+     ],
+     "suggestedTime": "6 weeks",
+     "video": {
+      "label": "Odd meters & polyrhythm",
+      "url": "https://www.youtube.com/results?search_query=Odd+meters+%26+polyrhythm+guitar+lesson"
+     },
+     "importance": 1
+    },
+    {
+     "id": "GP-089",
+     "skill": "Genre study: rock, alternative & ambient",
+     "howToPractise": "Learn 2 songs per style; copy tone & feel.",
+     "doneWhen": "2 songs per genre performed.",
+     "songs": [],
+     "theoryRefs": [
+      "AP.1.15",
+      "X.1.3",
+      "X.1.4",
+      "X.1.6",
+      "X.1.25",
+      "AP.1.20",
+      "M.1.13",
+      "M.2.26",
+      "M.2.25",
+      "L.1.13",
+      "P.1.9"
+     ],
+     "suggestedTime": "6 weeks",
+     "video": {
+      "label": "Genre study: rock, alternative & ambient",
+      "url": "https://www.youtube.com/results?search_query=Genre+study%3A+rock%2C+alternative+%26+ambient+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-090",
+     "skill": "Genre study: pop, R&B, gospel & neo-soul",
+     "howToPractise": "Extended-chord grooves, hammer-on chord embellishments, gospel passing chords.",
+     "doneWhen": "Play a neo-soul groove with embellishments.",
+     "songs": [
+      "'Just the Two of Us' progression"
+     ],
+     "theoryRefs": [
+      "AP.1.13",
+      "X.1.13",
+      "X.1.26",
+      "X.1.5",
+      "X.1.14",
+      "M.2.28",
+      "M.2.27",
+      "L.1.21",
+      "M.1.12",
+      "X.1.27"
+     ],
+     "suggestedTime": "6 weeks",
+     "video": {
+      "label": "Genre study: pop, R&B, gospel & neo-soul",
+      "url": "https://www.youtube.com/results?search_query=Genre+study%3A+pop%2C+R%26B%2C+gospel+%26+neo-soul+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-091",
+     "skill": "Genre study: Latin, Afro & Caribbean grooves",
+     "howToPractise": "Clave-based comping, montuno patterns, Afrobeats & reggaeton rhythms.",
+     "doneWhen": "Comp over son clave and a dembow beat.",
+     "songs": [
+      "'Oye Como Va'"
+     ],
+     "theoryRefs": [
+      "X.1.17",
+      "X.1.28",
+      "X.1.29",
+      "X.1.30",
+      "C.4.29",
+      "C.4.30",
+      "C.4.31",
+      "C.4.16",
+      "C.4.17"
+     ],
+     "suggestedTime": "6 weeks",
+     "video": {
+      "label": "Genre study: Latin, Afro & Caribbean gr…",
+      "url": "https://www.youtube.com/results?search_query=Genre+study%3A+Latin%2C+Afro+%26+Caribbean+grooves+guitar+lesson"
+     },
+     "importance": 1
+    },
+    {
+     "id": "GP-092",
+     "skill": "Effects & building a pedalboard",
+     "howToPractise": "Learn each effect type alone, then chain them; use a looper to practise.",
+     "doneWhen": "A pedalboard (or plugin chain) set up in a sensible order.",
+     "songs": [],
+     "theoryRefs": [
+      "AR.1"
+     ],
+     "suggestedTime": "4 weeks",
+     "video": {
+      "label": "Effects & building a pedalboard",
+      "url": "https://www.youtube.com/results?search_query=Effects+%26+building+a+pedalboard+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-093",
+     "skill": "Groove, pocket & playing with drums",
+     "howToPractise": "Play with drum loops; half-time/double-time feel; dotted-8th delay rhythms.",
+     "doneWhen": "Sit 'in the pocket' with a drummer or loop.",
+     "songs": [],
+     "theoryRefs": [
+      "C.4.13",
+      "AN.1.16",
+      "AN.1.18",
+      "C.5",
+      "C.4.21",
+      "C.4.23",
+      "C.4.27",
+      "C.4.25",
+      "A.4.9"
+     ],
+     "suggestedTime": "Ongoing",
+     "video": {
+      "label": "Groove, pocket & playing with drums",
+      "url": "https://www.youtube.com/results?search_query=Groove%2C+pocket+%26+playing+with+drums+guitar+lesson"
+     },
+     "importance": 2
+    }
+   ]
+  },
+  {
+   "id": "stage-8",
+   "number": 8,
+   "title": "Fingerstyle, Classical & Acoustic",
+   "timeframe": "Parallel track",
+   "note": "start any time after Stage 2",
+   "parallel": true,
+   "steps": [
+    {
+     "id": "GP-094",
+     "skill": "Fingerpicking basics (p-i-m-a)",
+     "howToPractise": "Thumb on bass strings, i-m-a on G-B-E; slow arpeggio patterns.",
+     "doneWhen": "A 4-chord song fingerpicked at 70 bpm.",
+     "songs": [
+      "'Dust in the Wind', 'House of the Rising Sun' (fingerpicked)"
+     ],
+     "theoryRefs": [
+      "AL.1.17",
+      "AO.1.1",
+      "AL.1.19"
+     ],
+     "suggestedTime": "4 weeks",
+     "video": {
+      "label": "Fingerpicking basics (p-i-m-a)",
+      "url": "https://www.youtube.com/results?search_query=Fingerpicking+basics+%28p-i-m-a%29+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-095",
+     "skill": "Travis picking",
+     "howToPractise": "Steady alternating thumb bass; add melody with fingers.",
+     "doneWhen": "Thumb stays steady while fingers play syncopated notes.",
+     "songs": [
+      "'The Boxer', 'Freight Train'"
+     ],
+     "theoryRefs": [
+      "AL.1.18",
+      "AO.1.2"
+     ],
+     "suggestedTime": "6 weeks",
+     "video": {
+      "label": "Travis picking",
+      "url": "https://www.youtube.com/results?search_query=Travis+picking+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-096",
+     "skill": "Classical technique & first pieces",
+     "howToPractise": "Rest vs free strokes; nails; classical posture; easy studies.",
+     "doneWhen": "Two short classical pieces performed.",
+     "songs": [
+      "'Spanish Romance', 'Lágrima'"
+     ],
+     "theoryRefs": [
+      "AO.1.4",
+      "AL.1.13",
+      "AO.1.5",
+      "AO.1.10",
+      "AP.1.8",
+      "T.2.7",
+      "T.2.9"
+     ],
+     "suggestedTime": "8 weeks",
+     "video": {
+      "label": "Classical technique & first pieces",
+      "url": "https://www.youtube.com/results?search_query=Classical+technique+%26+first+pieces+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-097",
+     "skill": "Read standard notation on guitar",
+     "howToPractise": "10 min sight-reading daily in 1st position, then 5th & 7th.",
+     "doneWhen": "Read a simple melody in 1st position at sight.",
+     "songs": [],
+     "theoryRefs": [
+      "AQ.1.6",
+      "B.3.1",
+      "B.3.5",
+      "B.3.4",
+      "B.2",
+      "AQ.1.9",
+      "B.3.2",
+      "B.3.3",
+      "AE.1.18"
+     ],
+     "suggestedTime": "Daily 10 min",
+     "video": {
+      "label": "Read standard notation on guitar",
+      "url": "https://www.youtube.com/results?search_query=Read+standard+notation+on+guitar+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-098",
+     "skill": "Chord melody",
+     "howToPractise": "Melody on top string set; chord under each melody note on strong beats.",
+     "doneWhen": "One chord-melody arrangement played start to finish.",
+     "songs": [
+      "'Autumn Leaves' (chord melody)"
+     ],
+     "theoryRefs": [
+      "AJ.4.13",
+      "AO.1.3",
+      "AF.3.1",
+      "N.2.5",
+      "L.1.22"
+     ],
+     "suggestedTime": "6 weeks",
+     "video": {
+      "label": "Chord melody",
+      "url": "https://www.youtube.com/results?search_query=Chord+melody+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-099",
+     "skill": "Percussive fingerstyle",
+     "howToPractise": "Thumb slaps, body taps & harp harmonics, slowly then in groove.",
+     "doneWhen": "A percussive groove with melody on top.",
+     "songs": [
+      "'Drifting' (Andy McKee), 'Angelina' (Tommy Emmanuel)"
+     ],
+     "theoryRefs": [
+      "AO.1.7",
+      "AL.1.21",
+      "AO.1.8",
+      "AP.1.10"
+     ],
+     "suggestedTime": "8 weeks",
+     "video": {
+      "label": "Percussive fingerstyle",
+      "url": "https://www.youtube.com/results?search_query=Percussive+fingerstyle+guitar+lesson"
+     },
+     "importance": 1
+    },
+    {
+     "id": "GP-100",
+     "skill": "Classical tremolo & campanella",
+     "howToPractise": "p-a-m-i tremolo on one string; campanella scales across strings.",
+     "doneWhen": "Even tremolo at slow tempo for 1 minute.",
+     "songs": [
+      "'Recuerdos de la Alhambra'"
+     ],
+     "theoryRefs": [
+      "AO.1.6",
+      "AM.1.23"
+     ],
+     "suggestedTime": "8 weeks",
+     "video": {
+      "label": "Classical tremolo & campanella",
+      "url": "https://www.youtube.com/results?search_query=Classical+tremolo+%26+campanella+guitar+lesson"
+     },
+     "importance": 0
+    },
+    {
+     "id": "GP-101",
+     "skill": "Flamenco techniques",
+     "howToPractise": "Rasgueado, picado, alzapúa and golpe in a 12-beat compás.",
+     "doneWhen": "Play a short soleá or rumba pattern.",
+     "songs": [
+      "'Entre dos aguas' (Paco de Lucía), 'Asturias'"
+     ],
+     "theoryRefs": [
+      "AL.1.20",
+      "AL.1.24",
+      "AL.1.25",
+      "AL.1.26",
+      "AP.1.9",
+      "AB.4.1"
+     ],
+     "suggestedTime": "8 weeks",
+     "video": {
+      "label": "Flamenco techniques",
+      "url": "https://www.youtube.com/results?search_query=Flamenco+techniques+guitar+lesson"
+     },
+     "importance": 1
+    },
+    {
+     "id": "GP-102",
+     "skill": "Folk, bluegrass & Celtic acoustic",
+     "howToPractise": "Flatpicked fiddle tunes, folk accompaniment, DADGAD Celtic tunes.",
+     "doneWhen": "One fiddle tune & one folk song performed.",
+     "songs": [],
+     "theoryRefs": [
+      "AP.1.7",
+      "AB.4.4",
+      "AB.4.2"
+     ],
+     "suggestedTime": "6 weeks",
+     "video": {
+      "label": "Folk, bluegrass & Celtic acoustic",
+      "url": "https://www.youtube.com/results?search_query=Folk%2C+bluegrass+%26+Celtic+acoustic+guitar+lesson"
+     },
+     "importance": 1
+    },
+    {
+     "id": "GP-103",
+     "skill": "Acoustic tone & amplification",
+     "howToPractise": "Mic vs piezo; feedback control; EQ for the room.",
+     "doneWhen": "A good live acoustic sound.",
+     "songs": [],
+     "theoryRefs": [
+      "AR.1.16"
+     ],
+     "suggestedTime": "1 week",
+     "video": {
+      "label": "Acoustic tone & amplification",
+      "url": "https://www.youtube.com/results?search_query=Acoustic+tone+%26+amplification+guitar+lesson"
+     },
+     "importance": 1
+    }
+   ]
+  },
+  {
+   "id": "stage-9",
+   "number": 9,
+   "title": "Advanced Harmony & Jazz Guitar",
+   "timeframe": "Year 3",
+   "note": null,
+   "parallel": false,
+   "steps": [
+    {
+     "id": "GP-104",
+     "skill": "Shell voicings & jazz comping",
+     "howToPractise": "Root-3-7 shapes on strings 6-4-3 and 5-4-3; comp rhythms.",
+     "doneWhen": "Comp a jazz standard with shell voicings.",
+     "songs": [
+      "'Autumn Leaves', 'Blue Bossa'"
+     ],
+     "theoryRefs": [
+      "V.1.5",
+      "AJ.4.5",
+      "V.2.13",
+      "V.1.4",
+      "N.1.13",
+      "AN.1.13",
+      "V.1.1",
+      "AP.1.4"
+     ],
+     "suggestedTime": "6 weeks",
+     "video": {
+      "label": "Shell voicings & jazz comping",
+      "url": "https://www.youtube.com/results?search_query=Shell+voicings+%26+jazz+comping+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-105",
+     "skill": "Drop-2 & drop-3 voicings",
+     "howToPractise": "All four inversions of each 7th chord on two string sets; voice-lead ii–V–I.",
+     "doneWhen": "Voice-led ii–V–I in drop-2 in 5 keys.",
+     "songs": [],
+     "theoryRefs": [
+      "AJ.4.3",
+      "AJ.4.4",
+      "V.1.7",
+      "AJ.4.12",
+      "N.1.12",
+      "N.1",
+      "V.1.6"
+     ],
+     "suggestedTime": "8 weeks",
+     "video": {
+      "label": "Drop-2 & drop-3 voicings",
+      "url": "https://www.youtube.com/results?search_query=Drop-2+%26+drop-3+voicings+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-106",
+     "skill": "Extended & altered chords",
+     "howToPractise": "9, 11, 13, 7♭9, 7#9, 7alt shapes; swap them into blues and ii–Vs.",
+     "doneWhen": "Use 3 altered dominants musically.",
+     "songs": [],
+     "theoryRefs": [
+      "J.3",
+      "J.4",
+      "AJ.4.6",
+      "J.4.5",
+      "J.4.6",
+      "J.4.7"
+     ],
+     "suggestedTime": "6 weeks",
+     "video": {
+      "label": "Extended & altered chords",
+      "url": "https://www.youtube.com/results?search_query=Extended+%26+altered+chords+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-107",
+     "skill": "ii–V–I in all keys (major & minor)",
+     "howToPractise": "Cycle ii–V–I and iiø–V7♭9–i through all 12 keys; add lines over them.",
+     "doneWhen": "ii–V–Is in 12 keys, chords and lines.",
+     "songs": [
+      "'Autumn Leaves', 'Fly Me to the Moon'"
+     ],
+     "theoryRefs": [
+      "V.1.2",
+      "M.2.24",
+      "Q.1.6",
+      "M.2.5",
+      "M.2.9",
+      "M.2.15"
+     ],
+     "suggestedTime": "8 weeks",
+     "video": {
+      "label": "ii–V–I in all keys (major & minor)",
+      "url": "https://www.youtube.com/results?search_query=ii%E2%80%93V%E2%80%93I+in+all+keys+%28major+%26+minor%29+guitar+lesson"
+     },
+     "importance": 3
+    },
+    {
+     "id": "GP-108",
+     "skill": "Jazz blues & rhythm changes",
+     "howToPractise": "Learn F jazz blues and B♭ rhythm changes; solo with arpeggios.",
+     "doneWhen": "Solo over both forms.",
+     "songs": [
+      "'Billie's Bounce' (F blues), 'Oleo' (rhythm changes)"
+     ],
+     "theoryRefs": [
+      "W.1.7",
+      "M.2.12",
+      "W.1.6"
+     ],
+     "suggestedTime": "6 weeks",
+     "video": {
+      "label": "Jazz blues & rhythm changes",
+      "url": "https://www.youtube.com/results?search_query=Jazz+blues+%26+rhythm+changes+guitar+lesson"
+     },
+     "importance": 1
+    },
+    {
+     "id": "GP-109",
+     "skill": "Bebop language",
+     "howToPractise": "Enclosures, chromatic passing tones, bebop scales; learn a bebop head.",
+     "doneWhen": "Play a bebop head & a chorus of bebop lines.",
+     "songs": [
+      "'Donna Lee' (head)"
+     ],
+     "theoryRefs": [
+      "F.5.9",
+      "V.2.1",
+      "V.2.2",
+      "V.2.3",
+      "V.2.5",
+      "V.2.20",
+      "V.2.11",
+      "P.1.11",
+      "V.3.3"
+     ],
+     "suggestedTime": "12 weeks",
+     "video": {
+      "label": "Bebop language",
+      "url": "https://www.youtube.com/results?search_query=Bebop+language+guitar+lesson"
+     },
+     "importance": 1
+    },
+    {
+     "id": "GP-110",
+     "skill": "Melodic & harmonic minor modes",
+     "howToPractise": "Lydian dominant, altered, Phrygian dominant & Locrian ♮2 over their chords.",
+     "doneWhen": "Use altered scale on V7alt and Lydian dominant on non-resolving 7ths.",
+     "songs": [],
+     "theoryRefs": [
+      "G.2",
+      "G.3",
+      "F.5.12",
+      "G.2.7"
+     ],
+     "suggestedTime": "8 weeks",
+     "video": {
+      "label": "Melodic & harmonic minor modes",
+      "url": "https://www.youtube.com/results?search_query=Melodic+%26+harmonic+minor+modes+guitar+lesson"
+     },
+     "importance": 1
+    },
+    {
+     "id": "GP-111",
+     "skill": "Substitutions & reharmonization",
+     "howToPractise": "Apply tritone subs, backdoor ii–Vs and diminished passing chords to a standard.",
+     "doneWhen": "Reharmonize one standard and one pop song.",
+     "songs": [],
+     "theoryRefs": [
+      "Q.1.5",
+      "V.1.9",
+      "V.1.13",
+      "V.1.12",
+      "M.1.9",
+      "V.1.10",
+      "V.1.11",
+      "Q.2.13",
+      "Q.2.14",
+      "V.1.18",
+      "AF.2.6",
+      "M.1.14",
+      "Q.1.3"
+     ],
+     "suggestedTime": "8 weeks",
+     "video": {
+      "label": "Substitutions & reharmonization",
+      "url": "https://www.youtube.com/results?search_query=Substitutions+%26+reharmonization+guitar+lesson"
+     },
+     "importance": 1
+    },
+    {
+     "id": "GP-112",
+     "skill": "Upper structures, quartal & modern voicings",
+     "howToPractise": "Triads over bass notes; 4th-stacked voicings; So What chords; triad pairs in lines.",
+     "doneWhen": "Comp a modal tune with quartal voicings.",
+     "songs": [
+      "'So What'"
+     ],
+     "theoryRefs": [
+      "J.3.6",
+      "V.1.8",
+      "AJ.4.7",
+      "J.5.1",
+      "J.5.6",
+      "AJ.4.8",
+      "AJ.4.9",
+      "J.5.3",
+      "J.5.4",
+      "J.5.5",
+      "J.2.4",
+      "J.4.4",
+      "J.5.13",
+      "V.1.19",
+      "I.1.15",
+      "J.5.2"
+     ],
+     "suggestedTime": "8 weeks",
+     "video": {
+      "label": "Upper structures, quartal & modern voic…",
+      "url": "https://www.youtube.com/results?search_query=Upper+structures%2C+quartal+%26+modern+voicings+guitar+lesson"
+     },
+     "importance": 1
+    },
+    {
+     "id": "GP-113",
+     "skill": "Octaves & Wes Montgomery style",
+     "howToPractise": "Octave melodies with thumb or pick, muting the middle string.",
+     "doneWhen": "Play a melody in octaves at tempo.",
+     "songs": [
+      "'Four on Six'"
+     ],
+     "theoryRefs": [
+      "AJ.3.2",
+      "V.2.19",
+      "AJ.3.3"
+     ],
+     "suggestedTime": "4 weeks",
+     "video": {
+      "label": "Octaves & Wes Montgomery style",
+      "url": "https://www.youtube.com/results?search_query=Octaves+%26+Wes+Montgomery+style+guitar+lesson"
+     },
+     "importance": 1
+    },
+    {
+     "id": "GP-114",
+     "skill": "Gypsy jazz",
+     "howToPractise": "La pompe rhythm; rest-stroke picking; arpeggio-based Django lines.",
+     "doneWhen": "Play 'Minor Swing' rhythm and head.",
+     "songs": [
+      "'Minor Swing'"
+     ],
+     "theoryRefs": [
+      "V.2.18",
+      "AP.1.11"
+     ],
+     "suggestedTime": "8 weeks",
+     "video": {
+      "label": "Gypsy jazz",
+      "url": "https://www.youtube.com/results?search_query=Gypsy+jazz+guitar+lesson"
+     },
+     "importance": 0
+    },
+    {
+     "id": "GP-115",
+     "skill": "Bossa nova & Latin jazz",
+     "howToPractise": "Bossa comping patterns with thumb bass; samba rhythms.",
+     "doneWhen": "Comp & sing/play a bossa standard.",
+     "songs": [
+      "'The Girl from Ipanema', 'Blue Bossa'"
+     ],
+     "theoryRefs": [
+      "C.4.31",
+      "V.2.17",
+      "AN.1.14",
+      "AP.1.12",
+      "V.2.22"
+     ],
+     "suggestedTime": "6 weeks",
+     "video": {
+      "label": "Bossa nova & Latin jazz",
+      "url": "https://www.youtube.com/results?search_query=Bossa+nova+%26+Latin+jazz+guitar+lesson"
+     },
+     "importance": 1
+    },
+    {
+     "id": "GP-116",
+     "skill": "Jazz repertoire, eras & forms",
+     "howToPractise": "Learn 10 standards (melody + chords); trade fours with a backing track.",
+     "doneWhen": "10 standards from memory.",
+     "songs": [
+      "'Autumn Leaves', 'Blue Bossa', 'All the Things You Are', 'Summertime', 'Take Five'"
+     ],
+     "theoryRefs": [
+      "V.2.21",
+      "V.2.12",
+      "V.3",
+      "T.3.8",
+      "V.2.15",
+      "V.2.14",
+      "V.1.15",
+      "V.3.6",
+      "V.2.23",
+      "V.2.16"
+     ],
+     "suggestedTime": "6 months",
+     "video": {
+      "label": "Jazz repertoire, eras & forms",
+      "url": "https://www.youtube.com/results?search_query=Jazz+repertoire%2C+eras+%26+forms+guitar+lesson"
+     },
+     "importance": 1
+    },
+    {
+     "id": "GP-117",
+     "skill": "Outside playing & Coltrane changes",
+     "howToPractise": "Side-slipping, superimposition, Giant Steps cycle, Barry Harris 6th-diminished.",
+     "doneWhen": "Navigate Giant Steps changes slowly.",
+     "songs": [
+      "'Giant Steps'"
+     ],
+     "theoryRefs": [
+      "V.2.7",
+      "AG.1.14",
+      "AG.1.13",
+      "V.2.8",
+      "M.2.20",
+      "V.1.14",
+      "V.1.16",
+      "I.2.7",
+      "V.2.9",
+      "AG.1.18"
+     ],
+     "suggestedTime": "6 months",
+     "video": {
+      "label": "Outside playing & Coltrane changes",
+      "url": "https://www.youtube.com/results?search_query=Outside+playing+%26+Coltrane+changes+guitar+lesson"
+     },
+     "importance": 0
+    },
+    {
+     "id": "GP-118",
+     "skill": "Chromatic harmony deep dive",
+     "howToPractise": "Chromatic mediants, Neapolitan, augmented sixths, planing & sequences on guitar.",
+     "doneWhen": "Write a progression with 3 chromatic devices.",
+     "songs": [],
+     "theoryRefs": [
+      "Q.2",
+      "L.3",
+      "Q.2.6",
+      "Q.2.3",
+      "Q.2.8",
+      "Q.2.12",
+      "L.1.14",
+      "R.1.15",
+      "R.1.14",
+      "N.1.14",
+      "X.1.18"
+     ],
+     "suggestedTime": "8 weeks",
+     "video": {
+      "label": "Chromatic harmony deep dive",
+      "url": "https://www.youtube.com/results?search_query=Chromatic+harmony+deep+dive+guitar+lesson"
+     },
+     "importance": 1
+    },
+    {
+     "id": "GP-119",
+     "skill": "Counterpoint & two-voice playing on guitar",
+     "howToPractise": "Play bass + melody independently; learn a two-voice Bach piece.",
+     "doneWhen": "Two independent voices clearly heard.",
+     "songs": [
+      "'Bourrée in E minor' (Bach, BWV 996)"
+     ],
+     "theoryRefs": [
+      "O.2.10",
+      "O.2.12",
+      "O.2.2",
+      "O.2.3",
+      "S.1.18",
+      "T.2.18"
+     ],
+     "suggestedTime": "8 weeks",
+     "video": {
+      "label": "Counterpoint & two-voice playing on gui…",
+      "url": "https://www.youtube.com/results?search_query=Counterpoint+%26+two-voice+playing+on+guitar+guitar+lesson"
+     },
+     "importance": 1
+    }
+   ]
+  },
+  {
+   "id": "stage-10",
+   "number": 10,
+   "title": "Indian & World Music on Guitar",
+   "timeframe": "Parallel track (from Stage 5)",
+   "note": null,
+   "parallel": true,
+   "steps": [
+    {
+     "id": "GP-120",
+     "skill": "Svaras & sargam on the fretboard",
+     "howToPractise": "Map Sa Re Ga Ma Pa Dha Ni to scale degrees from any Sa; sing sargam while playing.",
+     "doneWhen": "Play & sing sargam from any fret as Sa.",
+     "songs": [],
+     "theoryRefs": [
+      "AA.1",
+      "AA.6.1",
+      "H.1.20",
+      "B.1.10",
+      "B.1.11"
+     ],
+     "suggestedTime": "2 weeks",
+     "video": {
+      "label": "Svaras & sargam on the fretboard",
+      "url": "https://www.youtube.com/results?search_query=Svaras+%26+sargam+on+the+fretboard+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-121",
+     "skill": "Thaats as scales on guitar",
+     "howToPractise": "Play all 10 thaats from one Sa; compare with Western modes.",
+     "doneWhen": "Play all 10 thaats from memory.",
+     "songs": [],
+     "theoryRefs": [
+      "AA.2.2",
+      "AA.2.3",
+      "AK.1.20",
+      "F.5.14",
+      "H.1.18"
+     ],
+     "suggestedTime": "4 weeks",
+     "video": {
+      "label": "Thaats as scales on guitar",
+      "url": "https://www.youtube.com/results?search_query=Thaats+as+scales+on+guitar+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-122",
+     "skill": "First ragas: Yaman, Bhupali, Kafi",
+     "howToPractise": "Learn aaroh–avaroh, pakad and chalan; play slowly over a tanpura drone.",
+     "doneWhen": "A 5-minute slow exploration of each raga.",
+     "songs": [],
+     "theoryRefs": [
+      "AA.2",
+      "AA.6.2",
+      "F.3.10",
+      "AA.6.5",
+      "U.1.11",
+      "Y.4.15",
+      "F.5.18"
+     ],
+     "suggestedTime": "3 months",
+     "video": {
+      "label": "First ragas: Yaman, Bhupali, Kafi",
+      "url": "https://www.youtube.com/results?search_query=First+ragas%3A+Yaman%2C+Bhupali%2C+Kafi+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-123",
+     "skill": "Meend, gamaka & ornaments on guitar",
+     "howToPractise": "Slides & bends to glide between svaras; kan svar as grace notes.",
+     "doneWhen": "Ornament a raga phrase convincingly.",
+     "songs": [],
+     "theoryRefs": [
+      "AA.6.3",
+      "AA.2.10",
+      "AA.2.11",
+      "AA.5.6",
+      "D.3.3",
+      "D.3.2"
+     ],
+     "suggestedTime": "6 weeks",
+     "video": {
+      "label": "Meend, gamaka & ornaments on guitar",
+      "url": "https://www.youtube.com/results?search_query=Meend%2C+gamaka+%26+ornaments+on+guitar+guitar+lesson"
+     },
+     "importance": 1
+    },
+    {
+     "id": "GP-124",
+     "skill": "Taals & tihais on guitar",
+     "howToPractise": "Play phrases ending on sam; compose tihais in Teentaal & Keherwa.",
+     "doneWhen": "Land 3 tihais on sam with a tabla loop.",
+     "songs": [],
+     "theoryRefs": [
+      "AA.3",
+      "AA.3.5",
+      "AA.3.6",
+      "C.4.22",
+      "AA.5.7"
+     ],
+     "suggestedTime": "6 weeks",
+     "video": {
+      "label": "Taals & tihais on guitar",
+      "url": "https://www.youtube.com/results?search_query=Taals+%26+tihais+on+guitar+guitar+lesson"
+     },
+     "importance": 1
+    },
+    {
+     "id": "GP-125",
+     "skill": "Alap & raga-style improvisation",
+     "howToPractise": "Slow alap, then jor (pulse) and jhala (strummed drone) on guitar.",
+     "doneWhen": "A 10-minute alap–jor–jhala in Yaman.",
+     "songs": [],
+     "theoryRefs": [
+      "AA.4.1",
+      "AG.1.21",
+      "AA.4.5",
+      "AA.4.2",
+      "AA.4.3",
+      "T.3.10"
+     ],
+     "suggestedTime": "3 months",
+     "video": {
+      "label": "Alap & raga-style improvisation",
+      "url": "https://www.youtube.com/results?search_query=Alap+%26+raga-style+improvisation+guitar+lesson"
+     },
+     "importance": 1
+    },
+    {
+     "id": "GP-126",
+     "skill": "Bollywood & Indian film songs on guitar",
+     "howToPractise": "Learn chords, interludes and lead fills of film songs; analyse their ragas.",
+     "doneWhen": "5 film songs with intro/interlude leads.",
+     "songs": [],
+     "theoryRefs": [
+      "X.1.22",
+      "AP.1.18",
+      "M.2.29",
+      "AA.2.16",
+      "T.3.12",
+      "AA.7.3",
+      "AA.4.7",
+      "AA.7.4",
+      "AA.2.14"
+     ],
+     "suggestedTime": "Ongoing",
+     "video": {
+      "label": "Bollywood & Indian film songs on guitar",
+      "url": "https://www.youtube.com/results?search_query=Bollywood+%26+Indian+film+songs+on+guitar+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-127",
+     "skill": "Carnatic & Indian fusion on guitar",
+     "howToPractise": "Melakarta scales, Carnatic gamakas and konnakol rhythms in fusion settings.",
+     "doneWhen": "One fusion piece mixing raga and Western harmony.",
+     "songs": [],
+     "theoryRefs": [
+      "AA.5",
+      "AA.6.4",
+      "AP.1.19",
+      "AA.2.15"
+     ],
+     "suggestedTime": "6 months",
+     "video": {
+      "label": "Carnatic & Indian fusion on guitar",
+      "url": "https://www.youtube.com/results?search_query=Carnatic+%26+Indian+fusion+on+guitar+guitar+lesson"
+     },
+     "importance": 0
+    },
+    {
+     "id": "GP-128",
+     "skill": "Middle-Eastern sounds",
+     "howToPractise": "Phrygian dominant, double harmonic & maqam-style phrases; quarter-tone bends.",
+     "doneWhen": "Improvise in Hijaz/Phrygian-dominant style.",
+     "songs": [
+      "'Misirlou'"
+     ],
+     "theoryRefs": [
+      "AB.1",
+      "F.5.1",
+      "F.5.2",
+      "F.5.16"
+     ],
+     "suggestedTime": "6 weeks",
+     "video": {
+      "label": "Middle-Eastern sounds",
+      "url": "https://www.youtube.com/results?search_query=Middle-Eastern+sounds+guitar+lesson"
+     },
+     "importance": 0
+    },
+    {
+     "id": "GP-129",
+     "skill": "African, Latin & Caribbean styles",
+     "howToPractise": "Highlife/soukous picking patterns, bell patterns, interlocking guitar parts.",
+     "doneWhen": "Play an interlocking 2-guitar groove.",
+     "songs": [],
+     "theoryRefs": [
+      "AB.2",
+      "AB.2.6"
+     ],
+     "suggestedTime": "6 weeks",
+     "video": {
+      "label": "African, Latin & Caribbean styles",
+      "url": "https://www.youtube.com/results?search_query=African%2C+Latin+%26+Caribbean+styles+guitar+lesson"
+     },
+     "importance": 0
+    },
+    {
+     "id": "GP-130",
+     "skill": "Asian, European & American folk styles",
+     "howToPractise": "Japanese pentatonics, Celtic DADGAD, fado, slack-key, mariachi strums.",
+     "doneWhen": "One piece from 3 different traditions.",
+     "songs": [],
+     "theoryRefs": [
+      "AB.3",
+      "AB.4",
+      "F.3.5",
+      "AB.4.6"
+     ],
+     "suggestedTime": "6 months",
+     "video": {
+      "label": "Asian, European & American folk styles",
+      "url": "https://www.youtube.com/results?search_query=Asian%2C+European+%26+American+folk+styles+guitar+lesson"
+     },
+     "importance": 0
+    }
+   ]
+  },
+  {
+   "id": "stage-11",
+   "number": 11,
+   "title": "Composition, Recording & Performance",
+   "timeframe": "Ongoing from Stage 5",
+   "note": null,
+   "parallel": false,
+   "steps": [
+    {
+     "id": "GP-131",
+     "skill": "Home recording: DAW & audio interface",
+     "howToPractise": "Record guitar DI and mic'd; record to a click; comp the best takes.",
+     "doneWhen": "A clean, in-time recorded track.",
+     "songs": [],
+     "theoryRefs": [
+      "AT.1.1",
+      "AT.1.2",
+      "AR.1.14",
+      "AT.1.13",
+      "AT.1.12",
+      "AT.1.14",
+      "C.5.5"
+     ],
+     "suggestedTime": "4 weeks",
+     "video": {
+      "label": "Home recording: DAW & audio interface",
+      "url": "https://www.youtube.com/results?search_query=Home+recording%3A+DAW+%26+audio+interface+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-132",
+     "skill": "Mixing your guitar tracks",
+     "howToPractise": "EQ, compression, reverb, panning, double-tracking.",
+     "doneWhen": "A balanced mix of guitar + vocal + drums.",
+     "songs": [],
+     "theoryRefs": [
+      "AT.1.5",
+      "AT.1.6",
+      "AT.1.7",
+      "AT.1.8",
+      "AT.1.9",
+      "A.5.3",
+      "AR.1.10"
+     ],
+     "suggestedTime": "6 weeks",
+     "video": {
+      "label": "Mixing your guitar tracks",
+      "url": "https://www.youtube.com/results?search_query=Mixing+your+guitar+tracks+guitar+lesson"
+     },
+     "importance": 1
+    },
+    {
+     "id": "GP-133",
+     "skill": "Arranging for band & two guitars",
+     "howToPractise": "Split rhythm/lead parts; different voicings & registers; add bass lines.",
+     "doneWhen": "Arrange one song for 2 guitars + bass.",
+     "songs": [],
+     "theoryRefs": [
+      "U.1",
+      "U.2",
+      "AF.3.2",
+      "U.2.9",
+      "AH.1.16",
+      "AF.2.5",
+      "O.2.12"
+     ],
+     "suggestedTime": "6 weeks",
+     "video": {
+      "label": "Arranging for band & two guitars",
+      "url": "https://www.youtube.com/results?search_query=Arranging+for+band+%26+two+guitars+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-134",
+     "skill": "Write instrumentals, covers & variations",
+     "howToPractise": "Compose a guitar instrumental from a motif; make a reharmonized cover.",
+     "doneWhen": "One original instrumental and one personal cover.",
+     "songs": [],
+     "theoryRefs": [
+      "AF.2.12",
+      "AF.3.3",
+      "AF.3.4",
+      "AF.1.9",
+      "AD.1.16",
+      "AF.2.1",
+      "AF.2.3",
+      "AF.2.7",
+      "AF.2.8",
+      "T.1.9",
+      "C.4.15",
+      "S.1.10"
+     ],
+     "suggestedTime": "Ongoing",
+     "video": {
+      "label": "Write instrumentals, covers & variations",
+      "url": "https://www.youtube.com/results?search_query=Write+instrumentals%2C+covers+%26+variations+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-135",
+     "skill": "Live performance",
+     "howToPractise": "Play for friends, then open mics; practise count-ins, endings and recovering from mistakes.",
+     "doneWhen": "3 public performances.",
+     "songs": [],
+     "theoryRefs": [
+      "AN.2",
+      "AS.1.11",
+      "AS.1.10",
+      "AS.1.12"
+     ],
+     "suggestedTime": "Ongoing",
+     "video": {
+      "label": "Live performance",
+      "url": "https://www.youtube.com/results?search_query=Live+performance+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-136",
+     "skill": "Teaching, exams & building an audience",
+     "howToPractise": "Take a graded exam; teach a beginner; post weekly videos.",
+     "doneWhen": "One exam passed or 10 videos posted.",
+     "songs": [],
+     "theoryRefs": [
+      "AV.1",
+      "AV.2.4",
+      "AS.1.13"
+     ],
+     "suggestedTime": "Ongoing",
+     "video": {
+      "label": "Teaching, exams & building an audience",
+      "url": "https://www.youtube.com/results?search_query=Teaching%2C+exams+%26+building+an+audience+guitar+lesson"
+     },
+     "importance": 1
+    }
+   ]
+  },
+  {
+   "id": "stage-12",
+   "number": 12,
+   "title": "Mastery & Lifelong Study",
+   "timeframe": "Year 3+",
+   "note": null,
+   "parallel": false,
+   "steps": [
+    {
+     "id": "GP-137",
+     "skill": "Advanced ear training",
+     "howToPractise": "Harmonic dictation, inversions, modulations; sight-sing melodies.",
+     "doneWhen": "Transcribe a full song (chords + melody) by ear.",
+     "songs": [],
+     "theoryRefs": [
+      "AE.1.8",
+      "AE.1.13",
+      "AE.1.16",
+      "AE.1.18",
+      "AE.1.14",
+      "AE.1.5",
+      "AE.1.4"
+     ],
+     "suggestedTime": "Ongoing",
+     "video": {
+      "label": "Advanced ear training",
+      "url": "https://www.youtube.com/results?search_query=Advanced+ear+training+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-138",
+     "skill": "Experimental & 20th-century guitar",
+     "howToPractise": "Impressionist planing, polytonality, minimalism, drones, noise, extended techniques.",
+     "doneWhen": "Compose one experimental piece.",
+     "songs": [],
+     "theoryRefs": [
+      "Y.1",
+      "Y.4",
+      "Y.4.11",
+      "Y.1.3",
+      "Y.4.15",
+      "Y.4.16",
+      "Y.4.5"
+     ],
+     "suggestedTime": "6 months",
+     "video": {
+      "label": "Experimental & 20th-century guitar",
+      "url": "https://www.youtube.com/results?search_query=Experimental+%26+20th-century+guitar+guitar+lesson"
+     },
+     "importance": 0
+    },
+    {
+     "id": "GP-139",
+     "skill": "Tuning, temperament & microtonality on guitar",
+     "howToPractise": "Hear 12-TET vs just thirds; sweetened tunings; quarter-tone bends.",
+     "doneWhen": "Explain & hear why guitars sound 'out' on some chords.",
+     "songs": [],
+     "theoryRefs": [
+      "Z.1",
+      "Z.1.15",
+      "Z.1.14",
+      "Z.1.16"
+     ],
+     "suggestedTime": "4 weeks",
+     "video": {
+      "label": "Tuning, temperament & microtonality on…",
+      "url": "https://www.youtube.com/results?search_query=Tuning%2C+temperament+%26+microtonality+on+guitar+guitar+lesson"
+     },
+     "importance": 0
+    },
+    {
+     "id": "GP-140",
+     "skill": "Alternate tunings & extended-range guitars",
+     "howToPractise": "Nashville tuning, New Standard Tuning, 7/8-string, 12-string, all-fourths.",
+     "doneWhen": "One piece in an unusual tuning or instrument.",
+     "songs": [],
+     "theoryRefs": [
+      "AH.3.5",
+      "AH.3.6",
+      "AH.3.7",
+      "AH.3.8",
+      "AH.1.14"
+     ],
+     "suggestedTime": "4 weeks",
+     "video": {
+      "label": "Alternate tunings & extended-range guit…",
+      "url": "https://www.youtube.com/results?search_query=Alternate+tunings+%26+extended-range+guitars+guitar+lesson"
+     },
+     "importance": 0
+    },
+    {
+     "id": "GP-141",
+     "skill": "Guitar setup & maintenance mastery",
+     "howToPractise": "Adjust truss rod, action, intonation; fix fret buzz.",
+     "doneWhen": "Do a full setup on your own guitar.",
+     "songs": [],
+     "theoryRefs": [
+      "AH.1.9",
+      "AH.1.12"
+     ],
+     "suggestedTime": "2 weeks",
+     "video": {
+      "label": "Guitar setup & maintenance mastery",
+      "url": "https://www.youtube.com/results?search_query=Guitar+setup+%26+maintenance+mastery+guitar+lesson"
+     },
+     "importance": 2
+    },
+    {
+     "id": "GP-142",
+     "skill": "Music history appreciation for guitarists",
+     "howToPractise": "Listen through blues → rock → jazz → Indian → classical guitar history; make playlists.",
+     "doneWhen": "A listening playlist for each era.",
+     "songs": [],
+     "theoryRefs": [
+      "AC.5.1",
+      "AC.5.2",
+      "AC.5.4",
+      "D.4.5",
+      "AS.1.14",
+      "AS.1.15"
+     ],
+     "suggestedTime": "Ongoing",
+     "video": {
+      "label": "Music history appreciation for guitaris…",
+      "url": "https://www.youtube.com/results?search_query=Music+history+appreciation+for+guitarists+guitar+lesson"
+     },
+     "importance": 1
+    }
+   ]
+  }
+ ]
+}

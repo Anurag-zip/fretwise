@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Info, Play, Square } from 'lucide-react'
 import Fretboard, { type Dot } from '../components/Fretboard'
 import { PageHeader } from '../components/Layout'
 import Modal from '../components/Modal'
+import Tab from '../components/Tab'
+import { scaleRun, type ExNote } from '../theory/exercises'
 import { useMetronome } from '../components/MetronomeControls'
 import { playNote, playSequence } from '../audio/engine'
 import { FAMILY_INFO, FAMILY_ORDER, SCALES, scaleById } from '../theory/scales'
@@ -38,14 +40,17 @@ export default function Scales() {
     setParams(p, { replace: true })
   }
 
-  // reset pattern / chord when the scale changes
-  useEffect(() => {
+  // reset pattern / chord when the scale or root changes (during render, not in an effect)
+  const scaleKey = `${scale.id}|${root}`
+  const [prevScaleKey, setPrevScaleKey] = useState(scaleKey)
+  if (prevScaleKey !== scaleKey) {
+    setPrevScaleKey(scaleKey)
     setKind(defaultPatternKind(scale.intervals.length))
     setPattern(-1)
     setChordSel(null)
-    stopRef.current?.()
-  }, [scale, root])
-  useEffect(() => () => stopRef.current?.(), [])
+  }
+  // stop any playback when the scale changes, and on unmount
+  useEffect(() => () => stopRef.current?.(), [scaleKey])
 
   const labels = useMemo(() => scaleLabels(scale.intervals, scale.labels), [scale])
   const names = useMemo(() => labels.map((l) => spell(root, l)), [labels, root])
@@ -67,21 +72,16 @@ export default function Scales() {
   }, [names])
   const chordPcs = chordSel ? new Set(chordSel.pcs) : null
 
-  const sequence = useMemo(() => {
-    let src = patternNotes.length ? patternNotes.filter((n) => !n.octave) : null
-    if (!src) {
-      // one octave from the lowest root on the lowest string, up and back down
-      const start = tMidis[0] + mod(rootPc - tMidis[0], 12)
-      const up = [...scale.intervals.map((i) => start + i), start + 12]
-      return [...up, ...up.slice(0, -1).reverse()].map((m) => ({ midi: m, key: '' }))
-    }
-    const seen = new Set<number>()
-    src = src.filter((n) => (seen.has(n.midi) ? false : (seen.add(n.midi), true)))
-    const up = src.map((n) => ({ midi: n.midi, key: `${n.string}-${n.fret}` }))
-    return [...up, ...up.slice(0, -1).reverse()]
-  }, [patternNotes, scale, rootPc, tMidis])
+  // what the play button plays and the tab shows: the selected pattern up and back down,
+  // or one octave from the lowest root on the lowest string
+  const tabNotes = useMemo<ExNote[]>(() => {
+    if (pattern >= 0) return scaleRun(tMidis, scale.id, root, pattern, kind)
+    const start = mod(rootPc - tMidis[0], 12)
+    const up = [...scale.intervals, 12].map((i) => ({ string: 0, fret: start + i, midi: tMidis[0] + start + i, finger: null }))
+    return [...up, ...up.slice(0, -1).reverse()].map((n, i): ExNote => ({ ...n, stroke: i % 2 ? 'up' : 'down' }))
+  }, [pattern, kind, scale, root, rootPc, tMidis])
 
-  const activeKey = playing !== null && playing >= 0 ? sequence[playing]?.key : null
+  const activeKey = playing !== null && playing >= 0 && tabNotes[playing] ? `${tabNotes[playing].string}-${tabNotes[playing].fret}` : null
 
   const dots: Dot[] = neck.map((n) => {
     const key = `${n.string}-${n.fret}`
@@ -94,7 +94,7 @@ export default function Scales() {
       if (!chordPcs.has(pc) || (pattern >= 0 && !inPattern.has(key))) kindDot = 'dim'
       else kindDot = pc === chordSel!.pcs[0] ? 'chordRoot' : 'chord'
     }
-    if (activeKey ? activeKey === key : playing !== null && playing >= 0 && sequence[playing]?.midi === n.midi && n.string === 0) kindDot = 'active'
+    if (activeKey === key) kindDot = 'active'
     return { string: n.string, fret: n.fret, label, kind: kindDot }
   })
 
@@ -106,7 +106,7 @@ export default function Scales() {
       return
     }
     stopRef.current = playSequence(
-      sequence.map((s) => s.midi),
+      tabNotes.map((n) => n.midi),
       metro.bpm,
       (i) => setPlaying(i < 0 ? null : i),
     )
@@ -233,6 +233,25 @@ export default function Scales() {
         <span className="mr-3 inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-full bg-cream" /> scale note</span>
         <span className="mr-3 inline-flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-full bg-amber" /> chord tone</span>
         Tap any fret to hear it. Tempo follows the metronome (bottom-right).
+      </p>
+
+      {/* tab */}
+      <div className="mb-1 mt-5 flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="font-display text-xl">
+          Tab · {pattern >= 0 ? `pattern ${pattern + 1}, up and back down` : 'one octave on the lowest string'}
+        </h2>
+        <span className="text-xs text-muted">
+          {pattern >= 0 ? 'amber = finger (1 index … 4 pinky, o open) · ' : 'Pick a pattern above for a fingered tab · '}↓ downstroke · ↑ upstroke · click a note to hear it
+        </span>
+      </div>
+      <div className="overflow-x-auto">
+        <Tab notes={tabNotes} perBeat={2} stringNames={stringNames} active={playing !== null && playing >= 0 ? playing : null} onNoteClick={(i) => playNote(tabNotes[i].midi)} />
+      </div>
+      <p className="mt-2 text-xs text-muted">
+        Want drills on this scale (sequences, 3-notes-per-string runs, legato, string skipping)?{' '}
+        <Link to={`/practice?scale=${scale.id}&root=${encodeURIComponent(root)}`} className="text-amber hover:underline">
+          Practise {fmt(root)} {scale.name} →
+        </Link>
       </p>
 
       <div className="mt-6 grid gap-4 lg:grid-cols-3">

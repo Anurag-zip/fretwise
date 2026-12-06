@@ -1,31 +1,59 @@
 import { useEffect, useState } from 'react'
+import type { Status } from '../course/syllabus'
+import { LESSON_TOPICS } from '../course/lessonTopics'
 
-// Course progress, stored per user in localStorage.
+// Music Theory progress (status + personal notes per topic), stored per user in localStorage.
 // (Next step: sync to Firestore so progress follows the user across devices.)
 
-const key = (uid: string) => `fretwise.progress.${uid}`
+interface Stored {
+  /** Only topics that have been started; anything missing is "not-started". */
+  status: Record<string, Exclude<Status, 'not-started'>>
+  notes: Record<string, string>
+}
+
+const key = (uid: string) => `fretwise.theory.${uid}`
+/** The old course stored an array of completed lesson ids here. */
+const legacyKey = (uid: string) => `fretwise.progress.${uid}`
+
+function load(uid: string): Stored {
+  try {
+    const saved = localStorage.getItem(key(uid))
+    if (saved) return { status: {}, notes: {}, ...JSON.parse(saved) }
+    // first visit: carry completed lessons over to their syllabus topics
+    const legacy: string[] = JSON.parse(localStorage.getItem(legacyKey(uid)) ?? '[]')
+    const status: Stored['status'] = {}
+    for (const lesson of legacy) if (LESSON_TOPICS[lesson]) status[LESSON_TOPICS[lesson]] = 'done'
+    return { status, notes: {} }
+  } catch {
+    return { status: {}, notes: {} }
+  }
+}
 
 export function useProgress(uid: string) {
-  const [done, setDone] = useState<Set<string>>(() => {
-    try {
-      return new Set(JSON.parse(localStorage.getItem(key(uid)) ?? '[]'))
-    } catch {
-      return new Set()
-    }
-  })
+  const [data, setData] = useState<Stored>(() => load(uid))
   useEffect(() => {
     try {
-      localStorage.setItem(key(uid), JSON.stringify([...done]))
+      localStorage.setItem(key(uid), JSON.stringify(data))
     } catch {
-      /* ignore */
+      /* storage full or disabled */
     }
-  }, [uid, done])
-  const toggle = (id: string) =>
-    setDone((d) => {
-      const n = new Set(d)
-      if (n.has(id)) n.delete(id)
-      else n.add(id)
-      return n
+  }, [uid, data])
+
+  const statusOf = (id: string): Status => data.status[id] ?? 'not-started'
+  const setStatus = (id: string, s: Status) =>
+    setData((d) => {
+      const status = { ...d.status }
+      if (s === 'not-started') delete status[id]
+      else status[id] = s
+      return { ...d, status }
     })
-  return { done, toggle }
+  const noteOf = (id: string) => data.notes[id] ?? ''
+  const setNote = (id: string, text: string) =>
+    setData((d) => {
+      const notes = { ...d.notes }
+      if (text) notes[id] = text
+      else delete notes[id]
+      return { ...d, notes }
+    })
+  return { statusOf, setStatus, noteOf, setNote }
 }

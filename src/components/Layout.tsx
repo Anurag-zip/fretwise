@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { metronome } from '../audio/metronome'
-import { BookOpen, Grid3x3, Guitar, Home, LogOut, Music2, Timer, Waves } from 'lucide-react'
+import { BookOpen, Dumbbell, Grid3x3, Guitar, Home, LogOut, Music2, Sparkles, Timer, Waves } from 'lucide-react'
 import { useAuth } from '../lib/auth'
 import { MetronomeDock } from './MetronomeControls'
 
@@ -9,15 +9,19 @@ const NAV = [
   { to: '/', label: 'Home', icon: Home, end: true },
   { to: '/scales', label: 'Scales', icon: Waves },
   { to: '/chords', label: 'Chords', icon: Grid3x3 },
+  { to: '/practice', label: 'Practice', icon: Dumbbell },
+  { to: '/solos', label: 'Riffs & Solos', icon: Sparkles },
   { to: '/tuner', label: 'Tuner', icon: Guitar },
   { to: '/metronome', label: 'Metronome', icon: Timer },
-  { to: '/course', label: 'Theory course', icon: BookOpen },
+  { to: '/theory', label: 'Music Theory', icon: BookOpen },
 ]
 
 export default function Layout() {
   const { user, signOut } = useAuth()
   const { pathname } = useLocation()
-  useEffect(() => window.scrollTo(0, 0), [pathname])
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
   // Space toggles the metronome anywhere (except while typing)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

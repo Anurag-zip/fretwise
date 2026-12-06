@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { degreeSemis, fmt, noteToMidi, scaleLabels, spell } from './notes'
-import { SCALES } from './scales'
+import { degreeSemis, fmt, noteToMidi, pcOf, scaleLabels, spell } from './notes'
+import { SCALES, scaleById } from './scales'
 import { chordsThatFit, diatonicChords, CHORD_TYPES } from './chords'
 import { buildPattern } from './patterns'
 import { TUNINGS, tuningMidis } from './tunings'
@@ -130,5 +130,171 @@ describe('pattern span', () => {
     const p = buildPattern('box', 0, std, [9, 0, 2, 4, 7], 24)
     expect(patternSpan(p)).toEqual({ lo: 5, hi: 8 })
     expect(p.some((n) => n.octave === 1)).toBe(true)
+  })
+})
+
+import {
+  CATEGORIES,
+  CHORD_SHAPES,
+  LEVELS,
+  STANDARD_TUNING,
+  arpeggioShape,
+  generateExercise,
+  levelRank,
+  scaleRun,
+  scatter,
+  templatesFor,
+  templatesForScale,
+  variationCount,
+} from './exercises'
+
+describe('practice exercises', () => {
+  const every = function* () {
+    for (const c of CATEGORIES)
+      for (const l of LEVELS)
+        for (const t of templatesFor(c.id, l.id))
+          for (let number = 1; number <= 12; number++) yield generateExercise({ category: c.id, level: l.id, number, template: t.id })
+  }
+
+  it('offers at least one exercise type in every category at every level', () => {
+    for (const c of CATEGORIES) for (const l of LEVELS) expect(templatesFor(c.id, l.id).length).toBeGreaterThan(0)
+  })
+
+  it('only produces playable notes', () => {
+    for (const ex of every()) {
+      expect(ex.notes.length, ex.title).toBeGreaterThan(3)
+      for (const n of ex.notes) {
+        expect(n.string).toBeGreaterThanOrEqual(0)
+        expect(n.string).toBeLessThan(6)
+        expect(n.fret).toBeGreaterThanOrEqual(0)
+        expect(n.fret).toBeLessThanOrEqual(24)
+        expect(n.midi).toBe(STANDARD_TUNING[n.string] + n.fret)
+        if (n.finger !== null) expect(n.finger === 0, `${ex.title}: open string ⇔ finger 0`).toBe(n.fret === 0)
+        if (n.finger !== null) expect(n.finger).toBeLessThanOrEqual(4)
+      }
+      expect(ex.bpm.start).toBeGreaterThanOrEqual(40)
+      expect(ex.bpm.goal).toBeGreaterThan(ex.bpm.start)
+      expect(ex.bpm.goal).toBeLessThanOrEqual(300)
+      expect(ex.steps.length).toBeGreaterThan(2)
+    }
+  })
+
+  it('is deterministic: the same number gives the same exercise', () => {
+    const a = generateExercise({ category: 'speed', level: 'advanced', number: 42 })
+    const b = generateExercise({ category: 'speed', level: 'advanced', number: 42 })
+    expect(b).toEqual(a)
+    const titles = new Set(Array.from({ length: 20 }, (_, i) => generateExercise({ category: 'scales', level: 'expert', number: i + 1 }).title))
+    expect(titles.size).toBeGreaterThan(15)
+  })
+
+  it('numbers 1…total reach every variation exactly once', () => {
+    for (const l of LEVELS) {
+      const total = variationCount('warmup', l.id)
+      const seen = new Set<string>()
+      for (let number = 1; number <= total; number++) {
+        const ex = generateExercise({ category: 'warmup', level: l.id, number })
+        expect(ex.number).toBe(number)
+        expect(ex.total).toBe(total)
+        seen.add(JSON.stringify([ex.template, ex.perBeat, ex.notes]))
+      }
+      expect(seen.size).toBe(total)
+    }
+    // out-of-range numbers wrap instead of failing
+    const total = variationCount('legato', 'beginner')
+    expect(generateExercise({ category: 'legato', level: 'beginner', number: total + 1 }).number).toBe(1)
+  })
+
+  it('can practise every scale in the library, in any key', () => {
+    for (const s of SCALES)
+      for (const root of ['C', 'F#', 'Bb'])
+        for (const level of ['beginner', 'expert'] as const) {
+          const types = templatesForScale(s.id, level)
+          expect(types.some((t) => t.id === 'scale-pattern'), s.id).toBe(true)
+          for (const t of types) {
+            const ex = generateExercise({ category: 'scales', level, number: 1, template: t.id, scale: { id: s.id, root } })
+            expect(ex.template).toBe(t.id)
+            expect(ex.scale).toEqual({ id: s.id, root })
+            const pcs = new Set(s.intervals.map((i) => (pcOf(root) + i) % 12))
+            for (const n of ex.notes) {
+              expect(pcs.has(n.midi % 12), `${ex.title}`).toBe(true)
+              expect(n.fret).toBeGreaterThanOrEqual(0)
+              expect(n.fret).toBeLessThanOrEqual(24)
+            }
+          }
+        }
+    // every position of the scale is offered (7 positions × subdivisions for a 7-note scale)
+    const all = generateExercise({ category: 'scales', level: 'beginner', number: 1, template: 'scale-pattern', scale: { id: 'harmonic-minor', root: 'C#' } })
+    expect(all.total).toBe(7)
+  })
+
+  it('scale runs go up and back down the chosen position', () => {
+    const run = scaleRun(STANDARD_TUNING, 'minor-pent', 'A', 0, 'box')
+    expect(run).toHaveLength(12 + 11)
+    expect(run[0]).toMatchObject({ string: 0, fret: 5, finger: 1, stroke: 'down' })
+    expect(run[11]).toMatchObject({ string: 5, fret: 8, finger: 4 })
+    expect(run.at(-1)).toEqual(run[0])
+  })
+
+  it('scatter is a permutation', () => {
+    for (const count of [1, 2, 10, 224, 1000]) {
+      const out = new Set(Array.from({ length: count }, (_, i) => scatter(i, count)))
+      expect(out.size).toBe(count)
+    }
+  })
+
+  it('scale exercises stay inside their scale', () => {
+    for (const ex of every()) {
+      if (!ex.scale || ex.scale.id === 'chromatic') continue
+      const pcs = new Set(scaleById(ex.scale.id).intervals.map((i) => (pcOf(ex.scale!.root) + i) % 12))
+      for (const n of ex.notes) expect(pcs.has(n.midi % 12), `${ex.title}: ${n.midi}`).toBe(true)
+    }
+  })
+
+  it('legato runs pick only the first note on each string', () => {
+    const ex = generateExercise({ category: 'legato', level: 'advanced', number: 3, template: 'legato-run' })
+    ex.notes.forEach((n, i) => {
+      const newString = i === 0 || ex.notes[i - 1].string !== n.string
+      expect(Boolean(n.stroke)).toBe(newString)
+      expect(Boolean(n.tech)).toBe(!newString)
+    })
+  })
+
+  it('fingerpicking follows the chord shapes', () => {
+    for (const shape of Object.values(CHORD_SHAPES)) expect(shape.frets).toHaveLength(6)
+    const ex = generateExercise({ category: 'fingerpicking', level: 'intermediate', number: 7 })
+    for (const n of ex.notes) expect(ex.chords![n.chord!].frets[n.string]).toBe(n.fret)
+    // one bar (4 beats) per chord
+    expect(ex.notes.length).toBe(ex.chords!.length * 4 * ex.perBeat)
+  })
+
+  it('open chord shapes contain the right notes', () => {
+    const tones: Record<string, number[]> = { '': [0, 4, 7], m: [0, 3, 7], '7': [0, 4, 7, 10], maj7: [0, 4, 7, 11], m7: [0, 3, 7, 10] }
+    for (const [name, shape] of Object.entries(CHORD_SHAPES)) {
+      const [, root, suffix] = /^([A-G][#b]?)(.*)$/.exec(name)!
+      const want = new Set(tones[suffix].map((i) => (pcOf(root) + i) % 12))
+      const got = new Set(shape.frets.flatMap((f, s) => (f === null ? [] : [(STANDARD_TUNING[s] + f) % 12])))
+      expect([...got].every((pc) => want.has(pc)), name).toBe(true)
+      expect(got.has(pcOf(root)), name).toBe(true)
+    }
+  })
+
+  it('arpeggio shapes rise one note per string through every chord tone', () => {
+    const top3 = [3, 4, 5]
+    const top5 = [1, 2, 3, 4, 5]
+    for (const pcs of [[9, 0, 4], [5, 9, 0], [7, 11, 2], [11, 2, 5]])
+      for (const strings of [top3, top5]) {
+        const shape = arpeggioShape(STANDARD_TUNING, strings, pcs, null)
+        expect(shape.map((n) => n.string)).toEqual(strings)
+        shape.slice(1).forEach((n, i) => expect(n.midi).toBeGreaterThan(shape[i].midi))
+        expect(new Set(shape.map((n) => n.midi % 12))).toEqual(new Set(pcs))
+        expect(Math.max(...shape.map((n) => n.fret)) - Math.min(...shape.map((n) => n.fret))).toBeLessThanOrEqual(4)
+      }
+  })
+
+  it('harder levels unlock more exercises', () => {
+    const total = (l: (typeof LEVELS)[number]['id']) => CATEGORIES.reduce((n, c) => n + variationCount(c.id, l), 0)
+    const totals = LEVELS.map((l) => total(l.id))
+    for (let i = 1; i < totals.length; i++) expect(totals[i]).toBeGreaterThan(totals[i - 1])
+    expect(levelRank('expert')).toBe(4)
   })
 })
