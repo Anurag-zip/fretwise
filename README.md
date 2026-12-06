@@ -1,6 +1,6 @@
 # 🎸 Fretwise
 
-**Every scale, every chord, a tuner, a metronome and a structured music-theory course — built for guitarists.**
+**Every scale, every chord, a step-by-step guitar path, ear training, a tuner, a metronome and a structured music-theory course — built for guitarists.**
 
 Fretwise is a React + TypeScript web app with Google sign-in. All the music theory (note spelling, scale patterns, diatonic harmony, pitch detection) is implemented from scratch in a small, unit-tested engine.
 
@@ -17,13 +17,18 @@ Fretwise is a React + TypeScript web app with Google sign-in. All the music theo
 | **Playback** | Plucked-string synth (Karplus–Strong) plays the scale/pattern in time with the metronome while highlighting each note. |
 | **Chord library** | 529 chords / 2,069 voicings. ⓘ shows the formula, notes, how it's built, what it's used for and every chord tone on the neck. |
 | **Tuner** | Mic-based YIN pitch detection. 25 tunings (standard, E♭/D/C♯/C/B standard, Drop D/C♯/C/B/A, open D/E/G/A/C, DADGAD, 7- & 8-string, bass) + custom tuning editor, reference tones, A4 calibration. |
-| **Metronome** | Sample-accurate Web Audio scheduler, accents, subdivisions, tap tempo. A mini player stays on every page (Space to start/stop). |
+| **Metronome** | Sample-accurate Web Audio scheduler, accents, subdivisions, tap tempo. A mini player stays on every page (Space to start/stop). The **speed trainer** raises the tempo by N BPM every N bars up to a goal, then holds, stops or starts over. |
 | **Practice** | Endless exercises in 6 categories (finger warm-ups, strength & independence, legato, scale sequences, speed & shredding, fingerpicking) for 5 levels from Beginner to Expert. Each one shows the notes on the fretboard and in tab with fingering and pick strokes, a start → goal tempo, play-along with count-in and click, step-by-step instructions and the scale or chords it uses. |
 | **Guitar Path** | A 12-stage roadmap (142 steps) from first chords to mastery, with two parallel tracks (fingerstyle & classical, Indian & world music). Every step has a hand-written lesson (numbered steps, common mistakes and fixes, tips), SVG diagrams (chord boxes, fretboards, scale shapes, playable tab with pick strokes, strum patterns in 4/4, 3/4, 6/8, 5/4 and 7/8, rhythm grids, hand positions, guitar anatomy), ready-made exercises with start → goal BPM, a "done when" check, status, notes and weekly practice time. All tabs are original. |
 | **Guitar practice engine** | Six endless modes: one-minute chord changes (with personal bests), strumming, picking, scales, fretboard note quiz and rhythm reading. |
 | **Knowledge Library** | The 243 guitar-specific theory topics (sections AH–AR), each with an automatic diagram and links to the steps that use it. |
 | **Riffs & Solos** | A soloing guide, jam tracks with generated example solos, and a lick library written once in scale degrees and placed in every key and position. |
+| **Circle of fifths** | Interactive wheel of all keys with key signatures, relative minors, the diatonic chords of each key (tap to hear them), neighbouring keys and common progressions that open in the builder. |
+| **Progression builder** | Build a progression from the chords of any major or minor key plus borrowed chords and secondary dominants (each with a short "why"), see chord boxes, loop it as a backing track, get scale suggestions per progression and per chord, share it by link and jam over it in Riffs & Solos. |
+| **Ear training** | A fretboard note game (choose strings, naturals or all notes, 60-second rounds) plus interval and chord-quality drills at three levels. Streaks and personal bests are saved. |
 | **Music Theory** | The complete syllabus: 48 sections → 116 sub-headings → 1,322 topics, from acoustics and notation to jazz, Indian classical theory and guitar technique. Search and filter by importance, level, guitar relevance and status; a "Next up" suggestion; each topic has a live Wikipedia summary, video search with suggested channels, deeper reading, links into the app tools, a status (Not started / Learning / Done) and personal notes saved per user. 32 hand-written guitar lessons (with videos and practice checklists) appear on their matching topics. |
+
+| **Sync & offline** | Signed-in users' progress (theory, Guitar Path, ear-training bests) syncs across devices through Firestore. The app is an installable PWA and works offline after the first visit. |
 
 <p float="left">
   <img src="docs/chord-info.png" width="49%" />
@@ -33,21 +38,27 @@ Fretwise is a React + TypeScript web app with Google sign-in. All the music theo
 ## Tech stack
 
 - **React 19 + TypeScript + Vite**, React Router, Tailwind CSS v4
-- **Firebase Authentication** (Google provider only)
+- **Firebase Authentication** (Google provider only) and **Cloud Firestore** (optional progress sync, lazy-loaded)
+- **PWA**: web app manifest and a small hand-written service worker (`public/sw.js`)
 - **Web Audio API** — synth, metronome scheduler, microphone analysis
-- **Vitest** — tests for spelling, scale integrity, diatonic chords, pattern generation, practice exercises, the syllabus data and pitch detection
+- **Vitest** — tests for spelling, scale integrity, diatonic chords, pattern generation, practice exercises, the syllabus and Guitar Path content, harmony (circle of fifths, progressions), ear-training questions, the speed trainer, the sync merge and pitch detection
 - Chord voicings from [`@tombatossals/chords-db`](https://github.com/tombatossals/chords-db) (MIT)
 
 ```
 src/
   theory/     notes.ts · scales.ts · chords.ts · patterns.ts · tunings.ts · exercises.ts  ← pure music-theory engine (+ tests)
               guitarPractice.ts (Guitar Path practice engine) · tabSpec.ts (ASCII tab parser) · licks.ts · jam.ts
-  audio/      engine.ts (synth) · metronome.ts · pitch.ts (YIN)
+              circle.ts · progressions.ts · earTraining.ts
+  audio/      engine.ts (synth) · metronome.ts · speedTrainer.ts · pitch.ts (YIN)
+  state/      progress.ts · guitarProgress.ts · settings.tsx · sync.ts (three-way merge for cloud sync)
+  lib/        firebase.ts · auth.tsx · cloudSync.ts (Firestore)
   course/     music-theory-syllabus.json · syllabus.ts (types + helpers) · curriculum.ts (32 lessons) · lessonTopics.ts (lesson → topic map)
               guitar-path.json · guitarPath.ts (helpers) · guitar/ (types, content/stage-01…12.ts, autoDiagram.ts, image-credits.ts)
   components/ Fretboard · ChordDiagram · Tab · TheoryUI · Layout · Modal · MetronomeControls · guitar/ · solos/
   pages/      Login · Home · Scales · Chords · Practice · Tuner · Metronome · Theory · TheorySection · TheoryTopic · Solos
               GuitarHome · GuitarStage · GuitarStep · GuitarLibrary · GuitarLibraryTopic · GuitarPractice
+              Circle · Progressions · EarTraining
+public/       manifest.webmanifest · sw.js · icons/
 ```
 
 ## Getting started
@@ -69,6 +80,33 @@ Without Firebase keys the login page offers a **local demo account** so you can 
 3. **Project settings → Your apps → Web (`</>`)** → register an app and copy `apiKey`, `authDomain`, `projectId`, `appId` into `.env`.
 4. **Authentication → Settings → Authorized domains** → add your deploy domain (e.g. `fretwise.vercel.app`).
 
+### Progress sync (optional, Cloud Firestore)
+
+With Firebase configured, progress is stored in one document per user, `users/{uid}`, and merged with each
+device's local copy (local storage stays the working copy, so the app also works offline). To turn it on:
+
+1. **Build → Firestore Database → Create database** (production mode, any region).
+2. **Rules** → publish rules that let each user read and write only their own document:
+
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
+```
+
+Without a Firestore database the app keeps working; sync attempts just log a warning. The demo account never syncs.
+
+### Install as an app (PWA)
+
+Production builds register `public/sw.js`, which caches the app shell and every loaded asset, so Fretwise can be
+installed from the browser ("Install app" / "Add to Home Screen") and opened offline. The service worker is not
+registered by `npm run dev`. After changing `sw.js` itself, bump its `VERSION`.
+
 ### Deploy (Vercel)
 
 Import the GitHub repo at [vercel.com/new](https://vercel.com/new), add the four `VITE_FIREBASE_*` variables under **Environment Variables**, deploy. `vercel.json` already handles client-side routes.
@@ -82,12 +120,14 @@ Commons file page). The credit appears as the photo's caption. See `public/guita
 
 ## Roadmap
 
-- [ ] Sync Music Theory progress and notes to Firestore (cross-device)
-- [ ] Circle-of-fifths interactive page
-- [ ] Fretboard note-finding game & interval ear-training quiz
-- [ ] Speed trainer (auto-increase BPM every N bars)
-- [ ] Chord progression builder with backing playback
-- [ ] PWA / offline support
+- [x] Sync progress and notes to Firestore (cross-device)
+- [x] Circle-of-fifths interactive page
+- [x] Fretboard note-finding game & interval ear-training quiz
+- [x] Speed trainer (auto-increase BPM every N bars)
+- [x] Chord progression builder with backing playback
+- [x] PWA / offline support
+- [ ] Tuner-driven exercises (play the note, the mic checks it)
+- [ ] Practice history charts and streaks across all sections
 
 ## Licence
 
