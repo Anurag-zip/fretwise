@@ -1,6 +1,7 @@
 import { Link, useSearchParams } from 'react-router-dom'
 import { Music, Play } from 'lucide-react'
 import { PageHeader } from '../components/Layout'
+import CircleGuide from '../components/circle/CircleGuide'
 import { strum } from '../audio/engine'
 import { CIRCLE_MAJOR, circleIndex, ENHARMONIC_KEY, keySignature, relatedKeys, relativeMajor, relativeMinor } from '../theory/circle'
 import { chordsInKey, voicing } from '../theory/jam'
@@ -211,17 +212,13 @@ export default function Circle() {
             </ul>
           </section>
 
-          <section className="card p-5 text-sm leading-relaxed">
-            <h3 className="mb-2 font-display text-xl">Using the circle</h3>
-            <ul className="list-disc space-y-1 pl-5 marker:text-amber">
-              <li>To find a key signature, count steps from C: clockwise adds sharps (F♯, C♯, G♯…), anticlockwise adds flats (B♭, E♭, A♭…).</li>
-              <li>The three majors in a row and the three minors inside them are the six main chords of the middle key.</li>
-              <li>Chords that move anticlockwise (G → C → F) sound like resolving: that is the V → I cadence. Many progressions walk around the circle.</li>
-              <li>Changing key to a neighbour changes only one note, so it sounds smooth; jumping across the circle sounds dramatic.</li>
-            </ul>
-          </section>
+          <a href="#learn-what" className="card block p-5 text-sm transition hover:border-amber/50">
+            <span className="font-display text-xl">New to the circle?</span>
+            <span className="mt-1 block text-muted">Read the guide below: what it is, how to use it step by step, and all the theory behind it, with examples you can hear.</span>
+          </a>
         </div>
       </div>
+      <CircleGuide keyRoot={key} mode={mode} major={major} select={select} />
     </div>
   )
 }
