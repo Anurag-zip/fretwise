@@ -145,3 +145,114 @@ export function scoreAnswer(s: Score, correct: boolean): Score {
 }
 
 export const accuracy = (s: Score) => (s.right + s.wrong ? Math.round((100 * s.right) / (s.right + s.wrong)) : 0)
+
+// ── "Name it": hear one note or chord, then name it ───────────
+
+export type NameKind = 'note' | 'chord'
+
+/** Pitch classes of the natural notes (C D E F G A B). */
+export const NATURAL_PCS = [0, 2, 4, 5, 7, 9, 11]
+const ALL_PCS = Array.from({ length: 12 }, (_, i) => i)
+
+/** A reference note (C4) played before the question, so the answer is heard relative to it. */
+export const REFERENCE_MIDI = 60
+
+export interface NameSettings {
+  kind: NameKind
+  /** Ask only natural notes (C D E F G A B) as notes or chord roots. */
+  naturalOnly: boolean
+  /** Play the reference C first. */
+  reference: boolean
+  /** Chord qualities asked when kind is 'chord'. */
+  qualities: string[]
+}
+
+export interface NameQuestion {
+  kind: NameKind
+  /** Pitch class of the note or chord root (0 = C). */
+  pc: number
+  /** Chord-type suffix, or null for a single note. */
+  suffix: string | null
+  /** MIDI notes to play together. */
+  notes: number[]
+}
+
+/** A random note (C3–B4) or root-position chord (root C3–B3), never the same as `previous`. */
+export function nameQuestion(rand: Rand, s: NameSettings, previous?: NameQuestion): NameQuestion {
+  const pcs = s.naturalOnly ? NATURAL_PCS : ALL_PCS
+  const qualities = s.kind === 'chord' ? s.qualities : [null]
+  const choices = pcs.length * qualities.length
+  for (;;) {
+    const pc = pick(rand, pcs)
+    const suffix = pick(rand, qualities)
+    if (previous && choices > 1 && previous.pc === pc && previous.suffix === suffix) continue
+    if (suffix === null) return { kind: 'note', pc, suffix, notes: [48 + pc + (rand() < 0.5 ? 0 : 12)] }
+    return { kind: 'chord', pc, suffix, notes: chordNotes(pc, suffix) }
+  }
+}
+
+/** A root-position chord on the root C3–B3 (pitch class `pc`), as MIDI notes. */
+export function chordNotes(pc: number, suffix: string): number[] {
+  const type = chordTypeBySuffix(suffix)
+  if (!type) throw new Error(`Unknown chord type ${suffix}`)
+  return type.formula.map((l) => 48 + pc + degreeSemis(l))
+}
+
+/** Display name of each pitch class, as guitar charts usually write it. */
+export const PC_LABELS = ['C', 'C♯/D♭', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B']
+
+/** Checks an answer: the note (or chord root) and, for chords, the quality. */
+export function checkName(q: NameQuestion, pc: number, suffix: string | null) {
+  const root = pc === q.pc
+  const quality = q.suffix === null || suffix === q.suffix
+  return { root, quality, correct: root && quality }
+}
+
+// ── Drill settings, read from the page URL ────────────────────
+
+export interface IntervalSettings {
+  level: IntervalLevel
+  direction: Direction
+}
+export interface ChordSettings {
+  qualities: string[]
+}
+export interface FretSettings {
+  /** String indexes, 0 = low E. */
+  strings: number[]
+  naturalOnly: boolean
+}
+
+/** Anything with URLSearchParams' get(). */
+export interface ParamSource {
+  get(name: string): string | null
+}
+
+const oneOf = <T extends string>(value: string | null, allowed: readonly T[], fallback: T): T => ((allowed as readonly string[]).includes(value ?? '') ? (value as T) : fallback)
+
+function qualityList(value: string | null, fallback: string[]): string[] {
+  const list = (value ?? '').split(',').filter((q) => QUALITIES.some((x) => x.suffix === q))
+  return list.length ? [...new Set(list)] : fallback
+}
+
+export const intervalSettings = (p: ParamSource): IntervalSettings => ({
+  level: oneOf(p.get('level'), ['easy', 'medium', 'all'] as const, 'easy'),
+  direction: oneOf(p.get('dir'), ['up', 'down', 'together'] as const, 'up'),
+})
+
+export const chordSettings = (p: ParamSource): ChordSettings => ({ qualities: qualityList(p.get('q'), QUALITY_LEVELS.triads) })
+
+export function fretSettings(p: ParamSource): FretSettings {
+  const strings = (p.get('strings') ?? '')
+    .split(',')
+    .filter((x) => /^[0-5]$/.test(x))
+    .map(Number)
+  return { strings: strings.length ? [...new Set(strings)].sort() : [0, 1], naturalOnly: p.get('all') !== '1' }
+}
+
+export const nameSettings = (p: ParamSource): NameSettings => ({
+  kind: oneOf(p.get('kind'), ['note', 'chord'] as const, 'note'),
+  naturalOnly: p.get('all') !== '1',
+  reference: p.get('ref') !== '0',
+  qualities: qualityList(p.get('q'), ['major', 'minor']),
+})
