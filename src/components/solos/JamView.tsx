@@ -4,6 +4,7 @@ import Fretboard, { type Dot } from '../Fretboard'
 import PhrasePlayer from './PhrasePlayer'
 import { metronome } from '../../audio/metronome'
 import { BACKINGS, ROLE_INFO, avoidNotes, backingById, chordsInKey, exampleSolo, optionNotes, type ScaleRole } from '../../theory/jam'
+import { decodeChords, encodeChords, romanString, toBacking } from '../../theory/progressions'
 import { allNotes, buildPattern } from '../../theory/patterns'
 import { scaleRun, STANDARD_TUNING } from '../../theory/exercises'
 import { scaleNoteNames, searchLicks, STRING_NAMES } from '../../theory/licks'
@@ -23,8 +24,11 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, N
 export default function JamView() {
   const [params, setParams] = useSearchParams()
   const { settings } = useSettings()
-  const backing = backingById(params.get('backing') ?? '')
   const key = ROOTS.includes(params.get('key') ?? '') ? params.get('key')! : 'G'
+  // a progression from the builder (/progressions), passed in the URL
+  const custom = params.get('backing') === 'custom' ? decodeChords(params.get('c')) : []
+  const customMode = params.get('mode') === 'minor' ? 'minor' : 'major'
+  const backing = custom.length ? toBacking({ key, mode: customMode, chords: custom }, `Your progression: ${romanString({ chords: custom })}`) : backingById(params.get('backing') ?? '')
   const opt = backing.options[clamp(Number(params.get('opt') ?? 0), 0, backing.options.length - 1)]
   const scale = scaleById(opt.scale)
   const box = clamp(Number(params.get('box') ?? 0), 0, scale.intervals.length - 1)
@@ -82,10 +86,18 @@ export default function JamView() {
       <section className="card p-4">
         <span className="label">1 · The backing track</span>
         <div className="mb-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+          {custom.length > 0 && (
+            <div className="rounded-xl border border-amber bg-amber/10 p-3">
+              <div className="text-sm font-semibold text-amber">{backing.name}</div>
+              <Link className="text-xs text-muted underline hover:text-cream" to={`/progressions?key=${encodeURIComponent(key)}&mode=${customMode}&c=${encodeChords(custom)}`}>
+                Edit it in the progression builder
+              </Link>
+            </div>
+          )}
           {BACKINGS.map((b) => (
             <button
               key={b.id}
-              onClick={() => set({ backing: b.id, opt: null, chord: null, box: null })}
+              onClick={() => set({ backing: b.id, opt: null, chord: null, box: null, c: null, mode: null })}
               className={`rounded-xl border p-3 text-left transition ${b.id === backing.id ? 'border-amber bg-amber/10' : 'border-line bg-panel-2 hover:border-amber/50'}`}
             >
               <div className={`text-sm font-semibold ${b.id === backing.id ? 'text-amber' : ''}`}>{b.name}</div>

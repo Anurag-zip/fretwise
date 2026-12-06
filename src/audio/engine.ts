@@ -119,8 +119,10 @@ function clickAt(when: number, accent: boolean, volume = 0.6): OscillatorNode {
 export interface SequenceOptions {
   /** Beats of click before the first note. */
   countIn?: number
-  /** Click on every beat while playing (accent every 4th beat). */
+  /** Click on every beat while playing (accent on the first beat of each bar). */
   click?: boolean
+  /** Beats per bar for the click accent (default 4). */
+  beatsPerBar?: number
   /** Don't sound the notes, only the click and onStep callbacks (for playing along). */
   mute?: boolean
   /** Start again from the first note (without a count-in) instead of stopping. */
@@ -166,7 +168,7 @@ export function playSequence(
         if (onBeat) sources.push(clickAt(next, beatNo === 0))
       } else {
         const i = slot
-        if (opts.click && onBeat) sources.push(clickAt(next, slot % (perBeat * 4) === 0, 0.45))
+        if (opts.click && onBeat) sources.push(clickAt(next, slot % (perBeat * (opts.beatsPerBar ?? 4)) === 0, 0.45))
         const m = midis[i]
         if (!opts.mute && m !== null) for (const n of Array.isArray(m) ? m : [m]) sources.push(playNote(n, next, Array.isArray(m) ? 0.4 : 0.55))
         const extra = opts.onSchedule?.(i, next)

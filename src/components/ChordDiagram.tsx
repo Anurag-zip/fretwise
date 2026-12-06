@@ -23,7 +23,7 @@ export default function ChordDiagram({ v, size = 150 }: { v: Voicing; size?: num
   const y = (f: number) => padTop + (f - 0.5) * fy
 
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} role="img" aria-label="Chord diagram">
+    <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} overflow="visible" role="img" aria-label="Chord diagram">
       {/* nut or base fret label */}
       {v.baseFret === 1 ? (
         <rect x={padX - 1} y={padTop - 5} width={gridW + 2} height="5" fill="#efe6d6" rx="1" />

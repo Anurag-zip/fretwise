@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import type { Status } from '../course/syllabus'
 import { LESSON_TOPICS } from '../course/lessonTopics'
+import { theoryKey as key } from './sync'
 
 // Music Theory progress (status + personal notes per topic), stored per user in localStorage.
-// (Next step: sync to Firestore so progress follows the user across devices.)
+// Signed-in users also get it synced to Firestore (see lib/cloudSync.ts).
 
 interface Stored {
   /** Only topics that have been started; anything missing is "not-started". */
@@ -11,7 +12,6 @@ interface Stored {
   notes: Record<string, string>
 }
 
-const key = (uid: string) => `fretwise.theory.${uid}`
 /** The old course stored an array of completed lesson ids here. */
 const legacyKey = (uid: string) => `fretwise.progress.${uid}`
 

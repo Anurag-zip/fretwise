@@ -14,21 +14,35 @@ React 19 + TypeScript + Vite, React Router, Tailwind CSS v4 (theme tokens in `sr
 
 ## Layout
 - `src/theory/` — pure music-theory engine (notes, scales, chords, patterns, tunings, practice-exercise generator in `exercises.ts`, lick/riff library in `licks.ts` — phrases written once in scale-degree notation and auto-placed in every key and position — and backing-track progressions + example-solo generator in `jam.ts`). No React here. Add tests in `theory.test.ts` / `solos.test.ts` for any change.
-- `src/audio/` — synth (`engine.ts`), metronome scheduler, YIN pitch detection.
+- `src/theory/` also holds `circle.ts` (key signatures, related keys), `progressions.ts` (diatonic/borrowed palettes, presets, URL encoding, scale options) and `earTraining.ts` (interval/chord/fretboard questions, scoring), all tested in `harmony.test.ts` / `earTraining.test.ts`.
+- `src/audio/` — synth (`engine.ts`), metronome scheduler with the speed trainer (`speedTrainer.ts`, tested), YIN pitch detection.
 - `src/course/` — Music Theory content: `music-theory-syllabus.json` (the syllabus, do not hand-edit; loaded with a dynamic import), `syllabus.ts` (types + helpers, tested in `syllabus.test.ts`), `curriculum.ts` (32 hand-written lessons), `lessonTopics.ts` (which topic shows each lesson), `appLinks.ts` (topic-title → app-link keyword map), `explanations/<SECTION>.ts` (hand-written "In plain words" text + per-topic practice tasks for every topic, lazy-loaded via `explanations.ts`, tested in `explanations.test.ts`), `practice.ts` (per-section practice tasks, deep links into Scales/Chords/Practice/Tuner/Metronome/Riffs & Solos, and section capstone activities), `soloGuide.ts` (the Riffs & Solos guide chapters).
 - `src/components/` — Fretboard (SVG), ChordDiagram, Tab (tablature: rests, bends, slides, double stops, palm mutes), TheoryUI (badges, filters, topic rows), Layout, Modal, MetronomeControls, `solos/` (PhrasePlayer, GuideView, JamView, LibraryView for the Riffs & Solos page).
-- `src/pages/` — one file per route (Music Theory: `Theory`, `TheorySection`, `TheoryTopic`; Riffs & Solos: `Solos` at `/solos?tab=guide|jam|library`; old `/course` URLs redirect).
+- `src/course/guitar-path.json` — the Guitar Path roadmap (12 stages, 142 steps GP-001…GP-142; stages 8 and 10 are parallel tracks). Do not hand-edit, and never invent steps. Helpers in `guitarPath.ts` (tested in `guitarPath.test.ts`).
+- `src/course/guitar/` — `types.ts` (StepContent, DiagramSpec, ExercisePreset), `content/stage-NN.ts` (lesson content per stage, lazy-loaded), `autoDiagram.ts` (keyword → diagram fallback for Knowledge Library topics AH–AR), `image-credits.ts` (credits for optional photos in `public/guitar/`).
+- `src/components/guitar/` — Diagrams (renders every DiagramSpec), HandPositionDiagram, GuitarAnatomy, PracticeEngine (6 modes + PresetExercise), GuitarUI, StepPhoto. `src/state/guitarProgress.ts` holds per-user step status, notes, chord-change bests and practice minutes.
+- `src/pages/` — one file per route (Music Theory: `Theory`, `TheorySection`, `TheoryTopic`; Riffs & Solos: `Solos` at `/solos?tab=guide|jam|library`; tools `Circle` `/circle` (with the long-form guide in `components/circle/CircleGuide.tsx`: 17 chapters whose examples are computed by `theory/circle.ts`, tested in `circleGuide.test.ts`), `Progressions` `/progressions?key=&mode=&c=`, `EarTraining` `/ear?mode=path|name|intervals|chords|fretboard` (drills in `components/ear/`, settings in the URL and parsed by `theory/earTraining.ts`; the guided path is data in `course/earPath.ts`, stage progress in `state/earProgress.ts`); old `/course` URLs redirect). The desktop nav groups Tuner, Metronome and these tools under a "Tools" menu (`Layout.tsx`).
+- `src/state/sync.ts` (pure three-way merge, tested in `sync.test.ts`) + `src/lib/cloudSync.ts` (Firestore `users/{uid}`, lazy-loaded) sync theory, Guitar Path and ear-training data for signed-in users. A new per-user store that should follow the user must be added to `Synced` in `sync.ts`.
+- PWA: `public/manifest.webmanifest`, `public/icons/`, `public/sw.js` (registered in production only; bump `VERSION` when changing it).
 
 ## Conventions
 - Spell notes correctly for the key (use `spell()` in `notes.ts`, never hard-code sharps).
 - Display accidentals with `fmt()` / `fmtDegree()`.
 - Without Firebase keys in `.env`, the login page offers a local demo account.
-- Per-user data (Music Theory status + notes) lives in `src/state/progress.ts` (localStorage, keyed by uid).
+- Per-user data lives in localStorage keyed by uid (`progress.ts`, `guitarProgress.ts`, ear bests); keys come from `state/sync.ts`.
 - Small, focused commits with clear messages.
+
+## Writing Guitar Path stage content
+Each `src/course/guitar/content/stage-NN.ts` default-exports `Record<stepId, StepContent>` with **exactly** the step ids of that stage. Tests check completeness and validate every diagram and exercise, so run `npm test` after each edit.
+- `StepContent`: `intro` (what and why), `steps` (numbered instructions, built from the step's `howToPractise` and ending with its `doneWhen`), `mistakes` ({mistake, fix}), `tips`, `diagrams` (≥ 1), `exercises` (≥ 1, `bpm: [start, goal]` with start ≤ goal).
+- Diagram types: `chord` (frets low E → high e, 6 entries, null = muted), `fretboard` (`"string:fret:label"`, string 6 = low E), `scale` (an id from `theory/scales.ts`, `box` 0-based, `nps3` for 3-notes-per-string), `tab` (optional `tuning` id from `theory/tunings.ts`, `perBeat`), `picking` (tab + `picks: 'D U'`), `strum` (tokens D U X -, `>` accent, optional meter prefix `3/4`, `6/8`, `5/4`, `7/8`), `rhythm` (grid of `x`/`-`, length 4, 8, 12 or 16), `hand` (a HandView), `anatomy`.
+- Exercises: `chord-changes` may only use chords in `CHORD_SHAPES` (`theory/exercises.ts`; add a shape and its test if needed); `scale` uses scale ids; `picking` patterns are spider/chromatic/string-skip/alternate; `notes` strings are 0 = low E … 5 = high e.
+- Tabs: ASCII with equal-width string labels; `h` `p` `/` `\` prefixes, `7b` whole-step bend, `7b8` half-step bend, `x` dead note, `~` vibrato, `.` a rest (on any one string), a `PM` line for palm mutes. Every bar must hold `perBeat × beatsPerBar` columns (default 2 × 4; set `beatsPerBar: 3` for 3/4, `perBeat: 3, beatsPerBar: 2` for 6/8) and the tests check it. Keep columns aligned (generate them with a small script rather than by hand).
+- **Original material only.** Song names are fine in `songs`, but never lyrics or tabs of copyrighted songs. Images: own photos or Wikimedia Commons only, credited in `image-credits.ts`.
 
 ## Before the first push
 The initial commit has a placeholder author. After `git config user.name/user.email` are set, run
 `git commit --amend --reset-author --no-edit` so it counts on the owner's contribution graph.
 
 ## Roadmap
-Firestore progress sync · circle-of-fifths page · fretboard note game & ear training · speed trainer · chord-progression builder · PWA.
+Done: Firestore progress sync, circle of fifths, fretboard game & ear training, speed trainer, progression builder, PWA. Next: tuner-driven exercises · practice history charts.

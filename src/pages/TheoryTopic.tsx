@@ -1,8 +1,9 @@
-import { Fragment, useEffect, useState } from 'react'
+import { Fragment, useEffect, useState, type ReactNode } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, BookOpen, ChevronRight, ExternalLink, GraduationCap, Guitar, Lightbulb, NotebookPen, PlayCircle, Sparkles, Telescope } from 'lucide-react'
 import { GuitarMark, ImportanceStars, LevelBadge, LoadingSyllabus, StatusDot } from '../components/TheoryUI'
-import { IMPORTANCE_LABELS, STATUS_LABELS, getTopic, nextTopic, prevTopic, type Status } from '../course/syllabus'
+import { IMPORTANCE_LABELS, STATUS_LABELS, getTopic, nextTopic, prevTopic, type Status, type TopicEntry } from '../course/syllabus'
+import { LIBRARY_SECTIONS } from '../course/guitarPath'
 import { lessonsForTopic } from '../course/lessonTopics'
 import { loadExplanations, type Explanation } from '../course/explanations'
 import { practiceFor, type PracticeActivity } from '../course/practice'
@@ -69,15 +70,25 @@ function Rich({ text }: { text: string }) {
 
 const STATUSES: Status[] = ['not-started', 'learning', 'done']
 
-export default function TheoryTopic() {
+interface Props {
+  /** Show the topic as part of the Guitar Knowledge Library (sections AH–AR) instead of Music Theory. */
+  library?: boolean
+  /** Extra cards placed after the explanation (the library adds a diagram and Guitar Path links). */
+  extra?: ReactNode
+}
+
+export default function TheoryTopic({ library = false, extra }: Props) {
   const { topicId = '' } = useParams()
   const navigate = useNavigate()
   const idx = useSyllabus()
   const { user } = useAuth()
   const { statusOf, setStatus, noteOf, setNote } = useProgress(user!.uid)
+  const topicPath = (id: string) => (library ? `/guitar/library/${id}` : `/theory/topic/${id}`)
+  // the library pages only move through the library's own sections
+  const scoped = (e: TopicEntry | undefined) => (e && (!library || LIBRARY_SECTIONS.includes(e.section.id)) ? e : undefined)
   const entry = idx && idx !== 'error' ? getTopic(idx, topicId) : undefined
-  const prev = idx && idx !== 'error' ? prevTopic(idx, topicId) : undefined
-  const next = idx && idx !== 'error' ? nextTopic(idx, topicId) : undefined
+  const prev = idx && idx !== 'error' ? scoped(prevTopic(idx, topicId)) : undefined
+  const next = idx && idx !== 'error' ? scoped(nextTopic(idx, topicId)) : undefined
   const wiki = useWikipedia(entry?.topic.wikipediaTitle ?? null)
   const explanation = useExplanation(entry?.section.id, topicId)
 
@@ -86,15 +97,16 @@ export default function TheoryTopic() {
     const onKey = (e: KeyboardEvent) => {
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
       if (/INPUT|TEXTAREA|SELECT/.test((e.target as HTMLElement).tagName)) return
-      if (e.key === 'ArrowLeft' && prev) navigate(`/theory/topic/${prev.topic.id}`)
-      if (e.key === 'ArrowRight' && next) navigate(`/theory/topic/${next.topic.id}`)
+      if (e.key === 'ArrowLeft' && prev) navigate(library ? `/guitar/library/${prev.topic.id}` : `/theory/topic/${prev.topic.id}`)
+      if (e.key === 'ArrowRight' && next) navigate(library ? `/guitar/library/${next.topic.id}` : `/theory/topic/${next.topic.id}`)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [prev, next, navigate])
+  }, [prev, next, navigate, library])
 
   if (!idx || idx === 'error') return <LoadingSyllabus failed={idx === 'error'} />
-  if (!entry) return <Navigate to="/theory" replace />
+  if (!entry) return <Navigate to={library ? '/guitar/library' : '/theory'} replace />
+  if (library && !scoped(entry)) return <Navigate to={`/theory/topic/${topicId}`} replace />
 
   const { topic, section, subheading } = entry
   const status = statusOf(topic.id)
@@ -104,19 +116,35 @@ export default function TheoryTopic() {
 
   return (
     <div className="mx-auto max-w-5xl">
-      <nav className="mb-4 flex flex-wrap items-center gap-1 text-sm text-muted" aria-label="Breadcrumb">
-        <Link to="/theory" className="hover:text-cream">
-          Music Theory
-        </Link>
-        <ChevronRight size={14} />
-        <Link to={`/theory/${section.id}`} className="hover:text-cream">
-          {section.id} · {section.title}
-        </Link>
-        <ChevronRight size={14} />
-        <Link to={`/theory/${section.id}#${subheading.id}`} className="hover:text-cream">
-          {subheading.title}
-        </Link>
-      </nav>
+      {library ? (
+        <nav className="mb-4 flex flex-wrap items-center gap-1 text-sm text-muted" aria-label="Breadcrumb">
+          <Link to="/guitar" className="hover:text-cream">
+            Guitar
+          </Link>
+          <ChevronRight size={14} />
+          <Link to="/guitar/library" className="hover:text-cream">
+            Knowledge Library
+          </Link>
+          <ChevronRight size={14} />
+          <Link to={`/guitar/library#${subheading.id}`} className="hover:text-cream">
+            {section.title} · {subheading.title}
+          </Link>
+        </nav>
+      ) : (
+        <nav className="mb-4 flex flex-wrap items-center gap-1 text-sm text-muted" aria-label="Breadcrumb">
+          <Link to="/theory" className="hover:text-cream">
+            Music Theory
+          </Link>
+          <ChevronRight size={14} />
+          <Link to={`/theory/${section.id}`} className="hover:text-cream">
+            {section.id} · {section.title}
+          </Link>
+          <ChevronRight size={14} />
+          <Link to={`/theory/${section.id}#${subheading.id}`} className="hover:text-cream">
+            {subheading.title}
+          </Link>
+        </nav>
+      )}
 
       <header className="mb-6">
         <div className="mb-1 font-mono text-sm text-muted">{topic.id}</div>
@@ -138,6 +166,8 @@ export default function TheoryTopic() {
       <div className="grid gap-5 lg:grid-cols-[1fr_300px]">
         <div className="min-w-0 space-y-5">
           {explanation !== null && <ExplanationCard explanation={explanation} />}
+
+          {extra}
 
           {lessons.map((l) => (
             <LessonCard key={l.id} lesson={l} />
@@ -194,7 +224,9 @@ export default function TheoryTopic() {
             )}
             <p className="mt-2 flex gap-2 text-sm text-muted">
               <Lightbulb size={16} className="mt-0.5 shrink-0 text-amber" />
-              Tip: in a long video, open the <strong className="text-cream">Chapters</strong> in the description, or search the transcript (… → Show transcript) for “{topic.title.split(/[(:]/)[0].trim()}”.
+              <span>
+                Tip: in a long video, open the <strong className="text-cream">Chapters</strong> in the description, or search the transcript (… → Show transcript) for “{topic.title.split(/[(:]/)[0].trim()}”.
+              </span>
             </p>
           </section>
 
@@ -249,19 +281,19 @@ export default function TheoryTopic() {
 
       <div className="mt-8 flex flex-wrap justify-between gap-3">
         {prev ? (
-          <Link to={`/theory/topic/${prev.topic.id}`} className="btn-ghost max-w-full" title="Previous topic (←)">
+          <Link to={topicPath(prev.topic.id)} className="btn-ghost max-w-full" title="Previous topic (←)">
             <ArrowLeft size={14} className="shrink-0" /> <span className="truncate">{prev.topic.title}</span>
           </Link>
         ) : (
           <span />
         )}
         {next && (
-          <Link to={`/theory/topic/${next.topic.id}`} className="btn-primary max-w-full" title="Next topic (→)">
+          <Link to={topicPath(next.topic.id)} className="btn-primary max-w-full" title="Next topic (→)">
             <span className="truncate">{next.topic.title}</span> <ArrowRight size={14} className="shrink-0" />
           </Link>
         )}
       </div>
-      <p className="mt-2 text-center text-xs text-muted">Tip: use the ← and → keys to move through the syllabus.</p>
+      <p className="mt-2 text-center text-xs text-muted">Tip: use the ← and → keys to move through the {library ? 'library' : 'syllabus'}.</p>
     </div>
   )
 }

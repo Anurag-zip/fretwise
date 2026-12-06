@@ -50,9 +50,9 @@ export function ProgressBar({ pct, className = '' }: { pct: number; className?: 
 }
 
 /** One topic in a list: id, title, stars, level, guitar mark, status. */
-export function TopicRow({ topic, status, context }: { topic: Topic; status: Status; context?: string }) {
+export function TopicRow({ topic, status, context, to }: { topic: Topic; status: Status; context?: string; to?: string }) {
   return (
-    <Link to={`/theory/topic/${topic.id}`} className="flex items-center gap-3 rounded-xl px-3 py-2 transition hover:bg-panel-2">
+    <Link to={to ?? `/theory/topic/${topic.id}`} className="flex items-center gap-3 rounded-xl px-3 py-2 transition hover:bg-panel-2">
       <StatusDot status={status} />
       <span className="w-14 shrink-0 font-mono text-xs text-muted">{topic.id}</span>
       <span className="min-w-0 flex-1">

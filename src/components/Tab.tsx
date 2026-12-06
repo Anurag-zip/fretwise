@@ -3,8 +3,10 @@ import type { ExNote, Stroke } from '../theory/exercises'
 interface Props {
   /** One entry per rhythmic slot; null is a rest (or a held note). */
   notes: (ExNote | null)[]
-  /** Slots per beat; a bar is four beats. */
+  /** Slots per beat. */
   perBeat: number
+  /** Beats per bar (default 4). */
+  beatsPerBar?: number
   /** String names, lowest string first. */
   stringNames: string[]
   /** Index of the slot being played, or null. */
@@ -33,8 +35,8 @@ function NoteText({ n, on }: { n: ExNote; on: boolean }) {
 }
 
 /** Guitar tablature (highest string on top) with fingering and pick strokes underneath. */
-export default function Tab({ notes, perBeat, stringNames, active, barLabel, onNoteClick }: Props) {
-  const perBar = perBeat * 4
+export default function Tab({ notes, perBeat, beatsPerBar = 4, stringNames, active, barLabel, onNoteClick }: Props) {
+  const perBar = perBeat * beatsPerBar
   const bars = Array.from({ length: Math.ceil(notes.length / perBar) }, (_, b) => notes.slice(b * perBar, (b + 1) * perBar))
   const rows = stringNames.map((_, s) => stringNames.length - 1 - s) // high string first
   const anyPm = notes.some((n) => n?.palmMute)

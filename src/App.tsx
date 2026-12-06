@@ -1,6 +1,7 @@
 import { lazy, Suspense, type ReactNode } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom'
 import { AuthProvider, useAuth } from './lib/auth'
+import { useCloudSync } from './lib/cloudSync'
 import { SettingsProvider } from './state/settings'
 import { LESSON_TOPICS } from './course/lessonTopics'
 import Layout from './components/Layout'
@@ -16,10 +17,20 @@ const Metronome = lazy(() => import('./pages/Metronome'))
 const Theory = lazy(() => import('./pages/Theory'))
 const TheorySection = lazy(() => import('./pages/TheorySection'))
 const TheoryTopic = lazy(() => import('./pages/TheoryTopic'))
+const GuitarHome = lazy(() => import('./pages/GuitarHome'))
+const GuitarStage = lazy(() => import('./pages/GuitarStage'))
+const GuitarStep = lazy(() => import('./pages/GuitarStep'))
+const GuitarLibrary = lazy(() => import('./pages/GuitarLibrary'))
+const GuitarLibraryTopic = lazy(() => import('./pages/GuitarLibraryTopic'))
+const GuitarPractice = lazy(() => import('./pages/GuitarPractice'))
+const Circle = lazy(() => import('./pages/Circle'))
+const Progressions = lazy(() => import('./pages/Progressions'))
+const EarTraining = lazy(() => import('./pages/EarTraining'))
 
 function Protected({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth()
-  if (loading) return <div className="grid min-h-screen place-items-center text-muted">Loading…</div>
+  const synced = useCloudSync(user)
+  if (loading || !synced) return <div className="grid min-h-screen place-items-center text-muted">Loading…</div>
   if (!user) return <Navigate to="/login" replace />
   return <>{children}</>
 }
@@ -55,9 +66,18 @@ export default function App() {
                 <Route path="solos" element={<Solos />} />
                 <Route path="tuner" element={<Tuner />} />
                 <Route path="metronome" element={<Metronome />} />
+                <Route path="circle" element={<Circle />} />
+                <Route path="progressions" element={<Progressions />} />
+                <Route path="ear" element={<EarTraining />} />
                 <Route path="theory" element={<Theory />} />
                 <Route path="theory/:sectionId" element={<TheorySection />} />
                 <Route path="theory/topic/:topicId" element={<TheoryTopic />} />
+                <Route path="guitar" element={<GuitarHome />} />
+                <Route path="guitar/stage/:n" element={<GuitarStage />} />
+                <Route path="guitar/step/:id" element={<GuitarStep />} />
+                <Route path="guitar/library" element={<GuitarLibrary />} />
+                <Route path="guitar/library/:topicId" element={<GuitarLibraryTopic />} />
+                <Route path="guitar/practice" element={<GuitarPractice />} />
                 <Route path="course" element={<Navigate to="/theory" replace />} />
                 <Route path="course/:id" element={<LegacyLesson />} />
               </Route>
