@@ -26,6 +26,7 @@ Fretwise is a React + TypeScript web app with Google sign-in. All the music theo
 | **Circle of fifths** | Interactive wheel of all keys with key signatures, relative minors, the diatonic chords of each key (tap to hear them), neighbouring keys and common progressions that open in the builder. |
 | **Progression builder** | Build a progression from the chords of any major or minor key plus borrowed chords and secondary dominants (each with a short "why"), see chord boxes, loop it as a backing track, get scale suggestions per progression and per chord, share it by link and jam over it in Riffs & Solos. |
 | **Chords → scales** | Type the chords of a song (or tap them in, or pick an example; capo/transpose supported). It finds the key with a confidence score and its reasons, explains every chord (roman numeral, in the key / secondary dominant / borrowed / major V), and gives five ways to solo, from one pentatonic for the whole song to a scale per chord, as a "which scale, in which order" timeline with the notes to change and the notes to land on. Fretboards show the whole neck, one box, all five boxes or chord by chord, following the chords as they play. Press "New solo" for an endless supply of example solos built from the chosen approach and view (one box, all five boxes, the whole neck, or chord by chord) at three speeds (melodic eighth notes, fast 16ths, very fast 16th-note triplets with runs, sequences, pedal licks and arpeggios): shown as tab, on the fretboard and as notes bar by bar, playable with or without the backing. A practice plan and a 14-chapter illustrated beginner guide explain how to do it yourself. |
+| **Looper** | A multitrack looper in the browser. Record your voice or guitar through the mic: the first take sets the loop length (free length, with the tempo worked out from it, or a set number of bars), and every track after it is exactly as long. Overdub layers, undo a layer, add as many tracks as you like. Add drum tracks from 31 styles in 9 categories (rock, pop, funk, hip-hop, electronic, jazz, Latin, country…) with endless seeded variations, fills and three kits, plus bass (9 styles, 4 sounds) and keys (10 styles, 5 sounds) that follow the chords you type. Every track has mute, solo, volume, pan, a level meter and its own chain of 13 effects (reverb, delay, distortion, chorus, flanger, phaser, tremolo, auto-pan, filter, auto-wah, EQ, compressor, bitcrusher) with presets. Latency compensation, count-in, click, monitoring and WAV export. Sessions are saved on the device (IndexedDB). |
 | **Ear training** | A 20-stage guided path (why, how, practice away from the screen, and a drill with a goal that ticks the stage off), plus five drills: *Name it* (hear a note or chord against a reference C, replay it, pick it on a keyboard, submit and compare), intervals, chord qualities and a fretboard note game with 60-second rounds. Streaks, bests and path progress are saved and synced. |
 | **Music Theory** | The complete syllabus: 48 sections → 116 sub-headings → 1,322 topics, from acoustics and notation to jazz, Indian classical theory and guitar technique. Search and filter by importance, level, guitar relevance and status; a "Next up" suggestion; each topic has a live Wikipedia summary, video search with suggested channels, deeper reading, links into the app tools, a status (Not started / Learning / Done) and personal notes saved per user. 32 hand-written guitar lessons (with videos and practice checklists) appear on their matching topics. |
 
@@ -42,7 +43,7 @@ Fretwise is a React + TypeScript web app with Google sign-in. All the music theo
 - **Firebase Authentication** (Google provider only) and **Cloud Firestore** (optional progress sync, lazy-loaded)
 - **PWA**: web app manifest and a small hand-written service worker (`public/sw.js`)
 - **Web Audio API** — synth, metronome scheduler, microphone analysis
-- **Vitest** — tests for spelling, scale integrity, diatonic chords, pattern generation, practice exercises, the syllabus and Guitar Path content, harmony (circle of fifths, progressions), ear-training questions, the speed trainer, the sync merge and pitch detection
+- **Vitest** — tests for spelling, scale integrity, diatonic chords, pattern generation, practice exercises, the syllabus and Guitar Path content, harmony (circle of fifths, progressions), ear-training questions, the speed trainer, the sync merge, pitch detection and the looper (drum/bass/keys generators, session maths, effects, WAV encoding)
 - Chord voicings from [`@tombatossals/chords-db`](https://github.com/tombatossals/chords-db) (MIT)
 
 ```
@@ -50,15 +51,17 @@ src/
   theory/     notes.ts · scales.ts · chords.ts · patterns.ts · tunings.ts · exercises.ts  ← pure music-theory engine (+ tests)
               guitarPractice.ts (Guitar Path practice engine) · tabSpec.ts (ASCII tab parser) · licks.ts · jam.ts
               circle.ts · progressions.ts · earTraining.ts · derive.ts (chords → key → scales) · deriveSolo.ts
+              loopKit.ts (drum grooves, bass lines and keys parts for the looper)
   audio/      engine.ts (synth) · metronome.ts · speedTrainer.ts · pitch.ts (YIN)
+              looper/ (engine.ts · recorder.ts (AudioWorklet) · effects.ts · instruments.ts · session.ts · storage.ts (IndexedDB) · wav.ts)
   state/      progress.ts · guitarProgress.ts · settings.tsx · sync.ts (three-way merge for cloud sync)
   lib/        firebase.ts · auth.tsx · cloudSync.ts (Firestore)
   course/     music-theory-syllabus.json · syllabus.ts (types + helpers) · curriculum.ts (32 lessons) · lessonTopics.ts (lesson → topic map)
               guitar-path.json · guitarPath.ts (helpers) · guitar/ (types, content/stage-01…12.ts, autoDiagram.ts, image-credits.ts)
-  components/ Fretboard · ChordDiagram · Tab · TheoryUI · Layout · Modal · MetronomeControls · guitar/ · solos/ · circle/ · ear/ · derive/
+  components/ Fretboard · ChordDiagram · Tab · TheoryUI · Layout · Modal · MetronomeControls · guitar/ · solos/ · circle/ · ear/ · derive/ · looper/
   pages/      Login · Home · Scales · Chords · Practice · Tuner · Metronome · Theory · TheorySection · TheoryTopic · Solos
               GuitarHome · GuitarStage · GuitarStep · GuitarLibrary · GuitarLibraryTopic · GuitarPractice
-              Circle · Progressions · EarTraining · Derive
+              Circle · Progressions · EarTraining · Derive · Looper
 public/       manifest.webmanifest · sw.js · icons/
 ```
 
