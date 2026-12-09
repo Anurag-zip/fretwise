@@ -2,11 +2,12 @@
 
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Check, Minus, Pause, Play, Plus, Volume2 } from 'lucide-react'
+import { ArrowRight, Check, Dices, Minus, Pause, Play, Plus, Volume2 } from 'lucide-react'
 import ChordInput from './ChordInput'
 import ScaleNeck, { NeckLegend, type NeckLabels } from './ScaleNeck'
 import { playChords, playScale } from './sound'
 import ChordDiagram from '../ChordDiagram'
+import PhrasePlayer from '../solos/PhrasePlayer'
 import { firstVoicing } from '../chordVoicing'
 import { useMetronome } from '../MetronomeControls'
 import { useProgressionPlayer } from '../useProgressionPlayer'
@@ -32,7 +33,8 @@ import {
   type Key,
   type ScaleChoice,
 } from '../../theory/derive'
-import { fmt, pcOf } from '../../theory/notes'
+import { deriveSolo, type DerivedSolo } from '../../theory/deriveSolo'
+import { fmt, fmtDegree, pcOf } from '../../theory/notes'
 
 const MAX_CHORDS = 24
 export type NeckView = 'neck' | 'box' | 'boxes' | 'chords'
@@ -77,6 +79,9 @@ export default function DeriveTool({ state, set, onGuide }: Props) {
   const { settings } = useSettings()
   const metro = useMetronome()
   const [focus, setFocus] = useState(0)
+  const [seed, setSeed] = useState(() => 1 + Math.floor(Math.random() * 100000))
+  // bumped when the chord loop starts, to stop the solo player (it remounts)
+  const [loopStarts, setLoopStarts] = useState(0)
 
   const parsed = parseChords(state.text)
   const chords = parsed.chords.slice(0, MAX_CHORDS).map((c) => transposeChord(c, state.capo))
@@ -283,7 +288,13 @@ export default function DeriveTool({ state, set, onGuide }: Props) {
       {/* 5 ── on the neck ──────────────────────────────────── */}
       <Step n={5} id="neck" title="Where to play it" subtitle="The scale on the fretboard. Press Play to loop the chords: the fretboard follows the song and lights up the notes of each chord as it comes.">
         <div className="mb-3 flex flex-wrap items-center gap-2">
-          <button className="btn-primary" onClick={player.toggle}>
+          <button
+            className="btn-primary"
+            onClick={() => {
+              if (!player.playing) setLoopStarts((n) => n + 1)
+              player.toggle()
+            }}
+          >
             {player.playing ? <Pause size={14} /> : <Play size={14} />} {player.playing ? 'Stop' : 'Play the chords'}
           </button>
           <div className="flex items-center rounded-lg border border-line">
@@ -410,8 +421,27 @@ export default function DeriveTool({ state, set, onGuide }: Props) {
         )}
       </Step>
 
-      {/* 6 ── practise ─────────────────────────────────────── */}
-      <Step n={6} id="practice" title="Your practice plan" subtitle="Do these in order. Each takes a few minutes; move on when it feels easy.">
+      {/* 6 ── a solo ───────────────────────────────────────── */}
+      <Step
+        n={6}
+        id="solo"
+        title="A solo to learn"
+        subtitle={`Made from approach ${analysis.approaches.indexOf(approach) + 1} ("${approach.title}") and the "${VIEWS.find((v) => v.id === state.view)?.label}" view. Change either one above and the solo follows. Press "New solo" as often as you like.`}
+      >
+        <SoloSection
+          solo={deriveSolo(analysis, approach, state.view, Math.min(state.box, boxes.length - 1), state.beats, seed, Math.min(settings.frets, 17))}
+          seed={seed}
+          onNew={() => setSeed((s) => s + 1 + Math.floor(Math.random() * 1000))}
+          analysis={analysis}
+          approach={approach}
+          labels={state.labels}
+          playerKey={`${seed}-${loopStarts}`}
+          onPlay={player.stop}
+        />
+      </Step>
+
+      {/* 7 ── practise ─────────────────────────────────────── */}
+      <Step n={7} id="practice" title="Your practice plan" subtitle="Do these in order. Each takes a few minutes; move on when it feels easy.">
         <ol className="space-y-3">
           {practicePlan(analysis.key, analysis.blues, analysis.approaches, outside, firstBox).map((p, i) => (
             <li key={i} className="flex gap-3">
@@ -456,6 +486,7 @@ const STEPS = [
   ['explained', 'Chords explained'],
   ['play', 'What to play'],
   ['neck', 'Fretboard'],
+  ['solo', 'Solo'],
   ['practice', 'Practice'],
 ] as const
 
@@ -601,4 +632,76 @@ function practicePlan(key: Key, blues: boolean, approaches: Approach[], outside:
     ])
   steps.push(['Cover the neck', 'Switch to "All 5 boxes". Learn box 2, then join it to box 1 by sliding along one string. Add one box a week until you can solo from the nut to fret 15.'])
   return steps
+}
+
+/** The generated solo: summary, tab with play-along, and its notes bar by bar. */
+function SoloSection({ solo, seed, onNew, analysis, approach, labels, playerKey, onPlay }: { solo: DerivedSolo; seed: number; onNew: () => void; analysis: ReturnType<typeof analyse>; approach: Approach; labels: NeckLabels; playerKey: string; onPlay: () => void }) {
+  const backing = solo.barChords.map((ci) => playable(analysis.chords[ci], solo.beatsPerBar))
+  const names = new Map(approach.choices.flatMap((c) => c.notes.map((n) => [pcOf(n), n] as const)))
+  const bars = solo.barChords.map((ci, bar) => ({ chord: analysis.chords[ci], notes: solo.notes.filter((n) => n.bar === bar) }))
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-3">
+        <button className="btn-primary" onClick={onNew}>
+          <Dices size={14} /> New solo
+        </button>
+        <span className="font-mono text-xs text-muted">solo #{seed}</span>
+      </div>
+      <ul className="space-y-1 text-sm">
+        {solo.summary.map((s) => (
+          <li key={s} className="flex gap-2">
+            <Check size={15} className="mt-0.5 shrink-0 text-sage" /> {s}
+          </li>
+        ))}
+      </ul>
+      <p className="text-sm text-muted">
+        Play: <strong className="text-cream">Solo + backing</strong> plays the solo over the chords, <strong className="text-cream">Backing only</strong> lets you play it yourself. Tap any note in the tab to hear it.
+      </p>
+      <PhrasePlayer key={playerKey} slots={solo.slots} perBeat={solo.perBeat} beatsPerBar={solo.beatsPerBar} backing={backing} names={names} rootPc={pcOf(analysis.key.tonic)} fretboard onPlay={onPlay} />
+
+      <div>
+        <h3 className="mb-2 font-semibold">The notes, bar by bar</h3>
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {bars.map((b, i) => (
+            <div key={i} className="rounded-xl border border-line bg-panel-2 p-2.5">
+              <div className="mb-1 flex items-baseline justify-between text-xs text-muted">
+                <span>
+                  Bar {i + 1} · <strong className="text-cream">{b.chord.name}</strong>
+                </span>
+                <span>{approach.choices[solo.barChords[i]].name}</span>
+              </div>
+              <div className="flex flex-wrap gap-1">
+                {b.notes.length === 0 && <span className="text-xs text-muted">rest</span>}
+                {b.notes.map((n, j) => (
+                  <span
+                    key={j}
+                    className={`rounded-md px-1.5 py-0.5 font-mono text-sm font-semibold ${n.changed ? 'bg-sky/20 text-sky' : n.chordTone ? 'bg-amber/20 text-amber' : 'bg-panel text-cream'}`}
+                    title={n.chordTone ? `A note of ${b.chord.name}` : 'A scale note'}
+                  >
+                    {labels === 'degrees' ? fmtDegree(n.degree) : fmt(n.note)}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
+          <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-amber" /> a note of the chord under it</span>
+          <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-sky" /> changed note (outside the key)</span>
+          <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-cream" /> other scale note</span>
+          <span>Switch "Note names / Scale degrees" above to change these labels.</span>
+        </p>
+      </div>
+
+      <details className="rounded-xl border border-line bg-panel-2/50 p-3 text-sm">
+        <summary className="cursor-pointer font-semibold">How to learn a solo like this</summary>
+        <ol className="mt-2 list-decimal space-y-1 pl-5 text-cream/90">
+          <li>Slow the tempo to 60–70 BPM and play one bar at a time with "Solo + click".</li>
+          <li>Say the amber notes out loud: they are the chord notes the solo lands on.</li>
+          <li>Join the bars, then play along with "Solo + backing", then "Backing only".</li>
+          <li>Make it yours: keep the rhythm and change a few notes, or keep the notes and change the rhythm.</li>
+        </ol>
+      </details>
+    </div>
+  )
 }
