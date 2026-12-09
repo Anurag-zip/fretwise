@@ -25,6 +25,7 @@ Fretwise is a React + TypeScript web app with Google sign-in. All the music theo
 | **Riffs & Solos** | A soloing guide, jam tracks with generated example solos, and a lick library written once in scale degrees and placed in every key and position. |
 | **Circle of fifths** | Interactive wheel of all keys with key signatures, relative minors, the diatonic chords of each key (tap to hear them), neighbouring keys and common progressions that open in the builder. |
 | **Progression builder** | Build a progression from the chords of any major or minor key plus borrowed chords and secondary dominants (each with a short "why"), see chord boxes, loop it as a backing track, get scale suggestions per progression and per chord, share it by link and jam over it in Riffs & Solos. |
+| **Chords → scales** | Type the chords of a song (or tap them in, or pick an example; capo/transpose supported). It finds the key with a confidence score and its reasons, explains every chord (roman numeral, in the key / secondary dominant / borrowed / major V), and gives five ways to solo, from one pentatonic for the whole song to a scale per chord, as a "which scale, in which order" timeline with the notes to change and the notes to land on. Fretboards show the whole neck, one box, all five boxes or chord by chord, following the chords as they play. A practice plan and a 14-chapter illustrated beginner guide explain how to do it yourself. |
 | **Ear training** | A 20-stage guided path (why, how, practice away from the screen, and a drill with a goal that ticks the stage off), plus five drills: *Name it* (hear a note or chord against a reference C, replay it, pick it on a keyboard, submit and compare), intervals, chord qualities and a fretboard note game with 60-second rounds. Streaks, bests and path progress are saved and synced. |
 | **Music Theory** | The complete syllabus: 48 sections → 116 sub-headings → 1,322 topics, from acoustics and notation to jazz, Indian classical theory and guitar technique. Search and filter by importance, level, guitar relevance and status; a "Next up" suggestion; each topic has a live Wikipedia summary, video search with suggested channels, deeper reading, links into the app tools, a status (Not started / Learning / Done) and personal notes saved per user. 32 hand-written guitar lessons (with videos and practice checklists) appear on their matching topics. |
 
@@ -48,16 +49,16 @@ Fretwise is a React + TypeScript web app with Google sign-in. All the music theo
 src/
   theory/     notes.ts · scales.ts · chords.ts · patterns.ts · tunings.ts · exercises.ts  ← pure music-theory engine (+ tests)
               guitarPractice.ts (Guitar Path practice engine) · tabSpec.ts (ASCII tab parser) · licks.ts · jam.ts
-              circle.ts · progressions.ts · earTraining.ts
+              circle.ts · progressions.ts · earTraining.ts · derive.ts (chords → key → scales)
   audio/      engine.ts (synth) · metronome.ts · speedTrainer.ts · pitch.ts (YIN)
   state/      progress.ts · guitarProgress.ts · settings.tsx · sync.ts (three-way merge for cloud sync)
   lib/        firebase.ts · auth.tsx · cloudSync.ts (Firestore)
   course/     music-theory-syllabus.json · syllabus.ts (types + helpers) · curriculum.ts (32 lessons) · lessonTopics.ts (lesson → topic map)
               guitar-path.json · guitarPath.ts (helpers) · guitar/ (types, content/stage-01…12.ts, autoDiagram.ts, image-credits.ts)
-  components/ Fretboard · ChordDiagram · Tab · TheoryUI · Layout · Modal · MetronomeControls · guitar/ · solos/
+  components/ Fretboard · ChordDiagram · Tab · TheoryUI · Layout · Modal · MetronomeControls · guitar/ · solos/ · circle/ · ear/ · derive/
   pages/      Login · Home · Scales · Chords · Practice · Tuner · Metronome · Theory · TheorySection · TheoryTopic · Solos
               GuitarHome · GuitarStage · GuitarStep · GuitarLibrary · GuitarLibraryTopic · GuitarPractice
-              Circle · Progressions · EarTraining
+              Circle · Progressions · EarTraining · Derive
 public/       manifest.webmanifest · sw.js · icons/
 ```
 
