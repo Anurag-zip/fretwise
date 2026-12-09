@@ -5,9 +5,11 @@ import { PageHeader } from '../components/Layout'
 import DeriveTool, { type NeckView } from '../components/derive/DeriveTool'
 import DeriveGuide from '../components/derive/DeriveGuide'
 import { ALL_KEYS, type ApproachId } from '../theory/derive'
+import type { SoloStyle } from '../theory/deriveSolo'
 
 const APPROACHES: ApproachId[] = ['pentatonic', 'key-scale', 'targets', 'follow', 'chord-pent']
 const VIEWS: NeckView[] = ['neck', 'box', 'boxes', 'chords']
+const SPEEDS: SoloStyle[] = ['melodic', 'fast', 'shred']
 const DEFAULT_CHORDS = 'G D Em C'
 
 const TABS = [
@@ -71,7 +73,7 @@ export default function Derive() {
 
       {tab === 'tool' ? (
         <DeriveTool
-          state={{ text: params.get('chords') ?? DEFAULT_CHORDS, capo, key, approach, view, box, labels: params.get('labels') === 'degrees' ? 'degrees' : 'notes', beats }}
+          state={{ text: params.get('chords') ?? DEFAULT_CHORDS, capo, key, approach, view, box, labels: params.get('labels') === 'degrees' ? 'degrees' : 'notes', beats, speed: SPEEDS.find((s) => s === params.get('speed')) ?? 'melodic' }}
           set={set}
           onGuide={(ch) => {
             set({ tab: 'guide', ch })

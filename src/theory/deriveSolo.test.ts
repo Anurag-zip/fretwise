@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { analyse, boxPositions, parseChords, type ApproachId, type Key } from './derive'
-import { deriveSolo, type SoloRegion } from './deriveSolo'
+import { deriveSolo, STYLE_PER_BEAT, type SoloRegion, type SoloStyle } from './deriveSolo'
 import { mod } from './notes'
 
 const analysis = (text: string, key: Key) => analyse(parseChords(text).chords, key)
@@ -92,5 +92,51 @@ describe('example solos over your chords', () => {
         })
       }
     expect(repeats / pairs).toBeLessThan(0.15)
+  })
+
+  describe('fast solos', () => {
+    const FAST: SoloStyle[] = ['fast', 'shred']
+
+    it('fill every slot with 16ths or 16th-note triplets, holding a chord note at each phrase end', () => {
+      for (const style of FAST) {
+        const s = deriveSolo(pop, approach(pop, 'pentatonic'), 'box', 0, 4, 3, style)
+        const perBar = 4 * STYLE_PER_BEAT[style]
+        expect(s.perBeat).toBe(STYLE_PER_BEAT[style])
+        expect(s.slots).toHaveLength(s.barChords.length * perBar)
+        // bars 1–3 of each phrase run without a gap; bar 4 holds its last beat
+        expect(s.slots.slice(0, perBar).every((n) => n)).toBe(true)
+        const bar4 = s.slots.slice(3 * perBar, 4 * perBar)
+        expect(bar4[perBar - STYLE_PER_BEAT[style]]?.vibrato).toBe(true)
+        expect(bar4.slice(perBar - STYLE_PER_BEAT[style] + 1).every((n) => n === null)).toBe(true)
+      }
+    })
+
+    it('stay in the scale, start each bar on a chord note and end on the root', () => {
+      for (const style of FAST)
+        for (const id of IDS)
+          for (const region of REGIONS) {
+            const ap = approach(outside, id)
+            const s = deriveSolo(outside, ap, region, 0, 4, 8, style)
+            const perBar = 4 * s.perBeat
+            s.slots.forEach((n, i) => {
+              if (n) expect(ap.choices[s.barChords[Math.floor(i / perBar)]].pcs).toContain(mod(n.midi, 12))
+            })
+            s.barChords.forEach((_, bar) => expect(s.notes.find((n) => n.bar === bar)!.chordTone).toBe(true))
+            const last = s.notes[s.notes.length - 1]
+            const lastScale = ap.choices[s.barChords[s.barChords.length - 1]]
+            const root = outside.chords[s.barChords[s.barChords.length - 1]].tones[0].note
+            expect(last.chordTone).toBe(true)
+            if (lastScale.notes.includes(root)) expect(last.note).toBe(root)
+          }
+    })
+
+    it('cover the scale: runs use most of its notes (arpeggios use the chord notes)', () => {
+      for (const seed of [1, 2, 3, 4]) {
+        const s = deriveSolo(pop, approach(pop, 'key-scale'), 'box', 0, 4, seed, 'shred')
+        const distinct = s.barChords.map((_, bar) => new Set(s.notes.filter((n) => n.bar === bar).map((n) => n.note)).size)
+        expect(Math.min(...distinct)).toBeGreaterThanOrEqual(3)
+        expect(Math.max(...distinct)).toBeGreaterThanOrEqual(6)
+      }
+    })
   })
 })

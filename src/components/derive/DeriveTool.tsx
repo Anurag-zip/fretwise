@@ -33,7 +33,7 @@ import {
   type Key,
   type ScaleChoice,
 } from '../../theory/derive'
-import { deriveSolo, type DerivedSolo } from '../../theory/deriveSolo'
+import { deriveSolo, type DerivedSolo, type SoloStyle } from '../../theory/deriveSolo'
 import { fmt, fmtDegree, pcOf } from '../../theory/notes'
 
 const MAX_CHORDS = 24
@@ -66,13 +66,14 @@ export interface ToolState {
   box: number
   labels: NeckLabels
   beats: number
+  speed: SoloStyle
 }
 
 interface Props {
   state: ToolState
   /** Opens the guide at a chapter. */
   onGuide: (chapter: string) => void
-  set: (patch: Partial<Record<'chords' | 't' | 'key' | 'mode' | 'approach' | 'view' | 'box' | 'labels' | 'beats', string | null>>) => void
+  set: (patch: Partial<Record<'chords' | 't' | 'key' | 'mode' | 'approach' | 'view' | 'box' | 'labels' | 'beats' | 'speed', string | null>>) => void
 }
 
 export default function DeriveTool({ state, set, onGuide }: Props) {
@@ -429,8 +430,10 @@ export default function DeriveTool({ state, set, onGuide }: Props) {
         subtitle={`Made from approach ${analysis.approaches.indexOf(approach) + 1} ("${approach.title}") and the "${VIEWS.find((v) => v.id === state.view)?.label}" view. Change either one above and the solo follows. Press "New solo" as often as you like.`}
       >
         <SoloSection
-          solo={deriveSolo(analysis, approach, state.view, Math.min(state.box, boxes.length - 1), state.beats, seed, Math.min(settings.frets, 17))}
+          solo={deriveSolo(analysis, approach, state.view, Math.min(state.box, boxes.length - 1), state.beats, seed, state.speed, Math.min(settings.frets, 17))}
           seed={seed}
+          speed={state.speed}
+          onSpeed={(s) => set({ speed: s === 'melodic' ? null : s })}
           onNew={() => setSeed((s) => s + 1 + Math.floor(Math.random() * 1000))}
           analysis={analysis}
           approach={approach}
@@ -537,6 +540,12 @@ function NoteChips({ notes, tonic, changed = [] }: { notes: string[]; tonic?: st
   )
 }
 
+const SPEEDS: { id: SoloStyle; label: string; help: string }[] = [
+  { id: 'melodic', label: 'Melodic', help: 'Singing phrases in eighth notes, with space between them.' },
+  { id: 'fast', label: 'Fast', help: 'Four notes a beat: runs through the whole position, sequences and arpeggios.' },
+  { id: 'shred', label: 'Very fast', help: 'Six notes a beat: shred-style runs, groups of six, pedal licks and arpeggios.' },
+]
+
 const chordRange = (chords: ChordInfo[], from: number, to: number) =>
   from === to ? `chord ${from + 1} (${chords[from].name})` : `chords ${from + 1}–${to + 1} (${chords.slice(from, to + 1).map((c) => c.name).join(' ')})`
 
@@ -635,7 +644,7 @@ function practicePlan(key: Key, blues: boolean, approaches: Approach[], outside:
 }
 
 /** The generated solo: summary, tab with play-along, and its notes bar by bar. */
-function SoloSection({ solo, seed, onNew, analysis, approach, labels, playerKey, onPlay }: { solo: DerivedSolo; seed: number; onNew: () => void; analysis: ReturnType<typeof analyse>; approach: Approach; labels: NeckLabels; playerKey: string; onPlay: () => void }) {
+function SoloSection({ solo, seed, speed, onSpeed, onNew, analysis, approach, labels, playerKey, onPlay }: { solo: DerivedSolo; seed: number; speed: SoloStyle; onSpeed: (s: SoloStyle) => void; onNew: () => void; analysis: ReturnType<typeof analyse>; approach: Approach; labels: NeckLabels; playerKey: string; onPlay: () => void }) {
   const backing = solo.barChords.map((ci) => playable(analysis.chords[ci], solo.beatsPerBar))
   const names = new Map(approach.choices.flatMap((c) => c.notes.map((n) => [pcOf(n), n] as const)))
   const bars = solo.barChords.map((ci, bar) => ({ chord: analysis.chords[ci], notes: solo.notes.filter((n) => n.bar === bar) }))
@@ -646,7 +655,20 @@ function SoloSection({ solo, seed, onNew, analysis, approach, labels, playerKey,
           <Dices size={14} /> New solo
         </button>
         <span className="font-mono text-xs text-muted">solo #{seed}</span>
+        <div className="ml-auto flex flex-wrap items-center gap-1" role="group" aria-label="Speed">
+          <span className="mr-1 text-sm text-muted">Speed</span>
+          {SPEEDS.map((s) => (
+            <button key={s.id} className={`chip ${speed === s.id ? 'chip-on' : ''}`} onClick={() => onSpeed(s.id)} aria-pressed={speed === s.id} title={s.help}>
+              {s.label}
+            </button>
+          ))}
+        </div>
       </div>
+      {speed !== 'melodic' && (
+        <p className="rounded-lg bg-amber/10 px-3 py-2 text-sm text-amber">
+          {SPEEDS.find((s) => s.id === speed)?.help} Learn it slowly first: set the tempo to 50–60 BPM with "Solo + click", then raise it 5 BPM at a time. Alternate picking (down, up) on every picked note; slurred notes (h, p) are not picked.
+        </p>
+      )}
       <ul className="space-y-1 text-sm">
         {solo.summary.map((s) => (
           <li key={s} className="flex gap-2">

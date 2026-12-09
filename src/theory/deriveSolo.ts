@@ -11,6 +11,12 @@ import { rng } from './random'
 /** Where the solo moves: the same choices as the tool's fretboard views. */
 export type SoloRegion = 'neck' | 'box' | 'boxes' | 'chords'
 
+/** Melodic phrases in eighth notes, or fast runs in 16th notes or 16th-note triplets. */
+export type SoloStyle = 'melodic' | 'fast' | 'shred'
+
+/** Notes per beat for each style. */
+export const STYLE_PER_BEAT: Record<SoloStyle, number> = { melodic: 2, fast: 4, shred: 6 }
+
 export interface SoloNote {
   bar: number
   slot: number
@@ -24,9 +30,9 @@ export interface SoloNote {
 }
 
 export interface DerivedSolo {
-  /** Eighth notes: one entry per slot, null = rest or held note. */
+  /** One entry per slot (`perBeat` slots a beat), null = rest or held note. */
   slots: (ExNote | null)[]
-  perBeat: 2
+  perBeat: number
   beatsPerBar: number
   /** Index into the analysis' chords, one per bar. */
   barChords: number[]
@@ -67,8 +73,8 @@ const REGION_TEXT: Record<SoloRegion, string> = {
  * It is built in 4-bar phrases (statement, answer, development, ending), each bar using the
  * approach's scale for its chord, with bends, slides, hammer-ons and vibrato.
  */
-export function deriveSolo(a: Analysis, approach: Approach, region: SoloRegion, box: number, beats: number, seed: number, maxFret = 17): DerivedSolo {
-  const rand = rng(seed * 9973 + box * 131 + region.length * 17 + approach.id.length)
+export function deriveSolo(a: Analysis, approach: Approach, region: SoloRegion, box: number, beats: number, seed: number, style: SoloStyle = 'melodic', maxFret = 17): DerivedSolo {
+  const rand = rng(seed * 9973 + box * 131 + region.length * 17 + approach.id.length + STYLE_PER_BEAT[style] * 7919)
   const pick = <T,>(xs: T[]) => xs[Math.floor(rand() * xs.length)]
 
   // bars: one chord per bar (two bars for 8-beat chords); short progressions are played round twice or more
@@ -87,6 +93,7 @@ export function deriveSolo(a: Analysis, approach: Approach, region: SoloRegion, 
   let cur: number | null = null
   let prev: ExNote | null = null
   let motif: { rhythm: number[]; contour: number[] } | null = null
+  let lastRun: Run | null = null
 
   for (let bar = 0; bar < totalBars; bar++) {
     const ci = barChords[bar]
@@ -107,8 +114,49 @@ export function deriveSolo(a: Analysis, approach: Approach, region: SoloRegion, 
       return best < 0 ? from : best
     }
     const aim = region === 'chords' ? 1 : AIM[approach.id]
+    // the last note: the chord's root, or its 3rd or 5th when the scale has no root (C major pentatonic over F)
+    const ending = pool.some((n) => mod(n.midi, 12) === tones[0]) ? (pc: number) => pc === tones[0] : (pc: number) => strong.includes(pc)
     const phrasePos = bar % 4
     const last = bar === totalBars - 1
+    const record = (n: ExNote, dur: number) => {
+      slots.push(n, ...Array<null>(dur - 1).fill(null))
+      const pc = mod(n.midi, 12)
+      const li = scale.pcs.indexOf(pc)
+      notes.push({ bar, slot: slots.length - dur, note: scale.notes[li], degree: labels[li], chordTone: tones.includes(pc), changed: !keyPcs.has(pc) })
+      cur = n.midi
+      prev = n
+    }
+
+    if (style !== 'melodic') {
+      // fast: one run per bar, starting on a chord note; phrase ends hold a chord note for the last beat
+      const perBeat = STYLE_PER_BEAT[style]
+      const hold = phrasePos === 3 || last ? perBeat : 0
+      const runLen = beatsPerBar * perBeat - hold
+      const start = nearestWhere(cur === null ? Math.floor(pool.length / 3) : idxOf(cur), (pc) => strong.includes(pc))
+      const choices = RUNS.filter((r) => r !== lastRun && (r !== 'sixes' || perBeat === 6) && (r !== 'fours' || perBeat === 4))
+      const run = choices[Math.floor(rand() * choices.length)]
+      lastRun = run
+      const path = runPath(run, start, runLen, pool, pool.flatMap((n, j) => (tones.includes(mod(n.midi, 12)) ? [j] : [])))
+      if (approach.id === 'follow' && changed.length && runLen >= 4) path[Math.floor(runLen / 2)] = nearestWhere(path[Math.floor(runLen / 2)], (pc) => changed.includes(pc))
+      // a run that doesn't stop on a held note still ends on a chord note
+      if (!hold) path[runLen - 1] = nearestWhere(path[runLen - 1], (pc) => tones.includes(pc), path[runLen - 2])
+      path.forEach((j, m) => {
+        const n = pool[j]
+        const note: ExNote = { string: n.string, fret: n.fret, midi: n.midi, finger: null, stroke: m % 2 ? 'up' : 'down' }
+        // fast players slur notes on one string: hammer-ons going up, pull-offs coming down
+        if (m > 0 && prev && prev.string === n.string && prev.fret !== n.fret && Math.abs(prev.fret - n.fret) <= 4 && rand() < 0.6) {
+          note.tech = n.fret > prev.fret ? 'h' : 'p'
+          delete note.stroke
+        } else if (m === 0 && bar > 0 && windowsDiffer(windows[bar], windows[bar - 1]) && prev && prev.string === n.string && n.fret > prev.fret) note.tech = '/'
+        record(note, 1)
+      })
+      if (hold) {
+        const j = nearestWhere(path[runLen - 1], (pc) => (last ? ending(pc) : strong.includes(pc)), path[runLen - 1])
+        const n = pool[j]
+        record({ string: n.string, fret: n.fret, midi: n.midi, finger: null, vibrato: true }, hold)
+      }
+      continue
+    }
     const sets = RHYTHMS[perBar]
     let rhythm: number[]
     let contour: number[]
@@ -154,7 +202,7 @@ export function deriveSolo(a: Analysis, approach: Approach, region: SoloRegion, 
         i = clamp(i + (leap || contour[(k - 1) % contour.length]), pool.length)
         // no note three times running, and rarely twice
         if (i === before && (rand() < 0.75 || k > 1)) i = clamp(i + (i === 0 ? 1 : i === pool.length - 1 ? -1 : rand() < 0.5 ? -1 : 1), pool.length)
-        if (final && (phraseEnd || rand() < aim)) i = nearestWhere(i, (pc) => (last ? pc === tones[0] : strong.includes(pc)), last ? -1 : before)
+        if (final && (phraseEnd || rand() < aim)) i = nearestWhere(i, (pc) => (last ? ending(pc) : strong.includes(pc)), last ? -1 : before)
       }
       // a long note must belong to the chord, or it sounds sour
       if (d >= 3 && !tones.includes(mod(pool[i].midi, 12))) i = nearestWhere(i, (pc) => tones.includes(pc), before)
@@ -184,12 +232,61 @@ export function deriveSolo(a: Analysis, approach: Approach, region: SoloRegion, 
     }
   }
 
-  return { slots, perBeat: 2, beatsPerBar, barChords, windows, notes, summary: summarise(a, approach, region, windows) }
+  return { slots, perBeat: STYLE_PER_BEAT[style], beatsPerBar, barChords, windows, notes, summary: summarise(a, approach, region, windows, style) }
 }
 
 // ── Helpers ───────────────────────────────────────────────────
 
 const clamp = (i: number, len: number) => Math.max(0, Math.min(len - 1, i))
+
+/** Patterns for fast runs. */
+type Run = 'scale' | 'threes' | 'fours' | 'sixes' | 'pedal' | 'arpeggio'
+const RUNS: Run[] = ['scale', 'threes', 'fours', 'sixes', 'pedal', 'arpeggio']
+const RUN_TEXT: Record<Run, string> = {
+  scale: 'straight runs through the whole position',
+  threes: 'groups of three',
+  fours: 'groups of four',
+  sixes: 'groups of six',
+  pedal: 'pedal-note licks',
+  arpeggio: 'arpeggios of each chord',
+}
+
+/** Bounces an index back off the ends of 0…len-1, so a run turns round instead of stopping. */
+function bounce(x: number, len: number) {
+  if (len <= 1) return 0
+  const period = 2 * (len - 1)
+  const m = mod(x, period)
+  return m < len ? m : period - m
+}
+
+/** The pool indexes of a fast run of `n` notes from `start`, heading away from the nearer end. */
+function runPath(run: Run, start: number, n: number, pool: unknown[], chordIdx: number[]): number[] {
+  const len = pool.length
+  const dir = start < len / 2 ? 1 : -1
+  const at = (k: number) => {
+    switch (run) {
+      case 'threes':
+        return start + dir * (Math.floor(k / 3) + (k % 3))
+      case 'fours':
+        return start + dir * (Math.floor(k / 4) + (k % 4))
+      case 'sixes':
+        // six notes in a row, then start again two notes further on
+        return start + dir * (2 * Math.floor(k / 6) + (k % 6))
+      case 'pedal':
+        // alternate a chord note with a line that climbs away from it
+        return k % 2 === 0 ? start : start + dir * (1 + Math.floor(k / 2))
+      case 'arpeggio':
+        if (chordIdx.length >= 2) {
+          const from = chordIdx.reduce((b, j, i) => (Math.abs(j - start) < Math.abs(chordIdx[b] - start) ? i : b), 0)
+          return chordIdx[bounce(from + dir * k, chordIdx.length)]
+        }
+        return start + dir * k
+      default:
+        return start + dir * k
+    }
+  }
+  return Array.from({ length: n }, (_, k) => bounce(at(k), len))
+}
 const windowsDiffer = (x: [number, number], y: [number, number]) => x[0] !== y[0] || x[1] !== y[1]
 
 /** The scale's notes inside a fret window, one position per pitch, low to high. */
@@ -254,7 +351,7 @@ function barWindows(a: Analysis, region: SoloRegion, box: number, bars: number, 
   return out
 }
 
-function summarise(a: Analysis, approach: Approach, region: SoloRegion, windows: [number, number][]): string[] {
+function summarise(a: Analysis, approach: Approach, region: SoloRegion, windows: [number, number][], style: SoloStyle): string[] {
   const lo = Math.min(...windows.map((w) => w[0]))
   const hi = Math.max(...windows.map((w) => w[1]))
   const where =
@@ -263,5 +360,9 @@ function summarise(a: Analysis, approach: Approach, region: SoloRegion, windows:
       : `${REGION_TEXT[region]}: from fret ${lo} up to fret ${hi}, sliding from one position to the next.`
   const scales = [...new Set(approach.choices.map((c) => c.name))]
   const what = scales.length === 1 ? `Uses only ${scales[0]}.` : `Changes scale with the chords: ${a.chords.map((c, i) => `${approach.choices[i].name} over ${c.name}`).filter((s, i, xs) => xs.indexOf(s) === i).join(', ')}.`
-  return [where, what, 'Built in 4-bar phrases: an idea, its answer, a development and an ending on a chord note.']
+  const how =
+    style === 'melodic'
+      ? 'Built in 4-bar phrases: an idea, its answer, a development and an ending on a chord note.'
+      : `${style === 'fast' ? 'Fast: 16th notes (4 a beat)' : 'Very fast: 16th-note triplets (6 a beat)'}, mixing ${RUNS.filter((r) => (r !== 'sixes' || style === 'shred') && (r !== 'fours' || style === 'fast')).map((r) => RUN_TEXT[r]).join(', ')}. Each bar starts on a chord note, and every 4th bar stops on one.`
+  return [where, what, how]
 }
