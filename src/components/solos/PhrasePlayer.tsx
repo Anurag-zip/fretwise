@@ -31,12 +31,14 @@ interface Props {
   compact?: boolean
   /** String labels for other tunings (low to high); standard tuning by default. */
   stringNames?: string[]
+  /** Called when playback starts (e.g. to stop another player on the page). */
+  onPlay?: () => void
 }
 
 type Sound = 'both' | 'guitar' | 'backing'
 
 /** Tab (and optionally the fretboard) of a phrase, with playback at the metronome tempo. */
-export default function PhrasePlayer({ slots, perBeat, beatsPerBar = 4, backing, names, rootPc, fretboard, barLabel, compact, stringNames = STRING_NAMES }: Props) {
+export default function PhrasePlayer({ slots, perBeat, beatsPerBar = 4, backing, names, rootPc, fretboard, barLabel, compact, stringNames = STRING_NAMES, onPlay }: Props) {
   const metro = useMetronome()
   const { settings } = useSettings()
   const [playing, setPlaying] = useState(false)
@@ -58,6 +60,7 @@ export default function PhrasePlayer({ slots, perBeat, beatsPerBar = 4, backing,
   const play = () => {
     if (playing) return stop()
     stopActive?.()
+    onPlay?.()
     metronome.stop()
     const perBar = perBeat * beatsPerBar
     const seq = lickSequence(slots).map((m) => (sound === 'backing' ? null : m))

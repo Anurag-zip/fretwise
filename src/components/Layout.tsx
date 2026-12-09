@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { metronome } from '../audio/metronome'
-import { BookOpen, ChevronDown, CircleDot, Dumbbell, Ear, Grid3x3, Guitar, Home, ListMusic, LogOut, Map, Music2, Sparkles, Timer, Waves } from 'lucide-react'
+import { BookOpen, ChevronDown, CircleDot, Dumbbell, Ear, Grid3x3, Guitar, Home, ListMusic, LogOut, Map, Music2, Sparkles, Timer, Wand2, Waves } from 'lucide-react'
 import { useAuth } from '../lib/auth'
 import { MetronomeDock } from './MetronomeControls'
 
@@ -22,6 +22,7 @@ const TOOLS = [
   { to: '/circle', label: 'Circle of fifths', icon: CircleDot },
   { to: '/progressions', label: 'Progression builder', icon: ListMusic },
   { to: '/ear', label: 'Ear training', icon: Ear },
+  { to: '/derive', label: 'Chords → scales', icon: Wand2 },
 ]
 
 function ToolsMenu() {
