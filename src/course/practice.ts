@@ -771,9 +771,10 @@ export interface PracticeActivity {
  * The hands-on activity for a topic: its own tasks if it has them, otherwise its
  * section's; links from the title first, then the section's, without duplicates.
  */
-export function practiceFor(topic: { title: string }, sectionId: string, ownTasks?: string[]): PracticeActivity {
+export function practiceFor(topic: { title: string }, sectionId: string, ownTasks?: string[], ownLinks: AppLink[] = []): PracticeActivity {
   const section = sectionPractice(sectionId)
   const links: AppLink[] = []
-  for (const l of [...appLinksFor(topic.title), ...section.links]) if (!links.some((x) => x.to === l.to)) links.push(l)
-  return { tasks: ownTasks?.length ? ownTasks : section.tasks, links: links.slice(0, 4) }
+  for (const l of [...ownLinks, ...appLinksFor(topic.title), ...section.links]) if (!links.some((x) => x.to === l.to)) links.push(l)
+  // a topic's own links all show; the automatic ones fill up to four
+  return { tasks: ownTasks?.length ? ownTasks : section.tasks, links: links.slice(0, Math.max(4, ownLinks.length)) }
 }
