@@ -6,10 +6,12 @@ import { audio } from '../engine'
 import { buildEffect, defaultParams, type EffectNode, type EffectParams, type EffectType } from './effects'
 import { playBass, playClick, playDrum, playKeys } from './instruments'
 import { Recorder } from './recorder'
-import { DEFAULT_SESSION, fitTempo, loopIsSet, mixLayers, newTrack, sessionLoopSeconds, type AudioTrack, type EffectSlot, type Session, type Track, type TrackKind } from './session'
+import { DEFAULT_SESSION, fitTempo, loopIsSet, mixLayers, newTrack, nextName, sessionLoopSeconds, type AudioTrack, type EffectSlot, type Session, type Track, type TrackKind, type TrackSpec } from './session'
 import { loadSession, saveSession } from './storage'
+import { playInstrument, warmUp } from './voices'
 import { encodeWav } from './wav'
 import { bassLine, chordSpans, drumLoop, drumStyle, keysPart, METERS, stepTime, STRAIGHT, type Swing } from '../../theory/loopKit'
+import { instrumentPart } from '../../theory/loopParts'
 
 export interface RecordingState {
   trackId: string
@@ -39,6 +41,8 @@ type Listener = (s: LooperState) => void
 interface LoopEvent {
   time: number
   play: (ctx: BaseAudioContext, dest: AudioNode, when: number) => AudioScheduledSourceNode[]
+  /** The notes it plays (instrument parts), so plucked strings can be rendered ahead of time. */
+  midis?: number[]
 }
 
 interface TrackNodes {
@@ -126,18 +130,35 @@ class Looper {
 
   // ── Tracks and effects ──────────────────────────────────────
 
-  addTrack(kind: TrackKind): string {
+  /** Adds a track (at the end, or right after the track `after`) and returns its id. There is no limit. */
+  addTrack(spec: TrackSpec | TrackKind, after?: string): string {
     const s = this.state.session
     const id = uid()
-    let track = newTrack(kind, s.tracks, id)
+    let track = newTrack(spec, s.tracks, id)
     // a drum track's tempo follows its style when nothing else has set the loop yet
     if (track.kind === 'drums' && !loopIsSet(s)) {
       const st = drumStyle(track.groove.style)
       this.setSession({ ...s, meter: st.meter, bpm: Math.round((st.bpm[0] + st.bpm[1]) / 2) })
     }
     if (track.kind === 'audio') track = { ...track, sampleRate: audio().ctx.sampleRate }
-    this.setSession({ ...this.state.session, tracks: [...this.state.session.tracks, track] })
+    this.insertTrack(track, after)
     return id
+  }
+
+  private insertTrack(track: Track, after?: string) {
+    const tracks = [...this.state.session.tracks]
+    const i = after ? tracks.findIndex((t) => t.id === after) : -1
+    tracks.splice(i < 0 ? tracks.length : i + 1, 0, track)
+    this.setSession({ ...this.state.session, tracks })
+  }
+
+  /** A copy of a track (its part or recording and its effects) right below it. */
+  duplicateTrack(id: string): string | null {
+    const t = this.state.session.tracks.find((x) => x.id === id)
+    if (!t) return null
+    const copy = { ...t, id: uid(), name: nextName(t.name.replace(/ \d+$/, ''), this.state.session.tracks), solo: false, effects: t.effects.map((e) => ({ ...e, id: uid() })) }
+    this.insertTrack(copy, id)
+    return copy.id
   }
 
   removeTrack(id: string) {
@@ -146,6 +167,8 @@ class Looper {
     if (n) this.dropNodes(n)
     this.nodes.delete(id)
     this.setSession({ ...this.state.session, tracks: this.state.session.tracks.filter((t) => t.id !== id) })
+    // nothing left that sets the loop (no recording, no part): stop, so the next recording starts afresh
+    if (!this.state.recording && !loopIsSet(this.state.session)) this.stop()
   }
 
   updateTrack(id: string, patch: Partial<Track>) {
@@ -190,7 +213,24 @@ class Looper {
     })
   }
 
-  /** Removes the last overdub of a recording. */
+  /**
+   * Records another pass over a recording as a new track right below it (same colour), so every
+   * take has its own volume, pan, effects and delete button.
+   */
+  async overdub(trackId: string) {
+    const src = this.state.session.tracks.find((t) => t.id === trackId)
+    if (!src || this.state.recording || !(await this.enableMic())) return
+    const base = src.name.replace(/ · overdub \d+$/, '')
+    // below the earlier overdubs of the same recording, so the takes stay in order
+    const tracks = this.state.session.tracks
+    let after = tracks.findIndex((t) => t.id === trackId)
+    while (tracks[after + 1]?.name.startsWith(`${base} · overdub`)) after++
+    const id = this.addTrack({ kind: 'audio', label: `${base} · overdub` }, tracks[after].id)
+    this.updateTrack(id, { color: src.color })
+    await this.record(id)
+  }
+
+  /** Removes the last overdub layer of a recording (sessions saved before overdubs became tracks). */
   undoLayer(trackId: string) {
     const t = this.state.session.tracks.find((x) => x.id === trackId)
     if (t?.kind === 'audio') this.updateTrack(trackId, { layers: t.layers.slice(0, -1) })
@@ -271,6 +311,7 @@ class Looper {
         if (evKey !== n.eventsKey) {
           n.eventsKey = evKey
           n.events = partEvents(t, s, this.feel())
+          if (t.kind === 'inst') warmUp(t.instrument, new Set(n.events.flatMap((e) => e.midis ?? [])), ctx.sampleRate)
         }
       }
     }
@@ -604,6 +645,12 @@ function partEvents(t: Track, s: Session, feel: Swing): LoopEvent[] {
       .map((h) => ({ time: stepTime(h.step, s.meter, s.bpm, swing), play: (ctx, dest, when) => playDrum(ctx, dest, h.voice, when, h.vel, t.kit) }))
   }
   const spans = chordSpans(s.chords, s.meter, s.bars)
+  if (t.kind === 'inst')
+    return instrumentPart(t.instrument, t.style, spans, s.meter, t.seed, t.octave).map((n) => ({
+      time: stepTime(n.step, s.meter, s.bpm, feel),
+      midis: n.midis,
+      play: (ctx, dest, when) => playInstrument(ctx, dest, t.instrument, { midis: n.midis, dur: n.len * stepSec * 0.95, vel: n.vel, strum: n.strum, muted: n.muted }, when),
+    }))
   if (t.kind === 'bass')
     return bassLine(t.style, spans, s.meter, t.seed).map((n) => ({ time: stepTime(n.step, s.meter, s.bpm, feel), play: (ctx, dest, when) => playBass(ctx, dest, t.sound, n.midis[0], when, n.len * stepSec * 0.95, n.vel) }))
   return keysPart(t.style, spans, s.meter, t.seed).map((n) => ({
