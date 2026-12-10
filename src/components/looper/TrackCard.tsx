@@ -1,18 +1,28 @@
 // One looper track: name, mix controls, its recording or part, and its effects.
 
 import { useState } from 'react'
-import { ChevronDown, ChevronUp, Circle, Drum, Guitar, Mic, Piano, Square, Trash2, Undo2, Waves } from 'lucide-react'
+import { ChevronDown, ChevronUp, Circle, Copy, Drum, Guitar, Mic, Music, Piano, Square, Trash2, Undo2, Waves } from 'lucide-react'
 import { looper, type LooperState } from '../../audio/looper/engine'
 import { hasRecordings, KIND_LABEL, type Track } from '../../audio/looper/session'
 import EffectRack from './EffectRack'
 import { LevelMeter, Waveform } from './Live'
-import { DrumEditor, PartEditor } from './PartEditors'
+import { DrumEditor, InstrumentEditor, PartEditor } from './PartEditors'
+import { instrumentDef } from '../../theory/loopParts'
 
 const ICON = { audio: Mic, drums: Drum, bass: Guitar, keys: Piano }
 
+function TrackIcon({ track }: { track: Track }) {
+  const style = { color: track.color }
+  if (track.kind !== 'inst') {
+    const Icon = ICON[track.kind]
+    return <Icon size={18} style={style} />
+  }
+  const group = instrumentDef(track.instrument).group
+  return group === 'Guitars' || group === 'Folk strings' ? <Guitar size={18} style={style} /> : <Music size={18} style={style} />
+}
+
 export default function TrackCard({ track, state, index, count }: { track: Track; state: LooperState; index: number; count: number }) {
   const [tab, setTab] = useState<'part' | 'fx'>('part')
-  const Icon = ICON[track.kind]
   const rec = state.recording
   const recordingHere = rec?.trackId === track.id
   const set = (patch: Partial<Track>) => looper.updateTrack(track.id, patch)
@@ -24,9 +34,9 @@ export default function TrackCard({ track, state, index, count }: { track: Track
         <div className="min-w-0 flex-1 space-y-3 p-3 sm:p-4">
           {/* header */}
           <div className="flex flex-wrap items-center gap-2">
-            <Icon size={18} style={{ color: track.color }} />
+            <TrackIcon track={track} />
             <input className="min-w-0 flex-1 rounded-md border border-transparent bg-transparent px-1 font-display text-lg hover:border-line focus:border-amber focus:outline-none" value={track.name} onChange={(e) => set({ name: e.target.value })} aria-label="Track name" />
-            <span className="rounded-full bg-panel-2 px-2 py-0.5 text-xs text-muted">{KIND_LABEL[track.kind]}</span>
+            <span className="rounded-full bg-panel-2 px-2 py-0.5 text-xs text-muted">{track.kind === 'inst' ? instrumentDef(track.instrument).group : KIND_LABEL[track.kind]}</span>
             {track.effects.some((e) => e.on) && <span className="rounded-full bg-sky/15 px-2 py-0.5 text-xs text-sky">{track.effects.filter((e) => e.on).length} fx</span>}
             <div className="ml-auto flex items-center gap-0.5">
               <button className="p-1 text-muted hover:text-cream disabled:opacity-30" disabled={index === 0} onClick={() => looper.moveTrack(track.id, -1)} aria-label="Move up">
@@ -34,6 +44,9 @@ export default function TrackCard({ track, state, index, count }: { track: Track
               </button>
               <button className="p-1 text-muted hover:text-cream disabled:opacity-30" disabled={index === count - 1} onClick={() => looper.moveTrack(track.id, 1)} aria-label="Move down">
                 <ChevronDown size={16} />
+              </button>
+              <button className="p-1 text-muted hover:text-cream disabled:opacity-30" disabled={recordingHere} onClick={() => looper.duplicateTrack(track.id)} aria-label={`Duplicate ${track.name}`} title="Duplicate">
+                <Copy size={15} />
               </button>
               <button
                 className="p-1 text-muted hover:text-coral"
@@ -104,23 +117,22 @@ export default function TrackCard({ track, state, index, count }: { track: Track
                     </button>
                   )
                 ) : (
-                  <button className="btn-ghost" disabled={!!rec} onClick={() => void looper.record(track.id)}>
-                    <Circle size={14} className="fill-coral text-coral" /> {track.layers.length ? 'Overdub a layer' : 'Record'}
+                  <button className="btn-ghost" disabled={!!rec} onClick={() => void (track.layers.length ? looper.overdub(track.id) : looper.record(track.id))} title={track.layers.length ? 'Record another pass on a new track right below this one' : undefined}>
+                    <Circle size={14} className="fill-coral text-coral" /> {track.layers.length ? 'Overdub (new track)' : 'Record'}
                   </button>
                 )}
-                {track.layers.length > 0 && !recordingHere && (
+                {track.layers.length > 1 && !recordingHere && (
                   <button className="btn-ghost" onClick={() => looper.undoLayer(track.id)}>
                     <Undo2 size={14} /> Undo last layer
                   </button>
                 )}
-                <span className="text-xs text-muted">
-                  {track.layers.length} layer{track.layers.length === 1 ? '' : 's'}
-                  {hasRecordings(state.session) && ` · ${state.loopSeconds.toFixed(1)} s`}
-                </span>
+                {track.layers.length > 0 && <span className="text-xs text-muted">{state.loopSeconds.toFixed(1)} s loop{track.layers.length > 1 && ` · ${track.layers.length} layers`}</span>}
               </div>
             </div>
           ) : track.kind === 'drums' ? (
             <DrumEditor track={track} meter={state.session.meter} meterLocked={hasRecordings(state.session)} />
+          ) : track.kind === 'inst' ? (
+            <InstrumentEditor track={track} />
           ) : (
             <PartEditor track={track} />
           )}

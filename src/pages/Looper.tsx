@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react'
-import { Circle, Download, Drum, Guitar, Headphones, Lock, Mic, Minus, Pause, Piano, Play, Plus, Square } from 'lucide-react'
+import { Circle, Download, Drum, Guitar, Hand, Headphones, Lock, Mic, Minus, Music, Pause, Piano, Play, Plus, Square } from 'lucide-react'
 import { PageHeader } from '../components/Layout'
 import TrackCard from '../components/looper/TrackCard'
 import { LoopClock } from '../components/looper/Live'
 import { useLooper } from '../components/looper/useLooper'
 import { looper } from '../audio/looper/engine'
-import { hasRecordings, loopIsSet, type TrackKind } from '../audio/looper/session'
+import { hasRecordings, loopIsSet, type TrackSpec } from '../audio/looper/session'
 import { useAuth } from '../lib/auth'
 import { chordSpans, DRUM_STYLES, METERS, type Meter } from '../theory/loopKit'
 import { parseChords } from '../theory/derive'
+import { INSTRUMENT_GROUPS, INSTRUMENTS } from '../theory/loopParts'
 
 const CHORD_PRESETS = ['Am F C G', 'C G Am F', 'G D Em C', 'Dm7 G7 Cmaj7 Cmaj7', 'E A B A', 'A7 D7 A7 E7', 'Em C G D', 'F G Am Am']
 const BARS = [1, 2, 4, 8, 16]
@@ -29,9 +30,11 @@ export default function Looper() {
   // stop the loop when leaving the page
   useEffect(() => () => looper.stop(), [])
 
-  const add = (kind: TrackKind) => {
-    if (kind === 'audio') void looper.record(null)
-    else looper.addTrack(kind)
+  const add = (spec: TrackSpec) => {
+    if (spec.kind === 'audio') return void looper.record(null)
+    const id = looper.addTrack(spec)
+    // the new track is added at the bottom of the list: bring it into view
+    requestAnimationFrame(() => document.getElementById(`track-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }))
   }
 
   const exportMix = async () => {
@@ -50,13 +53,13 @@ export default function Looper() {
 
   const parsed = parseChords(s.chords)
   const spans = chordSpans(s.chords, s.meter, s.bars)
-  const needsChords = s.tracks.some((t) => t.kind === 'bass' || t.kind === 'keys')
+  const needsChords = s.tracks.some((t) => t.kind === 'bass' || t.kind === 'keys' || t.kind === 'inst')
 
   return (
     <div className="space-y-5">
       <PageHeader
         title="Looper"
-        subtitle="Record yourself (sing, play, clap) and build a song in layers. The first recording sets the loop; every layer after it is exactly as long. Add drums, bass and keys in any style, and put reverb, echo, distortion and more on any track."
+        subtitle="Record yourself (sing, play, clap) and build a song in layers. The first recording sets the loop; every layer after it is exactly as long. Add as many tracks as you like: drums, percussion, bass, keys, guitars, ukulele, strings, brass, mallets and synths, and put reverb, echo, distortion and more on any track."
       />
 
       <details className="card p-4 text-sm" open={!s.tracks.length}>
@@ -66,10 +69,10 @@ export default function Looper() {
             <strong>Start the loop.</strong> Either press <em>Record</em> and sing or play: press <em>Close the loop</em> when you are done, and that length becomes the loop. Or add <em>Drums</em> first and record over them.
           </li>
           <li>
-            <strong>Add layers.</strong> Every new recording starts at the top of the loop and is exactly one loop long. <em>Overdub</em> adds another layer on the same track; <em>Undo</em> removes it.
+            <strong>Add layers.</strong> Every new recording starts at the top of the loop and is exactly one loop long. <em>Overdub</em> records another pass on a new track right below, so every take has its own volume, effects and delete button.
           </li>
           <li>
-            <strong>Add instruments.</strong> Drums in {DRUM_STYLES.length} styles with endless variations; bass and keys follow the chords you type below.
+            <strong>Add instruments.</strong> Drums and percussion in {DRUM_STYLES.length} styles with endless variations; bass, keys and {INSTRUMENTS.length} more instruments (guitars, ukulele, strings, mallets, synths…) play the chords you type below. Add as many as you like, and duplicate any track.
           </li>
           <li>
             <strong>Shape the sound.</strong> Open a track's <em>Effects</em> tab: reverb, delay, distortion, chorus, filters and more, in any order, or a preset.
@@ -98,7 +101,7 @@ export default function Looper() {
               <Square size={16} /> Cancel recording
             </button>
           ) : (
-            <button className="btn-ghost min-w-40 border-coral/60 text-coral" onClick={() => add('audio')}>
+            <button className="btn-ghost min-w-40 border-coral/60 text-coral" onClick={() => add({ kind: 'audio' })}>
               <Circle size={16} className="fill-coral" /> Record new track
             </button>
           )}
@@ -220,28 +223,47 @@ export default function Looper() {
       {/* tracks */}
       <div className="space-y-3">
         {s.tracks.map((t, i) => (
-          <TrackCard key={t.id} track={t} state={state} index={i} count={s.tracks.length} />
+          <div key={t.id} id={`track-${t.id}`}>
+            <TrackCard track={t} state={state} index={i} count={s.tracks.length} />
+          </div>
         ))}
       </div>
 
       <section className="card p-4" aria-label="Add a track">
         <h2 className="mb-2 font-display text-xl">Add a track</h2>
-        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
           {(
             [
-              ['audio', Mic, 'Record', 'Your voice, guitar or anything, through the microphone.'],
-              ['drums', Drum, 'Drums', `${DRUM_STYLES.length} styles, from rock and funk to bossa and trap, with endless variations.`],
-              ['bass', Guitar, 'Bass', 'A bass line that follows your chords: rock, walking, funk, disco…'],
-              ['keys', Piano, 'Keys', 'Piano, electric piano, pad or organ playing your chords.'],
+              [{ kind: 'audio' }, Mic, 'Record', 'Your voice, guitar or anything, through the microphone.'],
+              [{ kind: 'drums' }, Drum, 'Drums', `${DRUM_STYLES.length} styles, from rock and funk to bossa and trap, with endless variations.`],
+              [{ kind: 'drums', drumStyle: 'percpop', label: 'Percussion' }, Hand, 'Percussion', 'Shaker, tambourine, congas, bongos, clave and claps, on top of the drums.'],
+              [{ kind: 'bass' }, Guitar, 'Bass', 'A bass line that follows your chords: rock, walking, funk, disco…'],
+              [{ kind: 'keys' }, Piano, 'Keys', 'Piano, electric piano, pad or organ playing your chords.'],
             ] as const
-          ).map(([kind, Icon, title, text]) => (
-            <button key={kind} className="rounded-xl border border-line bg-panel-2 p-3 text-left transition hover:border-amber/60 disabled:opacity-50" disabled={kind === 'audio' && !!rec} onClick={() => add(kind)}>
+          ).map(([spec, Icon, title, text]) => (
+            <button key={title} className="rounded-xl border border-line bg-panel-2 p-3 text-left transition hover:border-amber/60 disabled:opacity-50" disabled={spec.kind === 'audio' && !!rec} onClick={() => add(spec)}>
               <div className="flex items-center gap-2 font-semibold">
-                <Icon size={16} className={kind === 'audio' ? 'text-coral' : 'text-amber'} /> {title}
+                <Icon size={16} className={spec.kind === 'audio' ? 'text-coral' : 'text-amber'} /> {title}
               </div>
               <div className="text-xs text-muted">{text}</div>
             </button>
           ))}
+        </div>
+        <div className="mt-3 space-y-2">
+          {INSTRUMENT_GROUPS.map((g) => (
+            <div key={g} className="flex flex-wrap items-center gap-1.5">
+              <span className="w-full shrink-0 text-xs font-semibold text-muted sm:w-28">{g}</span>
+              {INSTRUMENTS.filter((i) => i.group === g).map((i) => (
+                <button key={i.id} className="chip inline-flex items-center gap-1 hover:border-amber/60" onClick={() => add({ kind: 'inst', instrument: i.id })} title={i.about}>
+                  <Plus size={12} className="text-amber" />
+                  {i.name}
+                </button>
+              ))}
+            </div>
+          ))}
+          <p className="flex items-center gap-1.5 pt-1 text-xs text-muted">
+            <Music size={12} /> No limit: add the same instrument as many times as you like, each with its own style, sound and effects.
+          </p>
         </div>
       </section>
 

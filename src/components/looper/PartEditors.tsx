@@ -1,13 +1,15 @@
-// Editors for the generated parts: a drum-groove browser, and style/sound pickers for bass and keys.
+// Editors for the generated parts: a drum-groove browser, style/sound pickers for bass and keys,
+// and instrument/style/octave pickers for the other instruments.
 
 import { useState } from 'react'
 import { ChevronLeft, ChevronRight, Dices } from 'lucide-react'
 import { looper } from '../../audio/looper/engine'
 import { BASS_SOUNDS, DRUM_KITS, KEYS_SOUNDS, type BassSound, type DrumKit, type KeysSound } from '../../audio/looper/instruments'
-import type { BassTrack, DrumTrack, KeysTrack } from '../../audio/looper/session'
+import type { BassTrack, DrumTrack, InstrumentTrack, KeysTrack } from '../../audio/looper/session'
 import { BASS_STYLES, DRUM_CATEGORIES, DRUM_STYLES, DRUM_VOICES, drumStyle, grooveBar, KEYS_STYLES, METERS, type DrumVoice, type GrooveRef, type Meter } from '../../theory/loopKit'
+import { INSTRUMENT_GROUPS, INSTRUMENTS, instrumentDef, partStyle, type InstrumentId } from '../../theory/loopParts'
 
-const VOICE_LABEL: Record<DrumVoice, string> = { kick: 'Kick', snare: 'Snare', rim: 'Rim', clap: 'Clap', hat: 'Hi-hat', openhat: 'Open hat', ride: 'Ride', crash: 'Crash', tom1: 'Tom hi', tom2: 'Tom mid', tom3: 'Tom low', shaker: 'Shaker', cowbell: 'Cowbell' }
+const VOICE_LABEL: Record<DrumVoice, string> = { kick: 'Kick', snare: 'Snare', rim: 'Rim', clap: 'Clap', hat: 'Hi-hat', openhat: 'Open hat', ride: 'Ride', crash: 'Crash', tom1: 'Tom hi', tom2: 'Tom mid', tom3: 'Tom low', shaker: 'Shaker', cowbell: 'Cowbell', tamb: 'Tambourine', conga: 'Conga', congalow: 'Conga low', bongo: 'Bongo', clave: 'Clave' }
 
 /** Pick a style (by category), a groove and a variation; fills, crash and kit. */
 export function DrumEditor({ track, meter, meterLocked }: { track: DrumTrack; meter: Meter; meterLocked: boolean }) {
@@ -147,6 +149,61 @@ export function PartEditor({ track }: { track: BassTrack | KeysTrack }) {
             ))}
           </select>
         </label>
+        <button className="chip inline-flex items-center gap-1 text-amber" onClick={() => set({ seed: track.seed + 1 })}>
+          <Dices size={12} /> New variation <span className="text-muted">#{track.seed}</span>
+        </button>
+      </div>
+    </div>
+  )
+}
+
+/** Instrument, playing style, octave and variation for a guitar, ukulele, strings, mallets… track. */
+export function InstrumentEditor({ track }: { track: InstrumentTrack }) {
+  const def = instrumentDef(track.instrument)
+  const style = def.styles.includes(track.style) ? track.style : def.styles[0]
+  const set = (patch: Partial<InstrumentTrack>) => looper.updateTrack(track.id, patch)
+  const changeInstrument = (id: InstrumentId) => {
+    const next = instrumentDef(id)
+    // keep the style if the new instrument plays it too
+    set({ instrument: id, style: next.styles.includes(style) ? style : next.styles[0] })
+  }
+  return (
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center gap-3">
+        <label className="flex items-center gap-1 text-xs text-muted">
+          Instrument
+          <select className="rounded-md border border-line bg-panel px-1.5 py-0.5 text-cream" value={track.instrument} onChange={(e) => changeInstrument(e.target.value as InstrumentId)}>
+            {INSTRUMENT_GROUPS.map((g) => (
+              <optgroup key={g} label={g}>
+                {INSTRUMENTS.filter((i) => i.group === g).map((i) => (
+                  <option key={i.id} value={i.id}>
+                    {i.name}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+        </label>
+        <span className="text-xs text-muted">{def.about}</span>
+      </div>
+      <div className="flex flex-wrap gap-1" role="group" aria-label="Playing style">
+        {def.styles.map((id) => (
+          <button key={id} className={`chip ${id === style ? 'chip-on' : ''}`} onClick={() => set({ style: id })} title={partStyle(id).about}>
+            {partStyle(id).name}
+          </button>
+        ))}
+      </div>
+      <p className="text-sm text-cream/90">{partStyle(style).about} It follows the chords set above the tracks.</p>
+      <div className="flex flex-wrap items-center gap-3">
+        <div className="flex items-center rounded-lg border border-line" role="group" aria-label="Octave">
+          <button className="p-1.5 text-muted hover:text-cream disabled:opacity-30" disabled={track.octave <= -2} onClick={() => set({ octave: track.octave - 1 })} aria-label="Octave down">
+            <ChevronLeft size={14} />
+          </button>
+          <span className="w-24 text-center text-xs">Octave {track.octave > 0 ? `+${track.octave}` : track.octave}</span>
+          <button className="p-1.5 text-muted hover:text-cream disabled:opacity-30" disabled={track.octave >= 2} onClick={() => set({ octave: track.octave + 1 })} aria-label="Octave up">
+            <ChevronRight size={14} />
+          </button>
+        </div>
         <button className="chip inline-flex items-center gap-1 text-amber" onClick={() => set({ seed: track.seed + 1 })}>
           <Dices size={12} /> New variation <span className="text-muted">#{track.seed}</span>
         </button>
