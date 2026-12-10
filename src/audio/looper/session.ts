@@ -2,9 +2,10 @@
 
 import type { EffectParams, EffectType } from './effects'
 import type { BassSound, DrumKit, KeysSound } from './instruments'
-import { loopSeconds, METERS, type GrooveRef, type Meter } from '../../theory/loopKit'
+import { drumStyle, loopSeconds, METERS, type GrooveRef, type Meter } from '../../theory/loopKit'
+import { instrumentDef, type InstrumentId } from '../../theory/loopParts'
 
-export type TrackKind = 'audio' | 'drums' | 'bass' | 'keys'
+export type TrackKind = 'audio' | 'drums' | 'bass' | 'keys' | 'inst'
 
 export interface EffectSlot {
   id: string
@@ -49,7 +50,16 @@ export interface KeysTrack extends TrackBase {
   sound: KeysSound
   seed: number
 }
-export type Track = AudioTrack | DrumTrack | BassTrack | KeysTrack
+/** Guitars, ukulele, strings, mallets, synths…: see INSTRUMENTS in theory/loopParts.ts. */
+export interface InstrumentTrack extends TrackBase {
+  kind: 'inst'
+  instrument: InstrumentId
+  style: string
+  seed: number
+  /** Octaves up (+) or down (−). */
+  octave: number
+}
+export type Track = AudioTrack | DrumTrack | BassTrack | KeysTrack | InstrumentTrack
 
 export interface Session {
   bpm: number
@@ -84,21 +94,44 @@ export const DEFAULT_SESSION: Session = {
 
 export const TRACK_COLORS = ['#f2a541', '#7fb2d9', '#8fb58a', '#d98aa6', '#ef6c4a', '#b79ce0', '#e0d27f', '#6fc7c0']
 
-export const KIND_LABEL: Record<TrackKind, string> = { audio: 'Recording', drums: 'Drums', bass: 'Bass', keys: 'Keys' }
+export const KIND_LABEL: Record<TrackKind, string> = { audio: 'Recording', drums: 'Drums', bass: 'Bass', keys: 'Keys', inst: 'Instrument' }
 
-/** A new track of a kind, named and coloured after the tracks already there. */
-export function newTrack(kind: TrackKind, existing: Track[], id: string): Track {
-  const n = existing.filter((t) => t.kind === kind).length + 1
-  const base = { id, name: `${kind === 'audio' ? 'Recording' : KIND_LABEL[kind]} ${n}`, color: TRACK_COLORS[existing.length % TRACK_COLORS.length], volume: kind === 'audio' ? 1 : 0.8, pan: 0, mute: false, solo: false, effects: [] }
+/** What to add: a kind, plus the instrument or drum style for presets like "Ukulele" or "Percussion". */
+export interface TrackSpec {
+  kind: TrackKind
+  instrument?: InstrumentId
+  /** Drum style for a drum track. */
+  drumStyle?: string
+  /** Name prefix ("Percussion"); defaults to the kind or instrument. */
+  label?: string
+}
+
+/** The next free name: "Drums 1", "Drums 2"… (counting past the highest number in use). */
+export function nextName(label: string, existing: Track[]): string {
+  const prefix = `${label} `
+  const used = existing.map((t) => (t.name.startsWith(prefix) ? Number(t.name.slice(prefix.length)) : NaN)).filter(Number.isInteger)
+  return `${prefix}${Math.max(0, ...used) + 1}`
+}
+
+/** A new track, named and coloured after the tracks already there. */
+export function newTrack(spec: TrackSpec | TrackKind, existing: Track[], id: string): Track {
+  const sp = typeof spec === 'string' ? { kind: spec } : spec
+  const kind = sp.kind
+  const inst = instrumentDef(sp.instrument ?? 'acoustic')
+  const label = sp.label ?? (kind === 'inst' ? inst.name : KIND_LABEL[kind])
+  const base = { id, name: nextName(label, existing), color: TRACK_COLORS[existing.length % TRACK_COLORS.length], volume: kind === 'audio' ? 1 : 0.8, pan: 0, mute: false, solo: false, effects: [] }
   switch (kind) {
     case 'audio':
       return { ...base, kind, layers: [], sampleRate: 48000 }
     case 'drums':
-      return { ...base, kind, groove: { style: 'pop', groove: 0, variation: 0, fill: true, crash: false }, kit: 'acoustic' }
+      // a kit gets a fill at the end of the loop; a percussion preset (layered on top) doesn't
+      return { ...base, kind, groove: { style: drumStyle(sp.drumStyle ?? 'pop').id, groove: 0, variation: 0, fill: !sp.drumStyle, crash: false }, kit: 'acoustic' }
     case 'bass':
       return { ...base, kind, style: 'eighths', sound: 'electric', seed: 1 }
     case 'keys':
       return { ...base, kind, style: 'pad', sound: 'epiano', seed: 1 }
+    case 'inst':
+      return { ...base, kind, instrument: inst.id, style: inst.styles[0], seed: 1, octave: 0 }
   }
 }
 

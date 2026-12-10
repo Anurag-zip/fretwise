@@ -29,6 +29,17 @@ describe('looper session', () => {
     expect(first.name).toBe('Recording 1')
     expect(newTrack('audio', [first], 'b').name).toBe('Recording 2')
     expect(newTrack('drums', [first], 'c').color).not.toBe(first.color)
+    // never a duplicate name, even after deleting a track in the middle
+    const tracks = ['a', 'b', 'c'].map((id, i) => ({ ...first, id, name: `Drums ${i + 1}` }))
+    expect(newTrack('drums', [tracks[0], tracks[2]], 'd').name).toBe('Drums 4')
+  })
+
+  it('makes instrument and percussion tracks from a spec', () => {
+    const uke = newTrack({ kind: 'inst', instrument: 'ukulele' }, [], 'u')
+    expect(uke).toMatchObject({ kind: 'inst', instrument: 'ukulele', name: 'Ukulele 1', octave: 0 })
+    expect(uke.kind === 'inst' && uke.style).toBe('strum-pop')
+    const perc = newTrack({ kind: 'drums', drumStyle: 'congas', label: 'Percussion' }, [], 'p')
+    expect(perc).toMatchObject({ kind: 'drums', name: 'Percussion 1', groove: { style: 'congas', fill: false } })
   })
 
   it('mixes overdub layers and draws peaks', () => {

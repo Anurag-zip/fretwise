@@ -51,8 +51,8 @@ export const loopSeconds = (bars: number, meter: Meter, bpm: number) => (bars * 
 
 // ── Drums ─────────────────────────────────────────────────────
 
-export type DrumVoice = 'kick' | 'snare' | 'rim' | 'clap' | 'hat' | 'openhat' | 'ride' | 'crash' | 'tom1' | 'tom2' | 'tom3' | 'shaker' | 'cowbell'
-export const DRUM_VOICES: DrumVoice[] = ['kick', 'snare', 'rim', 'clap', 'hat', 'openhat', 'ride', 'crash', 'tom1', 'tom2', 'tom3', 'shaker', 'cowbell']
+export type DrumVoice = 'kick' | 'snare' | 'rim' | 'clap' | 'hat' | 'openhat' | 'ride' | 'crash' | 'tom1' | 'tom2' | 'tom3' | 'shaker' | 'cowbell' | 'tamb' | 'conga' | 'congalow' | 'bongo' | 'clave'
+export const DRUM_VOICES: DrumVoice[] = ['kick', 'snare', 'rim', 'clap', 'hat', 'openhat', 'ride', 'crash', 'tom1', 'tom2', 'tom3', 'shaker', 'cowbell', 'tamb', 'conga', 'congalow', 'bongo', 'clave']
 
 export interface DrumHit {
   step: number
@@ -211,6 +211,35 @@ const STYLES: StyleDef[] = [
     { kick: 'X..xX..xX..xX..x', rim: 'x..x..x...x.x...', shaker: 'xoxoxoxoxoxoxoxo' },
   ] },
   // Country & folk
+  // Percussion (hand drums and small percussion, to layer over a drum track)
+  { id: 'percpop', name: 'Shaker & tambourine', category: 'Percussion', meter: '4/4', bpm: [80, 130], about: 'A shaker in 16ths and a tambourine on 2 and 4: lifts any pop song.', grooves: [
+    { shaker: 'xoxoxoxoxoxoxoxo', tamb: '....X.......X...' },
+    { shaker: 'x.o.x.o.x.o.x.o.', tamb: '..x.X...x.x.X...' },
+    { tamb: 'x.o.X.o.x.o.X.o.' },
+  ] },
+  { id: 'claps', name: 'Claps & stomps', category: 'Percussion', meter: '4/4', bpm: [80, 130], about: 'Stomp on 1 and 3, clap on 2 and 4: folk and gospel.', grooves: [
+    { kick: 'X.......X.......', clap: '....X.......X...' },
+    { kick: 'X.....x.X.......', clap: '....X.......X...', tamb: 'x.x.x.x.x.x.x.x.' },
+    { kick: 'X.......X.x.....', clap: '....X..x....X...', shaker: 'o.o.o.o.o.o.o.o.' },
+  ] },
+  { id: 'congas', name: 'Conga groove', category: 'Percussion', meter: '4/4', bpm: [90, 125], about: 'Two congas talking: open tones on the "and" of 4.', grooves: [
+    { conga: 'o...X...o...x.X.', congalow: '..............X.', shaker: 'x.o.x.o.x.o.x.o.' },
+    { conga: 'o.o.X.o.o.o.X.x.', congalow: '......x.......X.' },
+    { conga: 'x..oX..ox..oX.x.', congalow: '..x.......x...x.' },
+  ] },
+  { id: 'bongos', name: 'Bongo martillo', category: 'Percussion', meter: '4/4', bpm: [90, 130], about: 'The steady "hammer" pattern of the bongos.', grooves: [
+    { bongo: 'X.o.x.o.X.o.x.o.', cowbell: 'x...x...x...x...' },
+    { bongo: 'XoooxoooXoooxooo' },
+  ] },
+  { id: 'tresillo', name: 'Clave & tresillo', category: 'Percussion', meter: '4/4', bpm: [85, 120], about: 'The 3-3-2 rhythm on the clave, under Latin, pop and dance music.', grooves: [
+    { clave: 'X..X..X.X..X..X.' },
+    { clave: 'X..X..X.....X...', shaker: 'o.o.o.o.o.o.o.o.' },
+    { clave: 'X..X...X..X.X...', conga: '......o.......o.' },
+  ] },
+  { id: 'bell68', name: 'Bell pattern in 6/8', category: 'Percussion', meter: '6/8', bpm: [50, 80], about: 'The West African bell rhythm that 6/8 grooves turn around.', grooves: [
+    { cowbell: 'X.x.xx.x.x.x', shaker: 'xoxxoxxoxxox' },
+    { cowbell: 'X.x.xx.x.x.x', conga: 'o..X..o..X..', congalow: '.....x.....x' },
+  ] },
   { id: 'train', name: 'Train beat', category: 'Country & folk', meter: '4/4', bpm: [100, 160], about: 'Constant 16ths on the snare with accents on 2 and 4.', grooves: [
     { kick: 'X.......X.......', snare: 'gogoXogogogoXogo' },
     { kick: 'X.....x.X.....x.', snare: 'gogoXogogogoXogo' },
@@ -293,7 +322,7 @@ export function grooveBar(ref: Pick<GrooveRef, 'style' | 'groove' | 'variation'>
   }
   // an extra kick or two on weak 16ths, never on the backbeat
   const kickSpots = Array.from({ length: steps }, (_, i) => i).filter((i) => i % beat !== 0 && !backbeat.has(i) && !has('kick', i) && !has('kick', i - 1) && !has('kick', i + 1))
-  const extra = rand() < 0.6 ? (rand() < 0.5 ? 1 : 2) : 0
+  const extra = hits.some((h) => h.voice === 'kick') && rand() < 0.6 ? (rand() < 0.5 ? 1 : 2) : 0
   for (let n = 0; n < extra && kickSpots.length; n++) {
     const i = kickSpots.splice(Math.floor(rand() * kickSpots.length), 1)[0]
     out.push({ step: i, voice: 'kick', vel: 0.7 })
@@ -400,6 +429,10 @@ export interface NoteEvent {
   /** Length in steps. */
   len: number
   vel: number
+  /** Strummed chords: down (low string first) or up (high string first). */
+  strum?: 'down' | 'up'
+  /** A muted, percussive strum ("chuck"). */
+  muted?: boolean
 }
 
 // ── Bass ──────────────────────────────────────────────────────

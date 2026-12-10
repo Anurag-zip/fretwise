@@ -114,6 +114,17 @@ export function playDrum(ctx: BaseAudioContext, dest: AudioNode, voice: DrumVoic
       return noiseHit(ctx, dest, when, v * 0.22, 0.06, 'bandpass', 6500, 1.5)
     case 'cowbell':
       return [...toneHit(ctx, dest, when, v * 0.18, 545, 540, 0.3, 0.3, 'square'), ...toneHit(ctx, dest, when, v * 0.18, 815, 810, 0.3, 0.3, 'square')]
+    case 'tamb':
+      // jingles: a bright noise burst with a short ring
+      return [...noiseHit(ctx, dest, when, v * 0.3, 0.14, 'bandpass', 9000, 2), ...noiseHit(ctx, dest, when + 0.012, v * 0.18, 0.1, 'highpass', 7000)]
+    case 'conga':
+      return [...toneHit(ctx, dest, when, v * 0.7, 380, 330, 0.03, 0.22), ...noiseHit(ctx, dest, when, v * 0.15, 0.02, 'bandpass', 1800, 1)]
+    case 'congalow':
+      return [...toneHit(ctx, dest, when, v * 0.75, 260, 220, 0.04, 0.3), ...noiseHit(ctx, dest, when, v * 0.12, 0.02, 'bandpass', 1400, 1)]
+    case 'bongo':
+      return [...toneHit(ctx, dest, when, v * 0.55, 560, 480, 0.02, 0.13), ...noiseHit(ctx, dest, when, v * 0.12, 0.012, 'bandpass', 3000, 1)]
+    case 'clave':
+      return toneHit(ctx, dest, when, v * 0.45, 2500, 2480, 0.01, 0.07)
   }
 }
 
