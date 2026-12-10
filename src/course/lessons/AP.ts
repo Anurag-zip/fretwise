@@ -1,0 +1,31 @@
+import type { DeepeningMap } from '../explanations'
+
+// Section AP · Guitar styles: deep lessons (merged on top of explanations/AP.ts).
+
+const sc = (scale: string, root: string, label: string) => ({ label, to: `/scales?scale=${scale}&root=${root}` })
+const JAM = { label: 'Jam over a backing track', to: '/solos?tab=jam' }
+
+export default {
+  'AP.1.1': { summary: 'Rock guitar: power chords, pentatonic solos with bends and vibrato, driven by distortion.', keyPoints: ['Power chords + pentatonic.'], diagrams: [{ type: 'scale', scale: 'minor-pent', root: 'E', box: 0, caption: 'E minor pentatonic.' }], related: ['AN.1.10', 'AP.1.22'], links: [sc('minor-pent', 'E', 'E minor pentatonic'), JAM] },
+  'AP.1.2': { summary: 'Blues guitar: 12-bar form, shuffle rhythm, blues scale, expressive bends and call-and-response phrasing.', keyPoints: ['12 bars, bends, vibrato.'], diagrams: [{ type: 'scale', scale: 'blues', root: 'A', box: 0, caption: 'A blues scale.' }], related: ['W.1.2', 'AN.1.9'], links: [sc('blues', 'A', 'A blues'), JAM] },
+  'AP.1.3': { summary: 'Metal guitar: low tunings, palm-muted riffs, fast alternate picking and minor, Phrygian and harmonic-minor sounds.', keyPoints: ['Tight rhythm.', 'Dark modes.'], diagrams: [{ type: 'scale', scale: 'phrygian', root: 'E', box: 0, caption: 'E Phrygian.' }], related: ['X.1.7', 'AN.1.11'], links: [sc('phrygian', 'E', 'E Phrygian')] },
+  'AP.1.4': { summary: 'Jazz guitar: 7th-chord comping, shell voicings, ii–V–I improvisation with chord tones and bebop lines.', keyPoints: ['Chord tones and voice leading.'], diagrams: [{ type: 'chord', name: 'Dm7', frets: [null, 5, 3, 5, 6, null], caption: 'ii.' }, { type: 'chord', name: 'G7', frets: [3, null, 3, 4, 3, null], caption: 'V.' }, { type: 'chord', name: 'Cmaj7', frets: [null, 3, 2, 4, 1, null], caption: 'I.' }], related: ['AJ.4.5', 'AP.1.11'], links: [{ label: 'ii–V–I progressions', to: '/progressions?key=C&sev=1' }] },
+  'AP.1.5': { summary: 'Funk guitar: 16th-note scratching, small 9th-chord voicings and tight single-note riffs on the one.', keyPoints: ['16ths and the one.'], related: ['AN.1.7', 'X.1.12'], links: [{ label: 'Looper', to: '/looper' }] },
+  'AP.1.6': { summary: 'Country guitar: hybrid picking, chicken pickin’, double stops, pedal-steel bends and major-pentatonic licks.', keyPoints: ['Hybrid picking.', 'Major pentatonic.'], related: ['X.1.15', 'AL.1.14'], links: [sc('major-pent', 'G', 'G major pentatonic')] },
+  'AP.1.7': { summary: 'Folk and singer-songwriter acoustic: open chords, capo, strumming and fingerpicking to support the voice.', keyPoints: ['Serve the voice.'], related: ['AH.3.9', 'AN.1.1'], links: [{ label: 'Chord shapes', to: '/chords' }] },
+  'AP.1.8': { summary: 'Classical guitar: nylon strings, fingerstyle technique and repertoire from the Renaissance to today.', keyPoints: ['Nylon, fingers, notation.'], related: ['AO.1.4', 'AO.1.10'] },
+  'AP.1.9': { summary: 'Flamenco guitar: rasgueado, picado, alzapúa and compás, with Phrygian harmony (Am–G–F–E).', keyPoints: ['Compás and Phrygian.'], diagrams: [{ type: 'scale', scale: 'phrygian-dom', root: 'E', box: 0, caption: 'E Phrygian dominant.' }], related: ['AB.4.1', 'AL.1.20'], links: [sc('phrygian-dom', 'E', 'E Phrygian dominant')] },
+  'AP.1.10': { summary: 'Fingerstyle acoustic: melody, bass and harmony at once, often in alternate tunings.', keyPoints: ['Whole arrangement on one guitar.'], related: ['AO.1.1', 'AO.1.9'] },
+  'AP.1.11': { summary: 'Gypsy jazz: the “la pompe” rhythm, harmonic-minor and diminished arpeggios, rest-stroke picking.', keyPoints: ['La pompe.', 'Rest-stroke picking.'], diagrams: [{ type: 'strum', pattern: 'D - D - D - D -', caption: 'La pompe: bass on 1 and 3, short chops on 2 and 4.' }], related: ['AP.1.4'], links: [sc('harmonic-minor', 'A', 'A harmonic minor')] },
+  'AP.1.12': { summary: 'Bossa nova: nylon-string fingerstyle with thumb bass and syncopated jazz-chord voicings.', keyPoints: ['Thumb bass, syncopated chords.'], related: ['AN.1.14'] },
+  'AP.1.13': { summary: 'Neo-soul guitar: extended chords, hammer-on embellishments, double stops and laid-back feel.', keyPoints: ['Embellished chords.'], related: ['AJ.4.6', 'AN.1.18'] },
+  'AP.1.14': { summary: 'Progressive and math rock: odd meters, tapping, open tunings and changing time signatures.', keyPoints: ['Odd meters.'], related: ['C.3.8', 'AM.1.11'] },
+  'AP.1.15': { summary: 'Indie and alternative: interlocking parts, unusual voicings, effects and open strings over moving shapes.', keyPoints: ['Texture over flash.'], related: ['AJ.4.9'] },
+  'AP.1.16': { summary: 'Reggae guitar: off-beat skanks, short muted chords and bubbling organ-like rhythms with the bass leading.', keyPoints: ['Off-beats.'], related: ['AN.1.8'], links: [{ label: 'Looper', to: '/looper' }] },
+  'AP.1.17': { summary: 'Surf guitar: reverb-drenched tremolo picking, single-note melodies and whammy dips.', keyPoints: ['Spring reverb, tremolo picking.'], related: ['AL.1.8'] },
+  'AP.1.18': { summary: 'Bollywood and film-song guitar: Keherwa/Dadra strums, melodic fills from raga-based scales and capo use.', keyPoints: ['Taal strums, melodic fills.'], related: ['AN.1.15', 'AA.3.7'] },
+  'AP.1.19': { summary: 'Indian classical and fusion on guitar: slides and bends imitate meend and gamak, and scalloped or slide guitars help with microtones.', keyPoints: ['Meend via slides.'], related: ['AK.1.20'] },
+  'AP.1.20': { summary: 'Ambient and post-rock: volume swells, delay, reverb, looping and layered textures.', keyPoints: ['Effects as composition.'], related: ['AM.1.18'], links: [{ label: 'Looper', to: '/looper' }] },
+  'AP.1.21': { summary: 'Shred and neo-classical: alternate, sweep and economy picking with harmonic-minor and diminished sounds.', keyPoints: ['Technique + classical scales.'], diagrams: [{ type: 'scale', scale: 'harmonic-minor', root: 'A', box: 0, nps3: true, caption: 'A harmonic minor 3NPS.' }], related: ['AL.1.4', 'AK.1.7'], links: [sc('harmonic-minor', 'A', 'A harmonic minor')] },
+  'AP.1.22': { summary: 'Punk: fast downstroked power chords, simple progressions and raw energy.', keyPoints: ['Downstrokes, energy.'], related: ['AP.1.1', 'AJ.3.1'] },
+} satisfies DeepeningMap

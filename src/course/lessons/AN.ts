@@ -1,0 +1,32 @@
+import type { DeepeningMap } from '../explanations'
+
+// Section AN · Rhythm guitar & playing with others: deep lessons (merged on top of explanations/AN.ts).
+
+const METRO = { label: 'Metronome', to: '/metronome' }
+const LOOPER = { label: 'Play over a drum loop', to: '/looper' }
+const strum = (pattern: string, caption: string) => ({ type: 'strum' as const, pattern, caption })
+
+export default {
+  'AN.1.1': { summary: 'Basic strumming: downstrokes on the beats, upstrokes in between, with a relaxed wrist and the hand always moving.', keyPoints: ['Down on beats, up off-beats.'], diagrams: [strum('D U D U D U D U', 'Steady eighths.')], related: ['AN.1.2', 'AL.1.22'], links: [METRO] },
+  'AN.1.2': { summary: 'Eighth-note patterns move the hand in 8 strokes per bar; sixteenth patterns use 16 and are common in funk and pop.', keyPoints: ['Skip strokes to make patterns.'], diagrams: [strum('D - D U - U D U', 'The everyday pop pattern.'), { type: 'rhythm', grid: 'x-x-xxx-x-x-xxx-', caption: 'A 16th-note strum grid.' }], related: ['AN.1.3'], links: [METRO] },
+  'AN.1.3': { summary: 'Accents make some strums louder (often beats 2 and 4) to create groove.', keyPoints: ['Accent the backbeat.'], diagrams: [strum('D U >D U D U >D U', 'Accents on 2 and 4.')], related: ['AN.1.2'] },
+  'AN.1.4': { summary: 'Muted strums (chucks) lift fretting pressure or slap the strings with the strumming hand for a percussive click.', keyPoints: ['X = muted strum.'], diagrams: [strum('D U X U D U X U', 'Chucks on 2 and 4.')], related: ['AM.1.19'] },
+  'AN.1.5': { summary: 'In 3/4 strum D on beat 1 and lighter strokes after; 6/8 groups six eighths as 3+3 with accents on 1 and 4.', keyPoints: ['3/4: ONE two three.', '6/8: ONE two three FOUR five six.'], diagrams: [strum('3/4 D - D U D U', 'Waltz strum.'), strum('6/8 >D D U >D D U', '6/8 strum.')], related: ['C.3.8'], links: [METRO] },
+  'AN.1.6': { summary: 'The “island” strum (D D U U D U with a missed downstroke) gives a lilting, syncopated groove on acoustic guitar and ukulele.', keyPoints: ['Syncopated miss on beat 3.'], diagrams: [strum('D - D U - U D U', 'Island strum.')], related: ['AN.1.2'] },
+  'AN.1.7': { summary: 'Funk rhythm: constant sixteenth motion, muted scratches and short chord stabs (chanks) on small voicings like E9.', keyPoints: ['16ths, mostly muted.', 'Short stabs.'], diagrams: [{ type: 'chord', name: 'E9', frets: [null, 7, 6, 7, 7, 7], caption: 'The classic funk E9.' }, { type: 'rhythm', grid: 'x--x--x-x-x--x--', caption: 'A syncopated stab grid.' }], related: ['AP.1.5'], links: [LOOPER] },
+  'AN.1.8': { summary: 'The reggae skank chops short chords on the off-beats (2 and 4, or every “and”), muting immediately.', keyPoints: ['Off-beat chops.'], diagrams: [{ type: 'rhythm', grid: '-x-x-x-x', caption: 'Off-beat skank.' }], related: ['AP.1.16'], links: [LOOPER] },
+  'AN.1.9': { summary: 'Shuffle and swing rhythm guitar play long-short eighths; the boogie shuffle alternates 5th and 6th on the root.', keyPoints: ['Long-short.'], diagrams: [{ type: 'tab', tab: 'e|------------|\nB|------------|\nG|------------|\nD|------------|\nA|2-2-4-2-2-4-|\nE|0-0-0-0-0-0-|', caption: 'Boogie shuffle in E, swung (original).', perBeat: 3, beatsPerBar: 4 }], related: ['W.1.2'], links: [METRO] },
+  'AN.1.10': { summary: 'Rock riffs combine power chords and single notes, often palm-muted, locked to the kick drum.', keyPoints: ['Lock to the kick.'], related: ['AJ.3.1', 'AP.1.1'] },
+  'AN.1.11': { summary: 'Metal rhythm uses tight downpicking, palm-muted chugs and gallops, perfectly synchronised with the drums.', keyPoints: ['Downpicking stamina.'], diagrams: [{ type: 'rhythm', grid: 'x-xxx-xxx-xxx-xx', caption: 'Gallop.' }], related: ['AL.1.16', 'AP.1.3'] },
+  'AN.1.12': { summary: 'Arpeggiated accompaniment picks chord notes one at a time, letting them ring.', keyPoints: ['Let it ring.'], diagrams: [{ type: 'tab', tab: 'e|------0-------0-|\nB|----1-------1---|\nG|--2-------2-----|\nD|----------------|\nA|3-------3-------|\nE|----------------|', caption: 'Broken C chord (original).', perBeat: 2, beatsPerBar: 4 }], related: ['AO.1.1'] },
+  'AN.1.13': { summary: 'Four-to-the-bar comping (Freddie Green style) plays short three-note chords on every beat, light and even.', keyPoints: ['Every beat, short.'], diagrams: [strum('D D D D', 'Four even downstrokes.')], related: ['AJ.4.5'] },
+  'AN.1.14': { summary: 'Bossa nova comping plays bass on beats 1 and 3 with the thumb and syncopated chords with the fingers.', keyPoints: ['Thumb bass, finger chords.'], diagrams: [{ type: 'rhythm', grid: 'x--x--x---x--x--', caption: 'Bossa chord rhythm.' }], related: ['AP.1.12'] },
+  'AN.1.15': { summary: 'Keherwa (8 beats) and Dadra (6 beats) strums adapt Indian taals to guitar for film and folk songs.', keyPoints: ['Keherwa 4+4, Dadra 3+3.'], diagrams: [strum('D - D U - U D U', 'A Keherwa-style strum.'), strum('6/8 D - U D U -', 'A Dadra-style strum.')], related: ['AA.3.7'] },
+  'AN.1.16': { summary: 'Lock in with a drummer by listening to the kick and snare; practise with the metronome on beats 2 and 4 only.', keyPoints: ['Click on 2 & 4.'], related: ['C.2.3'], links: [METRO, LOOPER] },
+  'AN.1.17': { summary: 'Rhythm dynamics: change strum strength, the strings you hit and pick position to build verses and choruses.', keyPoints: ['Fewer strings for verses.'], related: ['AN.1.18'] },
+  'AN.1.18': { summary: 'Feel: playing slightly behind the beat sounds laid back; slightly ahead sounds urgent. Record yourself to hear it.', keyPoints: ['Behind vs on top.'], related: ['AN.1.16'], links: [LOOPER] },
+  'AN.2.1': { summary: 'Playing with a band: learn the form, listen more than you play, and leave space for vocals and other instruments.', keyPoints: ['Serve the song.'], related: ['AN.2.3'] },
+  'AN.2.2': { summary: 'Stage sound: set amp volume at sound check, ask for what you need in the monitor, and keep stage volume reasonable.', keyPoints: ['Less is clearer.'], related: ['AN.2.1'] },
+  'AN.2.3': { summary: 'Count-ins (“1, 2, 3, 4”), visual cues for endings and a clear setlist keep a band together.', keyPoints: ['Agree on cues.'], related: ['AN.2.1'] },
+  'AN.2.4': { summary: 'Busking and open mics: prepare a short set, tune before you start, keep your gear simple and engage with listeners.', keyPoints: ['Short, confident set.'], related: ['AN.2.3'], links: [{ label: 'Tuner', to: '/tuner' }] },
+} satisfies DeepeningMap
