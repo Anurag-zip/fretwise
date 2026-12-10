@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { BookOpen, CircleDot, Dumbbell, Ear, Grid3x3, Guitar, ListMusic, Map, Sparkles, Timer, Wand2, Waves } from 'lucide-react'
+import { BookOpen, CircleDot, Dumbbell, Ear, Grid3x3, Guitar, ListMusic, Map, Sparkles, Repeat, Timer, Wand2, Waves } from 'lucide-react'
 import { useAuth } from '../lib/auth'
 import { useProgress } from '../state/progress'
 import { useSyllabus } from '../state/syllabus'
@@ -19,6 +19,7 @@ const TOOLS = [
   { to: '/circle', title: 'Circle of fifths', icon: CircleDot, text: 'Every key at a glance: key signatures, relative minors, the chords in each key and the keys next door.' },
   { to: '/progressions', title: 'Progression builder', icon: ListMusic, text: 'Build a chord progression, hear it loop, see what scales fit, then jam over it. Share it with a link.' },
   { to: '/ear', title: 'Ear training', icon: Ear, text: 'A fretboard note game plus interval and chord-quality drills, with streaks and personal bests.' },
+  { to: '/looper', title: 'Looper', icon: Repeat, text: 'Record yourself in layers, add drums, bass and keys in any style, and shape every track with effects. Export as WAV.' },
   { to: '/derive', title: 'Chords → scales', icon: Wand2, text: 'Type the chords of a song: get its key, which scale to solo with over each chord, and where to play it on the neck.' },
 ]
 
