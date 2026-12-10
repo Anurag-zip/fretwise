@@ -248,7 +248,7 @@ export default {
     keyPoints: ['C = 0 … B = 11; enharmonics share a number.', 'Transpose by adding semitones mod 12.', 'Major triad = {0, 4, 7} from its root.'],
     diagrams: [{ type: 'table', head: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11'], rows: [['C', 'C♯ D♭', 'D', 'D♯ E♭', 'E', 'F', 'F♯ G♭', 'G', 'G♯ A♭', 'A', 'A♯ B♭', 'B']], caption: 'Pitch classes as integers.' }],
     morePractice: ['Write the integers for A minor (A C E) and E major (E G♯ B); check that the minor has gaps 3, 4 and the major 4, 3.'],
-    related: ['A.4.7', 'Y.1.1', 'B.1.6'],
+    related: ['A.4.7', 'E.1.15', 'B.1.6'],
   },
   'B.1.14': {
     summary: 'Which name you give a note (C♯ or D♭) depends on the key and its function: use each letter once in a scale, and spell chords in stacked letters (root, 3rd, 5th).',

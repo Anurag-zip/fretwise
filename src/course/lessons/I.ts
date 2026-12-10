@@ -96,7 +96,7 @@ export default {
     summary: 'When a triad is played with more than three notes, some are doubled. The root is most often doubled; doubling the leading tone is avoided in classical harmony.',
     more: ['An open E chord doubles E three times and B twice.'],
     keyPoints: ['Double the root first.', 'Avoid doubling the leading tone.'],
-    related: ['I.1.11', 'L.1.1'],
+    related: ['I.1.11', 'N.1.1'],
   },
   'I.1.13': {
     summary: 'Figured-bass symbols label inversions: 5/3 (or nothing) = root position, 6 = 1st inversion, 6/4 = 2nd inversion. Roman numerals use them: I6, V6/4.',
@@ -158,14 +158,14 @@ export default {
     more: ['Three-chord songs (blues, folk, rock and roll) use only these.'],
     keyPoints: ['I IV V.', 'Cover the whole scale.', 'Three-chord songs.'],
     diagrams: [{ type: 'chord', name: 'D', frets: [null, null, 0, 2, 3, 2], caption: 'D (I).' }, { type: 'chord', name: 'G', frets: [3, 2, 0, 0, 0, 3], caption: 'G (IV).' }, { type: 'chord', name: 'A', frets: [null, 0, 2, 2, 2, 0], caption: 'A (V).' }],
-    related: ['I.2.6', 'K.1.1'],
+    related: ['I.2.6', 'L.1.1'],
     links: [PROG],
   },
   'I.2.6': {
     summary: 'The secondary triads ii, iii and vi are minor chords that substitute for or extend the primary chords: vi for I, ii for IV, iii for I or V.',
     more: ['Each shares two notes with a primary chord, which is why they substitute smoothly.'],
     keyPoints: ['ii, iii, vi.', 'Share two notes with I, IV, V.'],
-    related: ['I.2.5', 'K.1.1'],
+    related: ['I.2.5', 'L.1.2'],
   },
   'I.2.7': {
     summary: 'Triad pairs are two triads with no common notes (e.g. C and D), used together as a six-note scale for modern improvising.',

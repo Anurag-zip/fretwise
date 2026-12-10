@@ -145,7 +145,7 @@ export default {
     ],
     keyPoints: ['Consonant: P1 P8 P5 3rds 6ths.', 'Dissonant: 2nds, 7ths, tritone.', 'The 4th depends on context.'],
     diagrams: [{ type: 'table', head: ['Category', 'Intervals'], rows: [['Perfect consonance', 'Unison, octave, 5th'], ['Imperfect consonance', 'Major/minor 3rds and 6ths'], ['Context-dependent', 'Perfect 4th'], ['Dissonance', '2nds, 7ths, tritone']], caption: 'Consonance and dissonance.' }],
-    related: ['E.1.14', 'E.1.18', 'A.3.5'],
+    related: ['E.1.14', 'E.1.18', 'E.1.6'],
     links: [EAR],
   },
   'E.1.14': {
