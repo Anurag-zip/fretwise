@@ -1,0 +1,247 @@
+import type { DeepeningMap } from '../explanations'
+
+// Section G · Modes: deep lessons (merged on top of explanations/G.ts).
+
+const sc = (scale: string, root: string, label: string) => ({ label, to: `/scales?scale=${scale}&root=${root}` })
+const DERIVE = { label: 'Chords → scales tool', to: '/derive' }
+
+export default {
+  // ── G.1 Modes of the major scale ────────────────────────────
+  'G.1.1': {
+    summary: 'Ionian is the major scale (1 2 3 4 5 6 7). As a mode it is the bright, resolved home of most pop and classical music, with the 4th as its one "avoid" note over the tonic chord.',
+    more: ['Over Cmaj7, the 4th (F) clashes a half step above the 3rd (E), so it is used as a passing note. Lydian (G.1.4) fixes that with a ♯4.'],
+    keyPoints: ['= major scale.', 'Chord: maj7.', 'Avoid holding the 4th over the I chord.'],
+    diagrams: [{ type: 'scale', scale: 'ionian', root: 'C', box: 0, caption: 'C Ionian.' }],
+    related: ['G.1.4', 'G.1.8', 'F.2.1'],
+    links: [sc('ionian', 'C', 'Ionian on the fretboard')],
+  },
+  'G.1.2': {
+    summary: 'Dorian (1 2 ♭3 4 5 6 ♭7) is a minor mode with a bright natural 6th. It is the sound of funk, soul, jazz minor vamps and much rock soloing.',
+    more: [
+      'Its characteristic note is the 6: over Am7, the F♯ (A Dorian) gives a hopeful, cool minor. The typical vamp is i–IV (Am–D or Dm7–G7). Songs: "Oye Como Va" (Santana), "So What" (Miles Davis), "Scarborough Fair" (traditional).',
+    ],
+    keyPoints: ['Minor with ♮6.', 'Vamp: i–IV.', 'Funk, jazz, Santana.'],
+    diagrams: [{ type: 'scale', scale: 'dorian', root: 'A', box: 0, caption: 'A Dorian.' }, { type: 'steps', notes: ['A', 'B', 'C', 'D', 'E', 'F#', 'G', 'A'], steps: ['W', 'H', 'W', 'W', 'W', 'H', 'W'], labels: ['1', '2', '♭3', '4', '5', '6', '♭7', '1'], caption: 'A Dorian: the F♯ (natural 6) is its colour.' }],
+    related: ['G.1.6', 'G.1.10', 'G.1.11'],
+    links: [sc('dorian', 'A', 'Dorian on the fretboard'), { label: 'Jam in Dorian', to: '/solos?tab=jam' }],
+  },
+  'G.1.3': {
+    summary: 'Phrygian (1 ♭2 ♭3 4 5 ♭6 ♭7) is the darkest common minor mode: the ♭2 half step above the root gives a Spanish and metal sound.',
+    more: ['The ♭II–i move (F–Em) is its signature. Metal riffs often alternate the open E with F. Phrygian dominant (major 3rd) is its flamenco cousin.'],
+    keyPoints: ['Minor with ♭2.', '♭II–i.', 'Metal and Spanish colour.'],
+    diagrams: [{ type: 'scale', scale: 'phrygian', root: 'E', box: 0, caption: 'E Phrygian.' }, { type: 'tab', tab: 'e|----------------|\nB|----------------|\nG|----------------|\nD|----------------|\nA|----------------|\nE|0-0-1-0-0-0-3-1-|', caption: 'A Phrygian riff on the low E: the F (fret 1) is the ♭2 (original example).', perBeat: 2, beatsPerBar: 4 }],
+    related: ['G.3.5', 'G.1.10'],
+    links: [sc('phrygian', 'E', 'Phrygian on the fretboard')],
+  },
+  'G.1.4': {
+    summary: 'Lydian (1 2 3 ♯4 5 6 7) is the brightest mode: major with a raised 4th. It sounds dreamy, floating and cinematic.',
+    more: ['Over Cmaj7, the F♯ adds a sparkling ♯11. The vamp I–II (C–D) shows it off. Film music and players like Joe Satriani and Steve Vai use it often.'],
+    keyPoints: ['Major with ♯4.', 'Vamp: I–II.', 'Dreamy, cinematic.'],
+    diagrams: [{ type: 'scale', scale: 'lydian', root: 'F', box: 0, caption: 'F Lydian.' }],
+    related: ['G.1.1', 'G.2.4', 'G.1.8'],
+    links: [sc('lydian', 'F', 'Lydian on the fretboard')],
+  },
+  'G.1.5': {
+    summary: 'Mixolydian (1 2 3 4 5 6 ♭7) is major with a flat 7: the sound of rock, blues, folk and dominant 7th chords.',
+    more: ['The I–♭VII–IV progression (G–F–C in G) is its rock signature, as in "Sweet Home Alabama" (D–C–G). It fits every dominant 7 chord.'],
+    keyPoints: ['Major with ♭7.', 'I–♭VII–IV.', 'Over dominant 7ths.'],
+    diagrams: [{ type: 'scale', scale: 'mixolydian', root: 'G', box: 0, caption: 'G Mixolydian.' }],
+    related: ['G.1.11', 'G.1.13', 'F.3.7'],
+    links: [sc('mixolydian', 'G', 'Mixolydian on the fretboard')],
+  },
+  'G.1.6': {
+    summary: 'Aeolian is the natural minor scale (1 2 ♭3 4 5 ♭6 ♭7). Its ♭6 gives a sadder, more serious minor than Dorian.',
+    more: ['The i–♭VI–♭VII (Am–F–G) progression is everywhere in rock and pop. "All Along the Watchtower" uses i–♭VII–♭VI.'],
+    keyPoints: ['= natural minor.', '♭6 colour.', 'i–♭VI–♭VII.'],
+    diagrams: [{ type: 'scale', scale: 'aeolian', root: 'A', box: 0, caption: 'A Aeolian.' }],
+    related: ['G.1.2', 'F.2.2'],
+    links: [sc('aeolian', 'A', 'Aeolian on the fretboard')],
+  },
+  'G.1.7': {
+    summary: 'Locrian (1 ♭2 ♭3 4 ♭5 ♭6 ♭7) has a diminished 5th, so its tonic chord is diminished and unstable. It is mainly used over m7♭5 chords.',
+    more: ['Few songs are truly in Locrian; some metal riffs use it for its instability. In jazz, Locrian (or Locrian ♮2) is the scale for the ii chord in minor (Bm7♭5 in A minor).'],
+    keyPoints: ['♭2 and ♭5.', 'Tonic chord is diminished.', 'Over m7♭5.'],
+    diagrams: [{ type: 'scale', scale: 'locrian', root: 'B', box: 0, caption: 'B Locrian.' }],
+    related: ['G.2.6', 'G.1.8'],
+    links: [sc('locrian', 'B', 'Locrian on the fretboard')],
+  },
+  'G.1.8': {
+    summary: 'From brightest to darkest: Lydian, Ionian, Mixolydian, Dorian, Aeolian, Phrygian, Locrian. Each lowers one degree of the one before.',
+    more: ['Play all seven from the same root (e.g. C) to hear the gradual darkening: this is the parallel approach (G.1.9).'],
+    keyPoints: ['Lyd → Ion → Mix → Dor → Aeo → Phr → Loc.', 'One note lowered each time.'],
+    diagrams: [{ type: 'table', head: ['Mode (on C)', 'Notes', 'Lowered note'], rows: [['Lydian', 'C D E F♯ G A B', '—'], ['Ionian', 'C D E F G A B', 'F♯ → F'], ['Mixolydian', 'C D E F G A B♭', 'B → B♭'], ['Dorian', 'C D E♭ F G A B♭', 'E → E♭'], ['Aeolian', 'C D E♭ F G A♭ B♭', 'A → A♭'], ['Phrygian', 'C D♭ E♭ F G A♭ B♭', 'D → D♭'], ['Locrian', 'C D♭ E♭ F G♭ A♭ B♭', 'G → G♭']], caption: 'Modes on C, brightest to darkest.' }],
+    related: ['G.1.9', 'F.6.2'],
+  },
+  'G.1.9': {
+    summary: 'The relative (derivative) approach sees modes as the major scale from a different degree (D Dorian = C major from D). The parallel approach compares modes on the same root (C Dorian vs C major). Use both.',
+    more: ['Relative helps you find the notes with shapes you know; parallel helps you hear the colour. Over a vamp, parallel thinking is what makes modes sound distinct.'],
+    keyPoints: ['Relative: parent scale.', 'Parallel: same root, compare formulas.', 'Hear modes parallel.'],
+    related: ['G.1.8', 'G.1.10'],
+  },
+  'G.1.10': {
+    summary: 'Each mode has a characteristic note that distinguishes it from the nearest major or minor: Dorian ♮6, Phrygian ♭2, Lydian ♯4, Mixolydian ♭7, Aeolian ♭6, Locrian ♭5.',
+    more: ['Emphasise the colour note against the root (land on it, sustain it) and the mode becomes audible; avoid it and you just sound major or minor.'],
+    keyPoints: ['Dor ♮6, Phr ♭2, Lyd ♯4, Mix ♭7, Aeo ♭6, Loc ♭5.', 'Emphasise it to hear the mode.'],
+    related: ['G.1.11', 'G.1.13'],
+  },
+  'G.1.11': {
+    summary: 'A modal vamp repeats one or two chords so the mode is unmistakable: Dorian i–IV (Dm–G), Mixolydian I–♭VII (G–F), Lydian I–II (C–D), Phrygian i–♭II (Em–F).',
+    more: ['Without a V–I cadence pulling to major or minor, the tonic stays clear and the colour note shines. Use the app’s jam tracks or looper to vamp and solo.'],
+    keyPoints: ['1–2 chords repeated.', 'Avoid strong V–I.', 'Each mode has a signature vamp.'],
+    diagrams: [{ type: 'table', head: ['Mode', 'Vamp in a guitar key'], rows: [['Dorian', 'Am7 – D'], ['Phrygian', 'Em – F'], ['Lydian', 'D – E'], ['Mixolydian', 'G – F'], ['Aeolian', 'Am – F – G'], ['Locrian', 'Bm7♭5 – C (rare)']], caption: 'Modal vamps.' }],
+    related: ['G.1.12', 'G.1.15'],
+    links: [{ label: 'Build a vamp', to: '/progressions' }, { label: 'Loop it', to: '/looper' }],
+  },
+  'G.1.12': {
+    summary: 'Tonal harmony moves through functional chords toward cadences (V–I). Modal harmony stays around a tonic using the mode’s characteristic chords, avoiding the pull of V–I.',
+    more: ['Jazz from "Kind of Blue" (1959) on, and much rock and folk, is modal. A song can mix both: tonal verses, a modal bridge.'],
+    keyPoints: ['Tonal = functional, cadences.', 'Modal = static, colour.', 'Mixing is common.'],
+    related: ['G.1.11', 'H.1.15'],
+  },
+  'G.1.13': {
+    summary: 'A quick mode-to-chord table: maj7 → Ionian or Lydian; m7 → Dorian, Aeolian or Phrygian; 7 → Mixolydian; m7♭5 → Locrian.',
+    more: ['Choose by context: in a ii–V–I, Dm7 is Dorian, G7 Mixolydian, Cmaj7 Ionian.'],
+    keyPoints: ['maj7: Ionian/Lydian.', 'm7: Dorian/Aeolian/Phrygian.', '7: Mixolydian. m7♭5: Locrian.'],
+    diagrams: [{ type: 'table', head: ['Chord', 'Modes'], rows: [['maj7', 'Ionian, Lydian'], ['m7', 'Dorian, Aeolian, Phrygian'], ['7', 'Mixolydian'], ['m7♭5', 'Locrian']], caption: 'Mode over chord.' }],
+    related: ['F.6.3', 'G.1.10'],
+    links: [DERIVE],
+  },
+  'G.1.14': {
+    summary: 'Songs that show each mode: Dorian "Oye Como Va", "Scarborough Fair"; Phrygian many metal riffs ("Wherever I May Roam" intro); Lydian "The Simpsons Theme", "Flying in a Blue Dream"; Mixolydian "Sweet Child O’ Mine" verse, "Norwegian Wood"; Aeolian "Stairway to Heaven" (opening), "All Along the Watchtower".',
+    more: ['Songs rarely stay in one mode the whole way; these are passages that clearly use the mode. Listen while playing the mode’s colour note.'],
+    keyPoints: ['Listen for the colour note.', 'Songs mix modes.'],
+    related: ['G.1.15', 'G.1.10'],
+  },
+  'G.1.15': {
+    summary: 'To write in a mode: pick a root, play its vamp (G.1.11), write a melody that leans on the colour note, and avoid chords that pull to the relative major.',
+    more: ['Example in D Mixolydian: vamp D–C, melody landing on C (♭7) and F♯ (3). Avoid A major (V), which would push back to D major.'],
+    keyPoints: ['Vamp + colour note.', 'Avoid the relative major’s V–I.'],
+    morePractice: ['Write an 8-bar idea in Dorian and another in Lydian; record both in the looper.'],
+    related: ['G.1.11', 'G.1.14'],
+    links: [{ label: 'Loop a modal idea', to: '/looper' }],
+  },
+
+  // ── G.2 Melodic minor modes ─────────────────────────────────
+  'G.2.1': {
+    summary: 'Jazz melodic minor (1 2 ♭3 4 5 6 7) is a parent scale with seven useful modes, including Lydian dominant and the altered scale.',
+    more: ['Over mMaj7 chords and as tonic minor in jazz. Its modes cover nearly every altered chord sound.'],
+    keyPoints: ['Minor with ♮6 and ♮7.', 'Parent of seven jazz modes.'],
+    diagrams: [{ type: 'table', head: ['Degree', 'Mode', 'Chord'], rows: [['1', 'Melodic minor', 'mMaj7'], ['2', 'Dorian ♭2', 'sus♭9'], ['3', 'Lydian augmented', 'maj7♯5'], ['4', 'Lydian dominant', '7♯11'], ['5', 'Mixolydian ♭6', '7♭13'], ['6', 'Locrian ♮2', 'm7♭5'], ['7', 'Altered', '7alt']], caption: 'Modes of melodic minor.' }],
+    related: ['F.2.4', 'G.2.7'],
+    links: [sc('melodic-minor', 'C', 'Melodic minor')],
+  },
+  'G.2.2': {
+    summary: 'Dorian ♭2 (Phrygian ♮6), 1 ♭2 ♭3 4 5 6 ♭7, is mode 2 of melodic minor. It fits sus♭9 chords.',
+    more: ['A dark minor with a bright 6th: a modern jazz colour.'],
+    keyPoints: ['Mode 2 of melodic minor.', 'Over sus♭9.'],
+    related: ['G.2.1'],
+    links: [sc('dorian-b2', 'D', 'Dorian ♭2')],
+  },
+  'G.2.3': {
+    summary: 'Lydian augmented (1 2 3 ♯4 ♯5 6 7) is mode 3 of melodic minor, for maj7♯5 chords.',
+    more: ['Even brighter than Lydian.'],
+    keyPoints: ['Mode 3 of melodic minor.', 'maj7♯5.'],
+    related: ['G.2.1', 'G.1.4'],
+    links: [sc('lydian-aug', 'C', 'Lydian augmented')],
+  },
+  'G.2.4': {
+    summary: 'Lydian dominant (1 2 3 ♯4 5 6 ♭7), mode 4 of melodic minor, is the sound of 7♯11 chords and tritone substitutions.',
+    more: ['Over a ♭II7 or IV7 in blues it sounds sophisticated. Also called the acoustic or overtone scale.'],
+    keyPoints: ['Mode 4.', '7♯11.', 'Tritone subs.'],
+    diagrams: [{ type: 'scale', scale: 'lydian-dom', root: 'D', box: 0, caption: 'D Lydian dominant.' }],
+    related: ['F.5.11', 'G.2.1'],
+    links: [sc('lydian-dom', 'D', 'Lydian dominant')],
+  },
+  'G.2.5': {
+    summary: 'Mixolydian ♭6 (Aeolian dominant), 1 2 3 4 5 ♭6 ♭7, is mode 5 of melodic minor: a major-chord sound with a minor-key ♭6.',
+    more: ['Fits V7♭13 resolving to minor, and has a bittersweet sound over a major tonic.'],
+    keyPoints: ['Mode 5.', '7♭13.'],
+    related: ['G.2.1'],
+    links: [sc('mixo-b6', 'G', 'Mixolydian ♭6')],
+  },
+  'G.2.6': {
+    summary: 'Locrian ♮2 (half-diminished scale), 1 2 ♭3 4 ♭5 ♭6 ♭7, is mode 6 of melodic minor. It is often preferred to Locrian over m7♭5 because the 9 is not a ♭9.',
+    more: ['Use it on the ii chord of a minor ii–V–i.'],
+    keyPoints: ['Mode 6.', 'm7♭5 with a natural 9.'],
+    related: ['G.1.7', 'G.2.1'],
+    links: [sc('locrian-nat2', 'B', 'Locrian ♮2')],
+  },
+  'G.2.7': {
+    summary: 'The altered scale (mode 7 of melodic minor) gives a dominant chord ♭9, ♯9, ♯11 and ♭13 all at once: maximum tension before resolving.',
+    more: ['G7alt → C: play A♭ melodic minor over G7.'],
+    keyPoints: ['Mode 7.', 'All altered tensions.'],
+    related: ['F.5.12', 'G.2.1'],
+    links: [sc('altered', 'G', 'Altered scale')],
+  },
+
+  // ── G.3 Harmonic minor and other modes ──────────────────────
+  'G.3.1': {
+    summary: 'Harmonic minor (Aeolian ♮7) is the parent of another seven modes, the most famous being Phrygian dominant (mode 5).',
+    more: ['Its modes contain the augmented 2nd somewhere, giving exotic colours.'],
+    keyPoints: ['Natural minor + raised 7.', 'Seven modes with an aug 2nd.'],
+    diagrams: [{ type: 'table', head: ['Degree', 'Mode'], rows: [['1', 'Harmonic minor'], ['2', 'Locrian ♮6'], ['3', 'Ionian ♯5'], ['4', 'Dorian ♯4'], ['5', 'Phrygian dominant'], ['6', 'Lydian ♯2'], ['7', 'Ultralocrian']], caption: 'Modes of harmonic minor.' }],
+    related: ['F.2.3', 'G.3.5'],
+    links: [sc('harmonic-minor', 'A', 'Harmonic minor')],
+  },
+  'G.3.2': { summary: 'Locrian ♮6 (1 ♭2 ♭3 4 ♭5 6 ♭7) is mode 2 of harmonic minor, a variant of Locrian over m7♭5.', keyPoints: ['Mode 2 of harmonic minor.'], related: ['G.3.1'], links: [sc('locrian-nat6', 'B', 'Locrian ♮6')] },
+  'G.3.3': { summary: 'Ionian ♯5 (1 2 3 4 ♯5 6 7) is mode 3 of harmonic minor, for maj7♯5 chords.', keyPoints: ['Mode 3.', 'maj7♯5.'], related: ['G.3.1'], links: [sc('ionian-sharp5', 'C', 'Ionian ♯5')] },
+  'G.3.4': { summary: 'Dorian ♯4 (Ukrainian Dorian, 1 2 ♭3 ♯4 5 6 ♭7) is mode 4 of harmonic minor, heard in Eastern European and klezmer music.', keyPoints: ['Mode 4.', 'Klezmer, Ukrainian folk.'], related: ['G.3.1'], links: [sc('dorian-sharp4', 'D', 'Dorian ♯4')] },
+  'G.3.5': {
+    summary: 'Phrygian dominant (1 ♭2 3 4 5 ♭6 ♭7, or Mixolydian ♭9 ♭13) is mode 5 of harmonic minor: the V7 sound in minor keys and the flamenco/metal favourite.',
+    more: ['In A minor, over E7 play E Phrygian dominant (A harmonic minor notes).'],
+    keyPoints: ['Mode 5.', 'V7 in minor.', 'Flamenco, metal.'],
+    diagrams: [{ type: 'scale', scale: 'phrygian-dom', root: 'E', box: 0, caption: 'E Phrygian dominant.' }],
+    related: ['F.5.1', 'G.1.3'],
+    links: [sc('phrygian-dom', 'E', 'Phrygian dominant')],
+  },
+  'G.3.6': { summary: 'Lydian ♯2 (1 ♯2 3 ♯4 5 6 7) is mode 6 of harmonic minor: very bright with an exotic ♯2.', keyPoints: ['Mode 6.'], related: ['G.3.1'], links: [sc('lydian-sharp2', 'F', 'Lydian ♯2')] },
+  'G.3.7': { summary: 'Ultralocrian (Super Locrian ♭♭7, 1 ♭2 ♭3 ♭4 ♭5 ♭6 𝄫7) is mode 7 of harmonic minor, over diminished 7th chords.', keyPoints: ['Mode 7.', 'dim7 sound.'], related: ['G.3.1'], links: [sc('ultralocrian', 'Ab', 'Ultralocrian')] },
+  'G.3.8': {
+    summary: 'Harmonic major (major with ♭6) has seven modes too, such as Dorian ♭5, Phrygian ♭4, Lydian ♭3, Mixolydian ♭2, Lydian augmented ♯2 and Locrian 𝄫7.',
+    more: ['They are rare but give fresh colours over familiar chords.'],
+    keyPoints: ['Major + ♭6 parent.', 'Seven rare modes.'],
+    related: ['F.5.10'],
+    links: [sc('harmonic-major', 'C', 'Harmonic major')],
+  },
+  'G.3.9': {
+    summary: 'Double harmonic major’s modes include Lydian ♯2 ♯6, Ultraphrygian, Hungarian minor, Oriental and Ionian ♯2 ♯5.',
+    more: ['The 4th mode is Hungarian minor (F.5.3).'],
+    keyPoints: ['Mode 4 = Hungarian minor.', 'Exotic family.'],
+    related: ['F.5.2', 'F.5.3'],
+    links: [sc('double-harmonic', 'C', 'Double harmonic')],
+  },
+
+  // ── G.4 Historical modes ────────────────────────────────────
+  'G.4.1': {
+    summary: 'The church modes of medieval chant came in authentic (range above the final) and plagal (range around the final) pairs: Dorian/Hypodorian, Phrygian/Hypophrygian, Lydian/Hypolydian, Mixolydian/Hypomixolydian.',
+    more: ['They were numbered 1–8 and used to classify chants. Their names were borrowed (inaccurately) from Greek theory.'],
+    keyPoints: ['Eight modes in four pairs.', 'Authentic vs plagal by range.'],
+    diagrams: [{ type: 'table', head: ['Mode', 'Name', 'Final', 'Range'], rows: [['1', 'Dorian', 'D', 'D–D'], ['2', 'Hypodorian', 'D', 'A–A'], ['3', 'Phrygian', 'E', 'E–E'], ['4', 'Hypophrygian', 'E', 'B–B'], ['5', 'Lydian', 'F', 'F–F'], ['6', 'Hypolydian', 'F', 'C–C'], ['7', 'Mixolydian', 'G', 'G–G'], ['8', 'Hypomixolydian', 'G', 'D–D']], caption: 'The eight church modes.' }],
+    related: ['G.4.2', 'G.4.3'],
+  },
+  'G.4.2': {
+    summary: 'In a church mode, the final is the closing note (tonic), the reciting tone (tenor or dominant) is the note sung most, and the ambitus is the range.',
+    more: ['In authentic modes the reciting tone is usually a 5th above the final; in plagal modes a 3rd.'],
+    keyPoints: ['Final = home.', 'Reciting tone = most sung.', 'Ambitus = range.'],
+    related: ['G.4.1'],
+  },
+  'G.4.3': { summary: 'Hypo- (plagal) modes share a final with their authentic mode but have a range from a 4th below to a 5th above the final.', keyPoints: ['Same final, lower range.'], related: ['G.4.1', 'G.4.2'] },
+  'G.4.4': {
+    summary: 'Ancient Greek theory described octave species (different orderings of tones and semitones) and tonoi (transposition levels) with names like Dorian and Phrygian, which do not match the later church modes.',
+    more: ['Greek Dorian corresponds roughly to our E–E white-note scale (Phrygian). The names were reassigned in the Middle Ages.'],
+    keyPoints: ['Greek names ≠ modern modes.', 'Octave species and tonoi.'],
+    related: ['G.4.1', 'G.4.5'],
+  },
+  'G.4.5': {
+    summary: 'Heinrich Glarean’s "Dodecachordon" (1547) expanded the eight church modes to twelve, adding Aeolian and Ionian (and their plagal forms), recognising minor and major.',
+    more: ['Locrian was described but rejected as unusable because of its diminished 5th.'],
+    keyPoints: ['1547, twelve modes.', 'Added Aeolian and Ionian.'],
+    related: ['G.4.1'],
+  },
+  'G.4.6': {
+    summary: 'Musica ficta are accidentals that singers added in medieval and Renaissance music without them being written, to avoid tritones and create leading tones at cadences.',
+    more: ['Modern editions show them as small accidentals above the staff.'],
+    keyPoints: ['Unwritten accidentals.', 'Leading tones at cadences.', 'Avoid tritones.'],
+    related: ['G.4.1'],
+  },
+} satisfies DeepeningMap
