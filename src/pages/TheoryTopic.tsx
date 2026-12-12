@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useState, type ReactNode } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, BookOpen, ChevronRight, ExternalLink, GraduationCap, Guitar, Lightbulb, NotebookPen, PlayCircle, Sparkles, Telescope } from 'lucide-react'
+import { AlertTriangle, ArrowLeft, ArrowRight, BookOpen, ChevronRight, ExternalLink, GraduationCap, Guitar, History, Lightbulb, Link2, ListChecks, Music2, NotebookPen, PenTool, PlayCircle, Sparkles, Telescope } from 'lucide-react'
 import { GuitarMark, ImportanceStars, LevelBadge, LoadingSyllabus, StatusDot } from '../components/TheoryUI'
 import { IMPORTANCE_LABELS, STATUS_LABELS, getTopic, nextTopic, prevTopic, type Status, type TopicEntry } from '../course/syllabus'
 import { LIBRARY_SECTIONS } from '../course/guitarPath'
@@ -8,6 +8,8 @@ import { lessonsForTopic } from '../course/lessonTopics'
 import { loadExplanations, type Explanation } from '../course/explanations'
 import { practiceFor, type PracticeActivity } from '../course/practice'
 import type { Lesson } from '../course/curriculum'
+import TheoryDiagramView from '../components/theory/TheoryDiagram'
+import type { SyllabusIndex } from '../course/syllabus'
 import { useAuth } from '../lib/auth'
 import { useProgress } from '../state/progress'
 import { useSyllabus } from '../state/syllabus'
@@ -111,7 +113,7 @@ export default function TheoryTopic({ library = false, extra }: Props) {
   const { topic, section, subheading } = entry
   const status = statusOf(topic.id)
   const lessons = lessonsForTopic(topic.id)
-  const practice = explanation === undefined ? undefined : practiceFor(topic, section.id, explanation?.practice)
+  const practice = explanation === undefined ? undefined : practiceFor(topic, section.id, explanation?.practice, explanation?.links)
   const channels = topic.tryChannels.split(',').map((c) => c.trim()).filter(Boolean)
 
   return (
@@ -166,6 +168,7 @@ export default function TheoryTopic({ library = false, extra }: Props) {
       <div className="grid gap-5 lg:grid-cols-[1fr_300px]">
         <div className="min-w-0 space-y-5">
           {explanation !== null && <ExplanationCard explanation={explanation} />}
+          {explanation && <LessonExtras explanation={explanation} idx={idx} topicPath={topicPath} />}
 
           {extra}
 
@@ -382,6 +385,11 @@ function ExplanationCard({ explanation }: { explanation: Explanation | undefined
         </div>
       ) : (
         <>
+          {explanation.summary && (
+            <p className="mb-3 rounded-xl border-l-4 border-amber bg-amber/5 px-4 py-3 text-base leading-relaxed">
+              <Rich text={explanation.summary} />
+            </p>
+          )}
           <div className="prose-lesson">
             {explanation.body.map((p, i) => (
               <p key={i}>
@@ -401,6 +409,111 @@ function ExplanationCard({ explanation }: { explanation: Explanation | undefined
         </>
       )}
     </section>
+  )
+}
+
+/** The rest of a full lesson: diagrams, examples, history, mistakes, key points and related topics. */
+function LessonExtras({ explanation: ex, idx, topicPath }: { explanation: Explanation; idx: SyllabusIndex; topicPath: (id: string) => string }) {
+  const related = (ex.related ?? []).map((id) => getTopic(idx, id)).filter((e) => e !== undefined)
+  return (
+    <>
+      {ex.diagrams && ex.diagrams.length > 0 && (
+        <section className="card p-5">
+          <h2 className="mb-3 flex items-center gap-2 font-display text-xl">
+            <PenTool size={18} className="text-sky" /> See it
+          </h2>
+          <div className="space-y-4">
+            {ex.diagrams.map((d, i) => (
+              <TheoryDiagramView key={i} spec={d} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {ex.examples && ex.examples.length > 0 && (
+        <section className="card p-5">
+          <h2 className="mb-3 flex items-center gap-2 font-display text-xl">
+            <Music2 size={18} className="text-amber" /> Examples
+          </h2>
+          <ul className="space-y-2 text-sm leading-relaxed">
+            {ex.examples.map((e, i) => (
+              <li key={i} className="flex gap-2">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber" />
+                <span>
+                  <Rich text={e} />
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {ex.history && ex.history.length > 0 && (
+        <section className="card p-5">
+          <h2 className="mb-3 flex items-center gap-2 font-display text-xl">
+            <History size={18} className="text-rose" /> A little history
+          </h2>
+          <div className="prose-lesson">
+            {ex.history.map((p, i) => (
+              <p key={i}>
+                <Rich text={p} />
+              </p>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {ex.mistakes && ex.mistakes.length > 0 && (
+        <section className="card p-5">
+          <h2 className="mb-3 flex items-center gap-2 font-display text-xl">
+            <AlertTriangle size={18} className="text-coral" /> Common mix-ups
+          </h2>
+          <ul className="space-y-3 text-sm leading-relaxed">
+            {ex.mistakes.map((m, i) => (
+              <li key={i}>
+                <div className="text-coral">
+                  <Rich text={m.mistake} />
+                </div>
+                <div className="text-cream/90">
+                  <span className="text-sage">Instead: </span>
+                  <Rich text={m.fix} />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {ex.keyPoints && ex.keyPoints.length > 0 && (
+        <section className="card border-amber/30 p-5">
+          <h2 className="mb-3 flex items-center gap-2 font-display text-xl">
+            <ListChecks size={18} className="text-amber" /> Remember
+          </h2>
+          <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed marker:text-amber">
+            {ex.keyPoints.map((k, i) => (
+              <li key={i}>
+                <Rich text={k} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {related.length > 0 && (
+        <section className="card p-5">
+          <h2 className="mb-3 flex items-center gap-2 font-display text-xl">
+            <Link2 size={18} className="text-sky" /> Read next
+          </h2>
+          <div className="flex flex-wrap gap-2">
+            {related.map((r) => (
+              <Link key={r.topic.id} to={topicPath(r.topic.id)} className="chip text-sm">
+                <span className="font-mono text-xs text-muted">{r.topic.id}</span> {r.topic.title}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+    </>
   )
 }
 

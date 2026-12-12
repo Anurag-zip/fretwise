@@ -5,12 +5,11 @@ import { indexSyllabus, sectionTopics, type Syllabus } from './syllabus'
 import { indexGuitarPath, LIBRARY_SECTIONS, nextStep, nextToLearn, pathProgress, prevStep, refCovers, resolveRef, stageProgress, stepsForTopic, type GuitarPath, type StepStatus } from './guitarPath'
 import { autoDiagram } from './guitar/autoDiagram'
 import type { DiagramSpec, ExercisePreset, StepContent } from './guitar/types'
+import { guitarDiagramProblems } from './guitar/diagramCheck'
 import { parseTab, tabBarSizes, withPicks } from '../theory/tabSpec'
 import { chordChanges, countsFor, knownChord, noteQuestion, parseStrum, pickingExercise, rhythmBar, strumPattern, strumText, type PracticeLevel } from '../theory/guitarPractice'
 import { STANDARD_TUNING, type ExNote } from '../theory/exercises'
-import { ROOTS } from '../theory/notes'
 import { SCALES } from '../theory/scales'
-import { TUNINGS } from '../theory/tunings'
 import { dice, rng } from '../theory/random'
 
 const idx = indexGuitarPath(rawPath as GuitarPath)
@@ -256,45 +255,8 @@ describe('practice engine', () => {
 const contentFiles = import.meta.glob<{ default: Record<string, StepContent> }>('./guitar/content/stage-*.ts', { eager: true })
 const SCALE_IDS = new Set(SCALES.map((s) => s.id))
 
-/** Bars that do not fit the meter (every bar full, the last one may be shorter), as "bar n: size". */
-export function badBars(d: Extract<DiagramSpec, { type: 'tab' | 'picking' }>): string[] {
-  const perBar = (d.perBeat ?? 2) * (d.beatsPerBar ?? 4)
-  const sizes = tabBarSizes(d.tab)
-  return sizes.flatMap((n, i) => ((i < sizes.length - 1 ? n === perBar : n <= perBar) ? [] : [`bar ${i + 1}: ${n} notes, expected ${perBar}`]))
-}
-
 function checkDiagram(d: DiagramSpec, where: string) {
-  expect(d.caption.length, where).toBeGreaterThan(0)
-  switch (d.type) {
-    case 'chord':
-      expect(d.frets, where).toHaveLength(6)
-      if (d.fingers) expect(d.fingers, where).toHaveLength(6)
-      break
-    case 'fretboard':
-      expect(d.notes.length, where).toBeGreaterThan(0)
-      for (const n of d.notes) expect(n, where).toMatch(/^[1-6]:\d{1,2}(:.*)?$/)
-      break
-    case 'scale':
-      expect(SCALE_IDS.has(d.scale), `${where} ${d.scale}`).toBe(true)
-      expect(ROOTS.map((r) => r.toLowerCase()).concat(['db', 'gb', 'a#', 'd#', 'g#']), where).toContain(d.root.toLowerCase())
-      break
-    case 'tab':
-      if (d.tuning) expect(TUNINGS.map((t) => t.id), where).toContain(d.tuning)
-      expect(parseTab(d.tab).length, where).toBeGreaterThan(0)
-      expect(badBars(d), where).toEqual([])
-      break
-    case 'picking':
-      expect(parseTab(d.tab).length, where).toBeGreaterThan(0)
-      expect(badBars(d), where).toEqual([])
-      break
-    case 'strum':
-      expect(() => parseStrum(d.pattern), where).not.toThrow()
-      break
-    case 'rhythm':
-      expect(d.grid, where).toMatch(/^[x-]+$/)
-      expect([4, 8, 12, 16], where).toContain(d.grid.length)
-      break
-  }
+  expect(guitarDiagramProblems(d), where).toEqual([])
 }
 
 function checkExercise(e: ExercisePreset, where: string) {

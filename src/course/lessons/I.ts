@@ -1,0 +1,188 @@
+import type { DeepeningMap } from '../explanations'
+
+// Section I · Chords: triads & diatonic harmony: deep lessons (merged on top of explanations/I.ts).
+
+const CHORDS = (root: string) => ({ label: `${root.replace('b', '♭').replace('#', '♯')} chords in the chord library`, to: `/chords?root=${root}` })
+const PROG = { label: 'Progression builder', to: '/progressions' }
+const EAR = { label: 'Chord-quality ear training', to: '/ear?mode=chords' }
+
+export default {
+  'I.1.1': {
+    summary: 'A chord is three or more notes sounding together; harmony is how chords are built and how they move. Most Western chords are stacks of thirds.',
+    more: [
+      'Melody is the horizontal line; harmony is the vertical support beneath it. On guitar, chords are usually strummed or arpeggiated shapes, often doubling notes across six strings.',
+    ],
+    keyPoints: ['3+ notes together.', 'Built from thirds.', 'Harmony = chords and their motion.'],
+    diagrams: [{ type: 'chord', name: 'C', frets: [null, 3, 2, 0, 1, 0], fingers: [0, 3, 2, 0, 1, 0], caption: 'Open C: C E G C E, a triad with doubled notes.' }],
+    related: ['I.1.2', 'I.1.9'],
+    links: [CHORDS('C')],
+  },
+  'I.1.2': {
+    summary: 'A triad has a root (names the chord), a third (major or minor: decides the mood) and a fifth (adds stability).',
+    more: ['C triad: C (root), E (3rd), G (5th). Change the 3rd to E♭ and it becomes C minor. The 5th can often be left out on guitar without changing the chord’s identity; the 3rd cannot.'],
+    keyPoints: ['Root names it.', '3rd sets major/minor.', '5th is optional in practice.'],
+    diagrams: [{ type: 'fretboard', notes: ['5:3:R', '4:2:3', '3:0:5', '2:1:R', '1:0:3'], frets: [0, 4], caption: 'Open C labelled: R = root, 3 = third, 5 = fifth.' }],
+    related: ['I.1.3', 'I.1.4'],
+  },
+  'I.1.3': {
+    summary: 'A major triad is root + major 3rd + perfect 5th (1 3 5, 4 + 3 semitones). It sounds bright and stable.',
+    more: ['Every open major chord shape (C, A, G, E, D) is a major triad, and the CAGED system uses these five shapes all over the neck.'],
+    keyPoints: ['1 3 5.', '4 + 3 semitones.', 'CAGED shapes.'],
+    diagrams: [{ type: 'chord', name: 'G', frets: [3, 2, 0, 0, 0, 3], fingers: [2, 1, 0, 0, 0, 3], caption: 'G major.' }, { type: 'chord', name: 'A', frets: [null, 0, 2, 2, 2, 0], caption: 'A major.' }, { type: 'staff', clef: 'treble', items: ['C4+E4+G4', 'G4+B4+D5'], labels: ['C', 'G'], caption: 'Major triads on the staff.' }],
+    related: ['I.1.4', 'I.2.1'],
+    links: [CHORDS('G'), EAR],
+  },
+  'I.1.4': {
+    summary: 'A minor triad is root + minor 3rd + perfect 5th (1 ♭3 5, 3 + 4 semitones). It sounds darker and sadder.',
+    more: ['Am, Em and Dm are the open minor chords. Moving one note (the 3rd) down a fret turns a major shape into minor: E → Em.', 'The minor triad can also be seen as a major 3rd stacked on top of a minor 3rd (A–C is minor, C–E is major). The reverse order gives a major triad. This mirror relationship is why major and minor feel like opposite colours of the same basic chord.', 'On guitar, compare each major chord with its minor version: E and Em, A and Am, D and Dm. Listen for the change in mood and notice which finger moves. Then try barre chords, where the change from major to minor is just one finger lifted or moved.'],
+    keyPoints: ['1 ♭3 5.', '3 + 4 semitones.', 'Lower the 3rd of a major chord.'],
+    diagrams: [{ type: 'chord', name: 'Em', frets: [0, 2, 2, 0, 0, 0], caption: 'E minor.' }, { type: 'chord', name: 'Am', frets: [null, 0, 2, 2, 1, 0], fingers: [0, 0, 2, 3, 1, 0], caption: 'A minor.' }],
+    related: ['I.1.3', 'I.1.5'],
+    links: [CHORDS('A'), EAR],
+  },
+  'I.1.5': {
+    summary: 'A diminished triad is 1 ♭3 ♭5 (two minor thirds). It sounds tense and unstable, and occurs on the 7th degree of major (vii°).',
+    more: ['B° in C (B D F) contains the tritone B–F and acts like a dominant without its root. On guitar it is usually played as a small 3- or 4-string shape.'],
+    keyPoints: ['1 ♭3 ♭5.', 'Two minor 3rds.', 'vii° acts as dominant.'],
+    diagrams: [{ type: 'chord', name: 'Bdim', frets: [null, 2, 3, 4, 3, null], caption: 'B diminished (B F B D).' }],
+    related: ['I.1.16', 'J.1.5'],
+    links: [EAR],
+  },
+  'I.1.6': {
+    summary: 'An augmented triad is 1 3 ♯5 (two major thirds). It sounds suspenseful and dreamy; it is symmetric, so each note can be the root.',
+    more: ['C+ = C E G♯ = E+ = G♯+. It is often used as a passing chord: C – C+ – F, or C – C+ – C6.'],
+    keyPoints: ['1 3 ♯5.', 'Symmetric.', 'Passing chord.'],
+    diagrams: [{ type: 'chord', name: 'Caug', frets: [null, 3, 2, 1, 1, 0], caption: 'C augmented.' }],
+    related: ['I.1.16', 'F.4.2'],
+    links: [EAR],
+  },
+  'I.1.7': {
+    summary: 'Suspended chords replace the 3rd with a 2nd (sus2) or a 4th (sus4). With no 3rd they are neither major nor minor and sound open or unresolved.',
+    more: ['A classic move is sus4 → major (Dsus4 → D): the 4th resolves down to the 3rd. Sus2 chords sound airy and are common in pop and rock.'],
+    keyPoints: ['sus2 = 1 2 5; sus4 = 1 4 5.', 'No 3rd.', 'sus4 → 3 resolution.'],
+    diagrams: [{ type: 'chord', name: 'Dsus4', frets: [null, null, 0, 2, 3, 3], caption: 'Dsus4.' }, { type: 'chord', name: 'Dsus2', frets: [null, null, 0, 2, 3, 0], caption: 'Dsus2.' }],
+    related: ['I.1.3', 'J.1.9'],
+    links: [CHORDS('D')],
+  },
+  'I.1.8': {
+    summary: 'A power chord (5 chord) is just root and fifth (often with the octave). It has no 3rd, so it works for major or minor and stays clear under distortion.',
+    more: ['The movable shape: root on the low E or A string, fifth two frets up on the next string, octave on the string after. Power chords drive rock, punk and metal.'],
+    keyPoints: ['1 5 (8).', 'No 3rd.', 'Clean under distortion.'],
+    diagrams: [{ type: 'chord', name: 'G5', frets: [3, 5, 5, null, null, null], fingers: [1, 3, 4, 0, 0, 0], caption: 'G5 power chord.' }, { type: 'tab', tab: 'e|----------------|\nB|----------------|\nG|----------------|\nD|----------------|\nA|5-5-5-5-3-3-5-5-|\nE|3-3-3-3-1-1-3-3-|', caption: 'Power-chord riff G5–F5–G5 (original example).', perBeat: 2, beatsPerBar: 4 }],
+    related: ['E.1.14', 'I.1.2'],
+    links: [{ label: 'Riffs with power chords', to: '/solos?tab=library' }],
+  },
+  'I.1.9': {
+    summary: 'Tertian harmony builds chords by stacking thirds: 1-3-5 (triad), add the 7th, then 9, 11, 13.',
+    more: ['Skip every other note of the scale: C E G B D F A. Other systems stack fourths (quartal, J.5.1) or seconds (clusters).'],
+    keyPoints: ['Stack every other scale note.', 'Triad → 7th → 9 11 13.'],
+    diagrams: [{ type: 'staff', clef: 'treble', items: ['C4+E4+G4', 'C4+E4+G4+B4', 'C4+E4+G4+B4+D5'], labels: ['C', 'Cmaj7', 'Cmaj9'], caption: 'Stacking thirds.' }],
+    related: ['J.1.12', 'J.5.1'],
+  },
+  'I.1.10': {
+    summary: 'Triad inversions change the bass note: root position (root in bass), 1st inversion (3rd in bass), 2nd inversion (5th in bass). Written as slash chords: C/E, C/G.',
+    more: ['Inversions smooth bass lines (C – G/B – Am) and give lighter sounds. On guitar, play a C chord and add the low E or G to hear them.'],
+    keyPoints: ['Bass note decides inversion.', 'Slash chords on guitar.', 'Smooth bass lines.'],
+    diagrams: [{ type: 'staff', clef: 'treble', items: ['C4+E4+G4', 'E4+G4+C5', 'G4+C5+E5'], labels: ['C', 'C/E', 'C/G'], caption: 'C in three positions.' }, { type: 'chord', name: 'G/B', frets: [null, 2, 0, 0, 3, 3], caption: 'G/B: G in first inversion.' }],
+    related: ['I.1.13', 'B.4.3'],
+  },
+  'I.1.11': {
+    summary: 'Close position keeps chord notes within an octave; open position spreads them wider. Guitar chords are often open voicings.',
+    more: ['Open voicings sound fuller and clearer; close voicings sound tight. Spreading a triad across non-adjacent strings (e.g. strings 5, 3, 2) creates open triads.'],
+    keyPoints: ['Close = within an octave.', 'Open = spread wider.'],
+    related: ['I.1.10', 'I.1.12'],
+  },
+  'I.1.12': {
+    summary: 'When a triad is played with more than three notes, some are doubled. The root is most often doubled; doubling the leading tone is avoided in classical harmony.',
+    more: ['An open E chord doubles E three times and B twice.', 'Guitar chords double notes naturally because of the instrument’s tuning and shapes. The full E major chord has three Es, two Bs and one G♯. This is acceptable because the root and 5th are stable; doubling the 3rd too much can make a chord sound heavy or unbalanced.', 'In arranging, choose doublings consciously. For a light sound, play three-note triads with no doubling. For power, double the root in several octaves. Avoid doubling notes that want to resolve, such as the leading tone or a 7th, because two voices would then need to resolve to the same note.'],
+    keyPoints: ['Double the root first.', 'Avoid doubling the leading tone.'],
+    related: ['I.1.11', 'N.1.1'],
+  },
+  'I.1.13': {
+    summary: 'Figured-bass symbols label inversions: 5/3 (or nothing) = root position, 6 = 1st inversion, 6/4 = 2nd inversion. Roman numerals use them: I6, V6/4.',
+    more: ['The cadential 6/4 (I6/4–V) is a classical cliché.', 'These symbols come from the Baroque practice of figured bass, where keyboard players improvised chords from a bass line and numbers. The numbers showed intervals above the bass, so a “6” told the player to put a 6th (and implied 3rd) above it.', 'For guitarists, the main use is reading harmony analysis. I6 means the 3rd is in the bass (C/E), and I6/4 means the 5th is in the bass (C/G). Recognising these inversions helps you choose smooth bass lines and voicings.'],
+    keyPoints: ['6 = 1st inv.', '6/4 = 2nd inv.'],
+    related: ['B.2.19', 'I.1.10'],
+  },
+  'I.1.14': {
+    summary: 'Spell any chord by stacking letters (root, 3rd, 5th) and then setting accidentals for the quality: E♭ minor = E♭ G♭ B♭.',
+    more: ['Drill: pick a root and quality, write letters, check semitones (major: 4+3, minor: 3+4, dim: 3+3, aug: 4+4).'],
+    keyPoints: ['Letters first.', 'Semitone pattern sets quality.'],
+    diagrams: [{ type: 'table', head: ['Quality', 'Formula', 'Semitones', 'On D'], rows: [['Major', '1 3 5', '4+3', 'D F♯ A'], ['Minor', '1 ♭3 5', '3+4', 'D F A'], ['Diminished', '1 ♭3 ♭5', '3+3', 'D F A♭'], ['Augmented', '1 3 ♯5', '4+4', 'D F♯ A♯']], caption: 'Triad formulas.' }],
+    morePractice: ['Spell all four qualities on F, B♭, E and A♭.'],
+    related: ['B.1.14', 'I.1.3'],
+  },
+  'I.1.15': {
+    summary: 'A neutral (split-third) chord contains both the major and minor third, or a "neutral" third between them. On guitar, the major chord with a minor-third bend or the 7♯9 suggests it.',
+    more: ['Blues musicians bend the minor 3rd toward the major 3rd, creating the in-between "blue third".', 'Neutral thirds are about halfway between minor and major, around 350 cents. They are central to Arabic maqam (Rast, Bayati) and appear in some Persian, Turkish and African music. Western instruments cannot play them exactly, but singers and fretless players can.', 'The 7♯9 chord contains both a major 3rd and a ♯9 (enharmonically a minor 3rd), giving a split-third sound common in blues and rock. Playing a minor-3rd bend that stops short of the major 3rd gives the guitar its own neutral third.'],
+    keyPoints: ['Both or between thirds.', 'Blues sound.'],
+    related: ['J.4.2'],
+  },
+  'I.1.16': {
+    summary: 'Diminished triads usually act as dominants (vii° → I) or passing chords; augmented triads act as dominant colour (V+ → I) or chromatic passing chords.',
+    more: ['Both are unstable and resolve by half step.', 'The diminished triad’s instability comes from its diminished 5th, a tritone, which wants to resolve inward or outward by step. In major keys vii° appears less often than V, but it is common in first inversion as a passing chord between I and I6.', 'The augmented triad’s raised 5th resolves upward by half step: C+ moves to F or Am. It often appears between I and IV (C–C+–F) or between I and vi (C–C+–Am), creating chromatic movement in one voice.'],
+    keyPoints: ['dim = dominant function.', 'aug = passing / V+.'],
+    related: ['I.1.5', 'I.1.6', 'J.4.7'],
+  },
+  'I.2.1': {
+    summary: 'Harmonising the major scale in triads gives I ii iii IV V vi vii°: three major, three minor, one diminished. In G: G Am Bm C D Em F♯°.',
+    more: ['These seven chords are the vocabulary of thousands of songs. Learn them in your favourite guitar keys: C, G, D, A, E.'],
+    keyPoints: ['Major: I IV V. Minor: ii iii vi. Dim: vii°.', 'Learn in C G D A E.'],
+    diagrams: [{ type: 'table', head: ['Key', 'I', 'ii', 'iii', 'IV', 'V', 'vi', 'vii°'], rows: [['C', 'C', 'Dm', 'Em', 'F', 'G', 'Am', 'B°'], ['G', 'G', 'Am', 'Bm', 'C', 'D', 'Em', 'F♯°'], ['D', 'D', 'Em', 'F♯m', 'G', 'A', 'Bm', 'C♯°'], ['A', 'A', 'Bm', 'C♯m', 'D', 'E', 'F♯m', 'G♯°'], ['E', 'E', 'F♯m', 'G♯m', 'A', 'B', 'C♯m', 'D♯°']], caption: 'Diatonic triads in five guitar keys.' }],
+    related: ['I.2.4', 'I.2.5'],
+    links: [PROG],
+  },
+  'I.2.2': {
+    summary: 'Natural minor gives i ii° III iv v VI VII; harmonic minor makes v major (V) and adds vii°; melodic minor gives i ii III+ IV V vi° vii°.',
+    more: ['In practice, minor-key songs mix them: i, iv, V (from harmonic), VI, VII (from natural).'],
+    keyPoints: ['Natural: i ii° III iv v VI VII.', 'Harmonic: V and vii°.', 'Songs mix them.'],
+    diagrams: [{ type: 'table', head: ['Scale (A)', 'i', 'ii', 'III', 'iv', 'v', 'VI', 'vii'], rows: [['Natural', 'Am', 'B°', 'C', 'Dm', 'Em', 'F', 'G'], ['Harmonic', 'Am', 'B°', 'C+', 'Dm', 'E', 'F', 'G♯°'], ['Melodic', 'Am', 'Bm', 'C+', 'D', 'E', 'F♯°', 'G♯°']], caption: 'Triads of A minor scales.' }],
+    related: ['I.2.8', 'I.2.9'],
+    links: [{ label: 'Minor progressions', to: '/progressions?mode=minor' }],
+  },
+  'I.2.3': {
+    summary: 'Roman numerals name chords by scale degree: uppercase = major, lowercase = minor, ° = diminished, + = augmented. I–V–vi–IV works in any key.',
+    more: ['Numerals reveal patterns across songs and make transposition trivial.'],
+    keyPoints: ['Upper/lowercase = quality.', 'Key-independent.'],
+    related: ['I.2.4', 'B.2.17'],
+    links: [PROG],
+  },
+  'I.2.4': {
+    summary: 'The major scale’s triads always follow the pattern Major–minor–minor–Major–Major–minor–diminished.',
+    more: ['Memorise "M m m M M m d" and you can harmonise any major key.', 'The pattern comes from stacking thirds on each scale degree using only notes of the scale. Each chord’s quality depends on whether its 3rd and 5th fall a major or minor 3rd apart, which in turn depends on where the half steps of the scale fall.', 'On guitar, test it in a key such as G: G, Am, Bm, C, D, Em, F♯°. Then play common progressions using numbers (I–V–vi–IV, ii–V–I) and check them against the pattern. The progression builder can show you all the diatonic chords of any key.'],
+    keyPoints: ['M m m M M m d.'],
+    related: ['I.2.1'],
+  },
+  'I.2.5': {
+    summary: 'I, IV and V are the primary chords: the three major chords of a major key. They contain every note of the scale and can harmonise any melody in it.',
+    more: ['Three-chord songs (blues, folk, rock and roll) use only these.'],
+    keyPoints: ['I IV V.', 'Cover the whole scale.', 'Three-chord songs.'],
+    diagrams: [{ type: 'chord', name: 'D', frets: [null, null, 0, 2, 3, 2], caption: 'D (I).' }, { type: 'chord', name: 'G', frets: [3, 2, 0, 0, 0, 3], caption: 'G (IV).' }, { type: 'chord', name: 'A', frets: [null, 0, 2, 2, 2, 0], caption: 'A (V).' }],
+    related: ['I.2.6', 'L.1.1'],
+    links: [PROG],
+  },
+  'I.2.6': {
+    summary: 'The secondary triads ii, iii and vi are minor chords that substitute for or extend the primary chords: vi for I, ii for IV, iii for I or V.',
+    more: ['Each shares two notes with a primary chord, which is why they substitute smoothly.'],
+    keyPoints: ['ii, iii, vi.', 'Share two notes with I, IV, V.'],
+    related: ['I.2.5', 'L.1.2'],
+  },
+  'I.2.7': {
+    summary: 'Triad pairs are two triads with no common notes (e.g. C and D), used together as a six-note scale for modern improvising.',
+    more: ['Alternating them in patterns gives angular, modern lines (C and D triads over a D7 or Em).', 'Triad pairs work because each triad is a strong, simple shape, yet the two together give a richer, more colourful six-note scale. With two adjacent major triads (such as F and G), you get a hexatonic scale that fits many chords, from Cmaj7♯11 to Dm7 and G7sus.', 'On guitar, practise alternating the triads in different inversions on the top three strings, then as arpeggios across strings. Over a D minor vamp, use C and D triads for a Dorian sound; over a G7 chord, use A♭ and B♭ triads for an altered sound.'],
+    keyPoints: ['Two non-overlapping triads.', 'Six-note sound.'],
+    related: ['I.1.3'],
+  },
+  'I.2.8': {
+    summary: 'Harmonic minor in sevenths gives i(maj7) iiø7 III+maj7 iv7 V7 VImaj7 vii°7. The V7 and vii°7 are its strongest chords.',
+    more: ['E7 → Am and G♯°7 → Am are the key resolutions in A minor.'],
+    keyPoints: ['V7 and vii°7.', 'i(maj7) tonic.'],
+    related: ['I.2.2', 'J.1.11'],
+  },
+  'I.2.9': {
+    summary: 'Melodic minor in sevenths gives i(maj7) ii7 III+maj7 IV7 V7 viø7 viiø7: two dominant 7ths (IV7 and V7).',
+    more: ['These chords power jazz minor harmony.'],
+    keyPoints: ['IV7 and V7.', 'Jazz minor harmony.'],
+    related: ['I.2.2', 'G.2.1'],
+  },
+} satisfies DeepeningMap
