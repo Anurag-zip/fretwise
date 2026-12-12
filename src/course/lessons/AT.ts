@@ -93,7 +93,7 @@ export default {
   'AT.1.18': {
     more: [
       'Treatment is different from soundproofing: treatment improves how the room sounds inside, while soundproofing stops sound getting in or out, which needs heavy construction. For most home studios, a few absorption panels, bass traps and a rug make a big difference, and diffusers can help larger rooms sound natural.',
-      'Place your desk and speakers symmetrically, ideally facing the long wall, with speakers and your head forming a triangle. Use a mirror on the side walls to find first reflection points (where you see the speakers from the listening position) and put panels there.',
+      'Place your desk and speakers symmetrically, usually firing along the length of the room, with speakers and your head forming a triangle. Use a mirror on the side walls to find first reflection points (where you see the speakers from the listening position) and put panels there.',
     ], summary: 'Room treatment: absorption panels at reflection points, bass traps in corners and diffusion for a more accurate sound.', keyPoints: ['Treat reflections and bass.'], related: ['AT.1.19'] },
   'AT.1.19': {
     more: [
