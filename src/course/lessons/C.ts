@@ -142,8 +142,7 @@ export default {
   'C.2.7': {
     summary: 'A fermata (𝄐, "bird’s eye") over a note or rest means hold it longer than written, usually until the leader moves on.',
     more: [
-      'How long is up to the performer or conductor, often about double. Fermatas are common on final chords, at the end of an intro before the band comes in, or before a cadenza. In a band, watch the leader for the cut-off and the restart.',
-    ],
+      'How long is up to the performer or conductor, often about double. Fermatas are common on final chords, at the end of an intro before the band comes in, or before a cadenza. In a band, watch the leader for the cut-off and the restart.', 'Fermatas are a shared decision, not a private one. In an ensemble everyone holds until the leader gives a clear visual cue, often a lift of the guitar neck or a nod, and the next note or the cut-off happens together. Agree on the cue in rehearsal so the moment sounds deliberate rather than ragged.', 'On guitar, a held chord under a fermata usually needs help to last: add gentle vibrato, re-strike softly, or let a tremolo-picked note or volume swell sustain it. A fermata over a rest is a silence you hold on purpose, which can be just as dramatic as a held note.'],
     keyPoints: ['Hold longer than written.', 'The leader decides when to move on.', 'Common on final chords.'],
     related: ['C.2.5', 'C.2.6'],
   },
@@ -184,8 +183,7 @@ export default {
   'C.3.4': {
     summary: 'Duple, triple and quadruple describe how many beats are in a bar: two, three or four. Each can be simple or compound.',
     more: [
-      'Duple: 2/4, 2/2, 6/8. Triple: 3/4, 3/8, 9/8. Quadruple: 4/4, 12/8. Quadruple meter is really two duple halves with a lighter accent on beat 3. Classifying a meter by both numbers (e.g. "compound duple" = 6/8) tells you exactly how it feels.',
-    ],
+      'Duple: 2/4, 2/2, 6/8. Triple: 3/4, 3/8, 9/8. Quadruple: 4/4, 12/8. Quadruple meter is really two duple halves with a lighter accent on beat 3. Classifying a meter by both numbers (e.g. "compound duple" = 6/8) tells you exactly how it feels.', 'The way you feel these groupings matters more than the label. In duple meter the music sways strong–weak like walking; triple meter turns like a waltz, strong–weak–weak; quadruple meter feels like two duple pairs, with beat 1 strongest and beat 3 a lighter secondary accent.', 'For strumming, these patterns tell you where to place the strongest downstroke. In 3/4 accent beat 1 and keep beats 2 and 3 lighter; in 4/4 accent 1 most and 3 a little; in 6/8 accent beats 1 and 4 of the six eighths. Practise switching between a 3/4 and a 4/4 strum on the same chord to feel the difference.'],
     keyPoints: ['Number of beats: 2, 3 or 4.', 'Combine with simple/compound.', '6/8 = compound duple.'],
     diagrams: [{ type: 'table', head: ['', 'Simple', 'Compound'], rows: [['Duple', '2/4, 2/2', '6/8'], ['Triple', '3/4', '9/8'], ['Quadruple', '4/4', '12/8']], caption: 'Meter classification.' }],
     related: ['C.3.2', 'C.3.3', 'C.3.1'],
@@ -260,16 +258,14 @@ export default {
   'C.3.12': {
     summary: 'Hypermeter is meter at the level of bars: bars group into 2s, 4s and 8s, with "strong" and "weak" bars, just as beats do inside a bar.',
     more: [
-      'Most songs move in 4- and 8-bar phrases; you can feel bar 1 of a phrase as a "big downbeat". Drummers mark hypermeter with crashes on bar 1 and fills on bar 4 or 8. Knowing it helps you predict chord changes and section boundaries.',
-    ],
+      'Most songs move in 4- and 8-bar phrases; you can feel bar 1 of a phrase as a "big downbeat". Drummers mark hypermeter with crashes on bar 1 and fills on bar 4 or 8. Knowing it helps you predict chord changes and section boundaries.', 'Hypermeter explains why some song sections feel “too short” or “too long”. When a writer adds or removes a bar from an 8-bar phrase (a 7- or 9-bar phrase), listeners feel the surprise even without counting. Many famous songs deliberately add a bar before the chorus to build anticipation.', 'To practise, count bars rather than beats while listening: “ONE-2-3-4, TWO-2-3-4, THREE-2-3-4, FOUR-2-3-4”. Then play a four-chord loop and place a small fill or a cymbal-like strum on bar 4 of each phrase. You will start to hear where every section begins without looking at a chart.'],
     keyPoints: ['Bars group like beats.', '4- and 8-bar phrases.', 'Fills and crashes mark hypermeter.'],
     related: ['C.3.6', 'C.5.4'],
   },
   'C.3.13': {
     summary: 'Metric modulation changes tempo by reinterpreting a note value: e.g. a triplet eighth in the old tempo becomes a plain eighth in the new one, so the tempo shifts by an exact ratio.',
     more: [
-      'Written like "♪³ = ♪" or "♩. = ♩". Elliott Carter made it famous in concert music; drummers and prog bands use it for smooth tempo shifts. Example: at 120 BPM, if dotted quarters become the new quarter, the new tempo is 80 BPM.',
-    ],
+      'Written like "♪³ = ♪" or "♩. = ♩". Elliott Carter made it famous in concert music; drummers and prog bands use it for smooth tempo shifts. Example: at 120 BPM, if dotted quarters become the new quarter, the new tempo is 80 BPM.', 'The maths is simple once you see it: new tempo = old tempo × (old notes per beat in the pivot value ÷ new notes per beat). If eighth-note triplets (three per beat) at 100 BPM become straight eighths (two per beat), the new beat is 100 × 3 ÷ 2 = 150 BPM.', 'To practise, set a metronome at the first tempo and play the pivot subdivision, then switch the metronome to the new tempo and keep the same physical note speed. When you can switch without the notes changing speed, you have performed a metric modulation. Prog, math rock and film music use this constantly.'],
     keyPoints: ['Tempo change via an equivalent note value.', 'New tempo = old × ratio.', 'Example: ♩. = ♩ turns 120 into 80.'],
     related: ['C.4.28', 'C.3.10'],
   },
@@ -329,16 +325,14 @@ export default {
   'C.4.6': {
     summary: 'Straight eighths divide the beat exactly in half (rock, pop, Latin); swung eighths divide it long–short (jazz, blues). The same notes sound completely different.',
     more: [
-      'Playing straight eighths over a swing groove (or the other way round) is one of the most obvious mistakes in a band. Listen to the hi-hat or ride cymbal: it tells you the feel immediately. Many funk and hip-hop grooves use a slight swing on sixteenths, somewhere in between.',
-    ],
+      'Playing straight eighths over a swing groove (or the other way round) is one of the most obvious mistakes in a band. Listen to the hi-hat or ride cymbal: it tells you the feel immediately. Many funk and hip-hop grooves use a slight swing on sixteenths, somewhere in between.', 'In notation, swing is usually written as straight eighths with a marking such as “Swing” or a small symbol showing two eighths equal a triplet quarter-plus-eighth. Players read straight eighths and automatically swing them, so the style instruction at the top of the chart is important.', 'Practise both feels on the same blues shuffle: first play even eighths with a click, then count “1-trip-let 2-trip-let” and play only on “1” and “let”. Switching between the two on cue is a core band skill, and it trains your ear to spot which feel a recording uses.'],
     keyPoints: ['Straight = 50/50.', 'Swung = about 67/33.', 'Match the drummer’s hi-hat.'],
     related: ['C.4.5', 'C.4.25'],
   },
   'C.4.7': {
     summary: 'The backbeat is a strong accent on beats 2 and 4, usually the snare drum. It defines rock, pop, soul and R&B.',
     more: [
-      'Rhythm guitarists reinforce it with a chop or accented strum on 2 and 4 (reggae and ska put the chop on the "&"s instead). Clap on 2 and 4, not 1 and 3, to feel it, and set your metronome to click on 2 and 4.',
-    ],
+      'Rhythm guitarists reinforce it with a chop or accented strum on 2 and 4 (reggae and ska put the chop on the "&"s instead). Clap on 2 and 4, not 1 and 3, to feel it, and set your metronome to click on 2 and 4.', 'The backbeat became the centre of popular music in the late 1940s and 1950s, as rhythm and blues drummers hit the snare hard on 2 and 4, and early rock and roll made it the main sound. Before that, much dance music put the weight on 1 and 3.', 'For a guitarist, locking with the backbeat is the quickest way to sound “in the band”. Keep strums lighter on 1 and 3 and accent 2 and 4, or leave 1 and 3 almost empty and chop on 2 and 4. In funk and soul, the guitar often plays tiny muted stabs exactly with the snare.'],
     keyPoints: ['Snare on 2 and 4.', 'The core of rock and pop.', 'Practise with the click on 2 and 4.'],
     diagrams: [{ type: 'rhythm', grid: '--x---x-', caption: 'Backbeat: hits on beats 2 and 4 (eighth-note grid).' }, { type: 'strum', pattern: 'D U >D U D U >D U', caption: 'Accented strums on 2 and 4.' }],
     related: ['C.5.2', 'C.3.6', 'C.4.23'],
@@ -347,8 +341,7 @@ export default {
   'C.4.8': {
     summary: 'Off-beat accents emphasise the "&"s between beats. Reggae and ska guitar ("skank") play only the off-beats; disco hi-hats open on them.',
     more: [
-      'A reggae skank is a short, muted chord on each "&" with the strings choked right after. Ska plays the same idea faster and brighter. Practising off-beats builds a solid internal pulse because the beat itself is silent in your part.',
-    ],
+      'A reggae skank is a short, muted chord on each "&" with the strings choked right after. Ska plays the same idea faster and brighter. Practising off-beats builds a solid internal pulse because the beat itself is silent in your part.', 'Off-beat accents create forward motion: because the strong beat is implied rather than played, the listener’s body fills it in, which feels like a lift. Disco, house, ska, reggae and much pop use off-beat hi-hats or guitars for exactly this reason.', 'Practise with a metronome on every beat. Mute the strings with your fretting hand and strum downstrokes on the clicks without sounding the chord, then press the chord and play only upstrokes on the “&”. When it is steady, move the click to beats 2 and 4 and keep the off-beat chops in place.'],
     keyPoints: ['Accent the "&"s.', 'Reggae/ska skank.', 'Builds internal time.'],
     diagrams: [{ type: 'strum', pattern: 'X U X U X U X U', caption: 'Off-beat skank: mute on the beat, short up-strum chords on the "&".' }],
     related: ['C.4.4', 'C.4.7'],
@@ -366,8 +359,7 @@ export default {
   'C.4.10': {
     summary: 'Hemiola groups beats in 2s inside a triple meter (or 3s in duple), so two bars of 3/4 briefly sound like three bars of 2/4.',
     more: [
-      'Classic at Baroque cadences, in Brahms, and in Latin American music where 6/8 and 3/4 alternate (e.g. many son jarocho and Venezuelan styles). On guitar, accenting every second eighth note in 6/8 creates the effect.',
-    ],
+      'Classic at Baroque cadences, in Brahms, and in Latin American music where 6/8 and 3/4 alternate (e.g. many son jarocho and Venezuelan styles). On guitar, accenting every second eighth note in 6/8 creates the effect.', 'Notation sometimes hides the hemiola: the bar lines stay in 3/4 while ties and accents group the notes in twos. Look for the pattern “long-long-long” across two bars of 3/4 right before a final cadence. In 6/8, the switch between 3+3 and 2+2+2 groupings is the same idea in a smaller space.', 'Try it on guitar: strum six eighths per bar in 6/8 and accent 1 and 4 (two big beats), then accent 1, 3 and 5 (three beats). Alternate the two each bar. This back-and-forth is the heart of many Latin American and Spanish styles and appears in flamenco bulerías.'],
     keyPoints: ['3 groups of 2 vs 2 groups of 3.', 'Common at cadences and in Latin 6/8.', 'A local, not continuous, effect.'],
     diagrams: [{ type: 'table', head: ['Eighths', '1', '2', '3', '4', '5', '6'], rows: [['6/8 feel', 'X', '·', '·', 'X', '·', '·'], ['3/4 feel (hemiola)', 'X', '·', 'X', '·', 'X', '·']], caption: 'The same six eighths grouped two ways.' }],
     related: ['C.4.9', 'C.3.3'],
@@ -375,8 +367,7 @@ export default {
   'C.4.11': {
     summary: 'Cross-rhythm is a rhythm that consistently contradicts the meter, like a 3-note pattern repeating against a 4-beat bar. It creates tension that resolves when the cycles realign.',
     more: [
-      'The term comes from studies of African music, where several instruments play interlocking cross-rhythms over a timeline pattern. In rock, a riff of dotted quarters against 4/4 (three-eighth groups) is a common cross-rhythm.',
-    ],
+      'The term comes from studies of African music, where several instruments play interlocking cross-rhythms over a timeline pattern. In rock, a riff of dotted quarters against 4/4 (three-eighth groups) is a common cross-rhythm.', 'The most common cross-rhythm is three against two (or its relative, three against four). In a 12/8 groove the drums may play four dotted-quarter beats while a bell or guitar plays six quarter-length hits, so two pulses run side by side and the listener can hear either.', 'For a guitarist, practising cross-rhythm means keeping your own pattern steady while the band plays another. Start by tapping the beat with your foot and playing a riff in groups of three eighths over it. Hold it for eight bars without drifting; then reverse the roles.'],
     keyPoints: ['Pattern against the meter.', 'Tension and release.', 'Dotted-quarter riffs over 4/4.'],
     diagrams: [{ type: 'rhythm', grid: 'x--x--x--x--x--x', caption: 'Dotted-eighth groups of three sixteenths crossing a 4/4 bar.' }],
     related: ['C.4.9', 'C.4.12', 'C.4.24'],
@@ -384,8 +375,7 @@ export default {
   'C.4.12': {
     summary: 'Rhythmic displacement shifts a phrase earlier or later by a fixed amount (e.g. an eighth note) so it starts on a different part of the beat.',
     more: [
-      'Take a lick that starts on beat 1 and start it on the "&" of 1 instead: same notes, totally new feel. Jazz and metal players use it to make short motifs sound fresh. Practise by playing a riff, then the same riff displaced by one eighth and one sixteenth.',
-    ],
+      'Take a lick that starts on beat 1 and start it on the "&" of 1 instead: same notes, totally new feel. Jazz and metal players use it to make short motifs sound fresh. Practise by playing a riff, then the same riff displaced by one eighth and one sixteenth.', 'Displacement is easy to practise systematically. Take a two-beat motif, play it starting on beat 1, then on the “e”, the “&” and the “a” of beat 1. Each version uses the same notes but feels completely different, and each is a new idea for riffs or solos.', 'Displacement also explains why some riffs sound “backwards”: the strong note falls on a weak part of the beat. Metal and progressive bands combine it with odd groupings so that a riff restarts at a different point in the bar each time, only lining up after several bars.'],
     keyPoints: ['Same phrase, shifted start.', 'Displace by an eighth or a sixteenth.', 'Instant variation.'],
     diagrams: [{ type: 'rhythm', grid: 'xx-x----', caption: 'A phrase on the beat…' }, { type: 'rhythm', grid: '-xx-x---', caption: '…displaced by one eighth.' }],
     related: ['C.4.11', 'C.4.4'],
@@ -393,8 +383,7 @@ export default {
   'C.4.13': {
     summary: 'Groove is the feel that makes people move; the pocket is the place where the band locks together. It comes from consistent timing, dynamics and space.',
     more: [
-      'Guitarists find the pocket by locking with the kick and snare, keeping strums consistent, and leaving space. Small, consistent timing choices (slightly behind the beat for a relaxed feel) are part of groove (C.4.21). Simplicity often grooves harder than busy parts.',
-    ],
+      'Guitarists find the pocket by locking with the kick and snare, keeping strums consistent, and leaving space. Small, consistent timing choices (slightly behind the beat for a relaxed feel) are part of groove (C.4.21). Simplicity often grooves harder than busy parts.', 'Pocket is measurable: recordings show that great bands place notes with consistent, small offsets from the grid rather than random errors. The bass may sit slightly behind the kick drum, and the guitar slightly ahead or behind depending on the style. Consistency is what makes it feel good.', 'Build pocket by playing the simplest part possible with a drum loop for several minutes. Listen for whether your strums flam against the snare; adjust until they merge. Record yourself and compare your attacks with the drum hits. Less playing usually means a deeper pocket.'],
     keyPoints: ['Lock with kick and snare.', 'Consistency over complexity.', 'Space is part of the groove.'],
     morePractice: ['Play one chord for 5 minutes over a drum loop, varying only dynamics and muting, and record it.'],
     related: ['C.4.21', 'C.4.14', 'C.5.2'],
@@ -403,8 +392,7 @@ export default {
   'C.4.14': {
     summary: 'Ghost notes are very quiet, often muted notes between the main ones. They fill in the subdivisions and make a groove feel alive.',
     more: [
-      'On drums: soft snare taps between backbeats. On guitar: muted "chick" strums (X) and dead notes in funk lines, keeping the sixteenth-note motion audible without pitch. In tab they appear as x or a note in brackets.',
-    ],
+      'On drums: soft snare taps between backbeats. On guitar: muted "chick" strums (X) and dead notes in funk lines, keeping the sixteenth-note motion audible without pitch. In tab they appear as x or a note in brackets.', 'Ghost notes are mostly about dynamics: they must be quiet enough that the accented notes stand out clearly. A funk part may play sixteen strums per bar but only three or four of them are heard as real chords; the rest are soft scratches that keep the hand moving and the groove flowing.', 'Practise by strumming sixteenths on a muted chord with very light pressure, then pressing the chord down for single accented strums on chosen beats. Your strumming hand never stops; only the fretting hand decides what sounds. This is the basis of almost all funk rhythm guitar.'],
     keyPoints: ['Quiet in-between notes.', 'Guitar: muted strums and dead notes.', 'Written as x or in brackets.'],
     diagrams: [{ type: 'tab', tab: 'e|----------------|\nB|----------------|\nG|----------------|\nD|--x---x-----x---|\nA|5---5---x-5---x-|\nE|----------------|', caption: 'A funk line with dead-note ghosts (x) between the pitched notes (original example).', perBeat: 4, beatsPerBar: 4 }],
     related: ['C.4.13', 'C.5.3'],
@@ -412,8 +400,7 @@ export default {
   'C.4.15': {
     summary: 'An ostinato is a short pattern repeated persistently: a riff, bass line or rhythm that runs under changing material.',
     more: [
-      'Guitar riffs are ostinatos; so is a repeated arpeggio pattern under a melody, or Ravel’s Boléro snare rhythm. In Baroque music a repeated bass line is a "ground bass". Ostinatos build hypnotic energy and give a song identity.',
-    ],
+      'Guitar riffs are ostinatos; so is a repeated arpeggio pattern under a melody, or Ravel’s Boléro snare rhythm. In Baroque music a repeated bass line is a "ground bass". Ostinatos build hypnotic energy and give a song identity.', 'Ostinatos work because repetition frees the listener to notice everything else: chords changing underneath, a melody above, or a build in volume. Minimalist composers such as Steve Reich and Philip Glass built entire pieces from interlocking ostinatos that change very slowly.', 'On guitar, try playing a one-bar ostinato (for example an arpeggio on open strings) while the bass changes underneath, or record one in the looper and improvise over it. A good ostinato is short, rhythmically clear and easy to repeat without tiring.'],
     keyPoints: ['Short pattern repeated.', 'Riffs and ground basses.', 'Gives identity and drive.'],
     diagrams: [{ type: 'tab', tab: 'e|----------------|\nB|----------------|\nG|----------------|\nD|------------5---|\nA|----3-5---------|\nE|0-0-------0---3-|', caption: 'A one-bar riff to loop as an ostinato (original example).', perBeat: 2, beatsPerBar: 4 }],
     related: ['C.4.13'],
@@ -432,8 +419,7 @@ export default {
   'C.4.17': {
     summary: 'Tresillo is the 3+3+2 rhythm: three hits over eight eighths, on 1, the "&" of 2 and 4. It underlies Latin, reggaeton, rock-and-roll and much pop.',
     more: [
-      'It is the first half of son clave and appears in habanera, New Orleans R&B, Afrobeats and pop guitar strums. On guitar, accent the tresillo in a steady eighth-note strum or play it as palm-muted power chords.',
-    ],
+      'It is the first half of son clave and appears in habanera, New Orleans R&B, Afrobeats and pop guitar strums. On guitar, accent the tresillo in a steady eighth-note strum or play it as palm-muted power chords.', 'The word tresillo means “little three” in Spanish. It came to the Americas through African rhythms, appeared in Cuban habanera in the 19th century, and spread into ragtime, tango, New Orleans music and rock and roll. Today it powers countless pop and dance hits.', 'Counted in eighths, the tresillo is “1 2 3 / 4 5 6 / 7 8” with hits on 1, 4 and 7. Practise it on a muted string, then on chords: play the hits loudly and keep the hand moving lightly in between. Compare it with straight quarter notes to hear how much more motion it creates.'],
     keyPoints: ['3+3+2 eighths.', 'Hits on 1, &2, 4.', 'Everywhere in pop and Latin.'],
     diagrams: [{ type: 'rhythm', grid: 'x--x--x-', caption: 'Tresillo.' }, { type: 'strum', pattern: '>D U D >U D U >D U', caption: 'Tresillo accents inside a steady eighth-note strum.' }],
     related: ['C.4.16', 'C.4.29', 'C.4.18'],
@@ -442,8 +428,7 @@ export default {
   'C.4.18': {
     summary: 'Euclidean rhythms spread k hits as evenly as possible over n steps. E(3,8) is the tresillo; E(5,8) the cinquillo; E(5,16) a bossa-like pattern.',
     more: [
-      'Godfried Toussaint showed in 2005 that many world rhythms are Euclidean. The algorithm (from Euclid’s method for greatest common divisors, as used by Bjorklund for timing in physics) makes them easy to generate in drum machines and the app’s looper-style sequencers.',
-    ],
+      'Godfried Toussaint showed in 2005 that many world rhythms are Euclidean. The algorithm (from Euclid’s method for greatest common divisors, as used by Bjorklund for timing in physics) makes them easy to generate in drum machines and the app’s looper-style sequencers.', 'The algorithm works by distributing the hits as evenly as possible and rotating the result. E(3,8) = x--x--x- (tresillo), E(5,8) = x-xx-xx- (cinquillo), E(7,12) gives a West African bell pattern, and E(4,9) gives a rhythm used in Turkish aksak music.', 'You can use Euclidean rhythms creatively: choose a number of steps, a number of hits, and program them in a step sequencer or the looper. Then rotate the starting point to get variations. Strumming accents or palm-muted riffs placed on these patterns sound instantly “world” and syncopated.'],
     keyPoints: ['k hits evenly over n steps.', 'E(3,8) = tresillo.', 'Many traditional rhythms are Euclidean.'],
     diagrams: [{ type: 'rhythm', grid: 'x--x--x-', caption: 'E(3,8): the tresillo.' }, { type: 'rhythm', grid: 'x-xx-xx-', caption: 'E(5,8): the cinquillo.' }],
     related: ['C.4.17', 'C.4.16'],
@@ -451,16 +436,14 @@ export default {
   'C.4.19': {
     summary: 'Isorhythm repeats a rhythmic pattern (talea) independently of a repeating pitch pattern (color), so they combine differently each time. It was a 14th-century technique.',
     more: [
-      'Machaut and Philippe de Vitry used it in motets. The same idea appears in modern minimalism and in metal riffs where a 5-note melody runs over a 4-note rhythm, shifting each cycle.',
-    ],
+      'Machaut and Philippe de Vitry used it in motets. The same idea appears in modern minimalism and in metal riffs where a 5-note melody runs over a 4-note rhythm, shifting each cycle.', 'In an isorhythmic motet, the tenor voice might repeat a talea of five rhythms while the color has seven pitches. Only after 35 notes do both patterns line up again, creating a long, slowly turning structure that is heard as a single large design.', 'Modern musicians rediscovered the idea in phasing, minimalism and metal. Try it on guitar: play a four-note melody (E–G–A–B) with a three-note rhythm (quarter, eighth, eighth). The pitches and rhythm will shift against each other, giving a riff that keeps changing while staying coherent.'],
     keyPoints: ['Rhythm loop (talea) + pitch loop (color).', 'Medieval motets.', 'Modern equivalent: riffs with uneven loops.'],
     related: ['C.3.11', 'C.4.15'],
   },
   'C.4.20': {
     summary: 'Augmentation stretches a rhythm (doubling note values); diminution compresses it (halving). The tune stays the same but slower or faster.',
     more: [
-      'Bach’s fugues often state a theme in augmentation; riffs in rock are sometimes played "half time" (C.4.23), effectively augmented. As a guitarist, try a lick in eighths, then in quarters (augmented) and sixteenths (diminished).',
-    ],
+      'Bach’s fugues often state a theme in augmentation; riffs in rock are sometimes played "half time" (C.4.23), effectively augmented. As a guitarist, try a lick in eighths, then in quarters (augmented) and sixteenths (diminished).', 'Augmentation slows a theme so it feels grand or solemn, while diminution speeds it so it feels urgent or playful. In a Baroque fugue, a subject may appear in long notes in the bass while the other voices continue in normal time, creating a dramatic climax.', 'In songwriting and soloing, you can treat a riff the same way: play it twice as slow for a breakdown, or in double time for a final chorus. Because the melody is unchanged, listeners hear it as the same idea in a new form, which makes your music feel unified.'],
     keyPoints: ['Augmentation = longer values.', 'Diminution = shorter values.', 'Same melody, new speed.'],
     related: ['C.4.23', 'C.4.12'],
   },
@@ -495,8 +478,7 @@ export default {
   'C.4.24': {
     summary: 'Playing groups of 5 or 7 notes over 4/4 (e.g. a 5-note sixteenth pattern) creates tension until it realigns with the bar.',
     more: [
-      'A 5-sixteenth pattern over 4/4 needs 5 beats to return to beat 1; a 7-note one needs 7. Accent the first note of each group and keep counting the real beat. Guitarists use this for sequences and scale runs; it sounds "outside" rhythmically even with inside notes.',
-    ],
+      'A 5-sixteenth pattern over 4/4 needs 5 beats to return to beat 1; a 7-note one needs 7. Accent the first note of each group and keep counting the real beat. Guitarists use this for sequences and scale runs; it sounds "outside" rhythmically even with inside notes.', 'To practise, set a metronome on quarter notes and play sixteenths. Pick a five-note pattern (for example a pentatonic fragment) and repeat it without stopping. Its first note will land on a different sixteenth each time. After five beats (20 sixteenths) the cycle returns to beat 1.', 'Seven-note groups work the same way and take seven beats to return. The key to sounding musical is to keep the real beat clear in your head and resolve the phrase onto a strong beat. Use these groupings briefly as tension inside a solo, not for a whole song.'],
     keyPoints: ['Groups of 5 or 7 over even meter.', 'Realign after 5 or 7 beats.', 'Accent each group start.'],
     diagrams: [{ type: 'rhythm', grid: 'x----x----x----x', caption: 'Accents every 5 sixteenths across a 4/4 bar.' }],
     related: ['C.3.11', 'C.4.11', 'C.4.22'],
@@ -504,8 +486,7 @@ export default {
   'C.4.25': {
     summary: 'The swing ratio is how long the first eighth is compared with the second: 1:1 straight, 2:1 triplet swing, 3:1 dotted (very sharp). Real players vary it with tempo.',
     more: [
-      'Fast jazz swings lighter (nearer 1.3:1), slow blues shuffles heavier (2:1 or more). Many DAWs have a "swing %" setting that sets this ratio; the looper here has swing too. Listening for the ratio helps you match a band.',
-    ],
+      'Fast jazz swings lighter (nearer 1.3:1), slow blues shuffles heavier (2:1 or more). Many DAWs have a "swing %" setting that sets this ratio; the looper here has swing too. Listening for the ratio helps you match a band.', 'Swing ratio changes with tempo for a physical reason: at fast tempos there is not enough time for a heavy long-short split, so players swing lighter. At slow tempos the triplet feel becomes clear, and some blues and shuffles swing even harder than a triplet.', 'Use the looper’s swing control to hear the difference. Play a simple blues riff over the same drum groove at 50%, 60% and 66% swing, and notice which feels like jazz, which like a shuffle and which like straight rock. Matching the band’s ratio is a big part of sounding authentic.'],
     keyPoints: ['1:1 straight, 2:1 triplet, 3:1 dotted.', 'Faster tempos swing lighter.', 'DAW swing % sets it.'],
     diagrams: [{ type: 'table', head: ['Ratio', 'First : second', 'Feel'], rows: [['1:1', '50% : 50%', 'Straight'], ['3:2', '60% : 40%', 'Light swing'], ['2:1', '67% : 33%', 'Triplet shuffle'], ['3:1', '75% : 25%', 'Dotted, hard swing']], caption: 'Swing ratios.' }],
     related: ['C.4.5', 'C.4.6'],
@@ -514,8 +495,7 @@ export default {
   'C.4.26': {
     summary: 'Tuplets can span more than a beat, even across a bar line, like a quarter-note triplet (3 in 2 beats) or half-note triplets (3 in a whole bar).',
     more: [
-      'Quarter-note triplets are common in drum fills and vocal phrasing; they sound like a slowing "drag" across the beat. Practise by playing eighth-note triplets and accenting every second one: those accents are quarter-note triplets.',
-    ],
+      'Quarter-note triplets are common in drum fills and vocal phrasing; they sound like a slowing "drag" across the beat. Practise by playing eighth-note triplets and accenting every second one: those accents are quarter-note triplets.', 'Tuplets across the bar line are usually written with a bracket that crosses the bar and a number such as 3 or 5. They feel like the music briefly floats free of the meter before landing back on a downbeat, which is why they are popular in fills and climaxes.', 'A practical example: three quarter-note triplets spread over two beats, starting on beat 3 and ending on beat 1 of the next bar. Count eighth-note triplets underneath (“1-trip-let 2-trip-let”) and play on every second one. With practice you can feel the larger triplet without counting.'],
     keyPoints: ['Quarter-note triplet = 3 in 2 beats.', 'Accent every other eighth triplet to find it.', 'Can cross bar lines.'],
     diagrams: [{ type: 'rhythm', grid: 'x-x-x-x-x-x-', caption: 'Quarter-note triplets: every second triplet eighth (12 slots = one bar).' }],
     related: ['C.4.3', 'C.4.9'],
@@ -533,16 +513,14 @@ export default {
   'C.4.28': {
     summary: 'Implied tempo changes keep the true tempo but play a rhythm grouping that sounds like a new tempo, e.g. dotted quarters that suggest a tempo two-thirds as fast.',
     more: [
-      'Drummers and soloists create an illusion of slowing or speeding without the band changing. It is metric modulation (C.3.13) that never actually commits. Combine with displacement for advanced effects.',
-    ],
+      'Drummers and soloists create an illusion of slowing or speeding without the band changing. It is metric modulation (C.3.13) that never actually commits. Combine with displacement for advanced effects.', 'A common example is the half-time feel: the drummer moves the snare from beats 2 and 4 to beat 3, and suddenly the song feels twice as slow even though the tempo has not changed. Double-time feel does the opposite, putting a snare on every “&” of the beat.', 'As a guitarist, follow the implied pulse but keep the original tempo in your body, because the band will return to it. Playing riffs in quarter-note triplets or dotted eighths over a steady beat is another way to imply a new tempo for a few bars.'],
     keyPoints: ['Grouping suggests a new tempo.', 'The real tempo stays.', 'Related to metric modulation.'],
     related: ['C.3.13', 'C.4.24'],
   },
   'C.4.29': {
     summary: 'The dembow is reggaeton’s rhythm: a kick on every beat with snare on the tresillo-like pattern (3+3+2 feel). It descends from Jamaican dancehall.',
     more: [
-      'Named after Shabba Ranks’s 1990 track "Dem Bow", whose riddim was reworked in Puerto Rico and Panama into reggaeton’s beat. Guitarists in Latin pop play off-beat chords or arpeggios that respect the pattern.',
-    ],
+      'Named after Shabba Ranks’s 1990 track "Dem Bow", whose riddim was reworked in Puerto Rico and Panama into reggaeton’s beat. Guitarists in Latin pop play off-beat chords or arpeggios that respect the pattern.', 'The dembow pattern can be counted as “1 (a) 2 & 3 (a) 4 &”, with the kick on every beat and the snare on the syncopated points. Its roots in the tresillo connect it to Caribbean and African rhythms, and its steady kick links it to dance music.', 'On guitar, reggaeton parts often use short palm-muted chords or arpeggiated minor chords that avoid clashing with the snare. Try playing a two-chord minor loop (Am–F or Em–C) as staccato off-beat chords over a dembow pattern in the looper.'],
     keyPoints: ['Kick on beats + snare 3+3+2 feel.', 'From dancehall to reggaeton.', 'Around 90–100 BPM.'],
     diagrams: [{ type: 'rhythm', grid: '---x--x----x--x-', caption: 'The dembow snare pattern over one bar of sixteenths.' }, { type: 'rhythm', grid: 'x---x---x---x---', caption: 'Kick on every beat.' }],
     related: ['C.4.17', 'C.4.30'],
@@ -551,8 +529,7 @@ export default {
   'C.4.30': {
     summary: 'Afrobeat (Fela Kuti, 1970s Nigeria) layers funk, highlife and jazz over interlocking guitar and percussion. Afrobeats (2000s on) is the West African pop sound built on lighter, syncopated grooves.',
     more: [
-      'In Afrobeat, the guitars play short, interlocking single-note patterns rather than chords, and drummer Tony Allen’s grooves set the standard. Afrobeats grooves often feature tresillo-based kicks and syncopated percussion around 100–115 BPM.',
-    ],
+      'In Afrobeat, the guitars play short, interlocking single-note patterns rather than chords, and drummer Tony Allen’s grooves set the standard. Afrobeats grooves often feature tresillo-based kicks and syncopated percussion around 100–115 BPM.', 'Afrobeat grew from Nigerian highlife, funk and jazz in 1970s Lagos. Bands were large, songs often lasted 10–20 minutes, and every instrument played a short repeating part that fitted into the whole. The guitar often uses muted, percussive single notes, almost like a drum.', 'Afrobeats (with an s) is a different, later pop style. Its guitars are lighter and more melodic, often palm-muted arpeggios or clean highlife-style lines. Both styles teach the same lesson: a simple, repeated part locked to the groove can be more powerful than a complex one.'],
     keyPoints: ['Afrobeat: Fela Kuti, interlocking parts.', 'Afrobeats: modern West African pop.', 'Guitar: short, repeating single-note figures.'],
     history: ['Fela Kuti and drummer Tony Allen developed Afrobeat in Lagos around 1970; Afrobeats grew in Nigeria and Ghana in the 2000s and became a global pop style in the 2010s.'],
     related: ['C.4.17', 'C.4.15'],
@@ -561,8 +538,7 @@ export default {
   'C.4.31': {
     summary: 'Samba (Brazil, early 20th century) is a fast 2/4 groove with a heavy second beat; bossa nova (late 1950s) slows it down, with soft guitar chords in a syncopated pattern over a steady bass.',
     more: [
-      'Bossa guitar: the thumb plays root and fifth on beats 1 and 2 while the fingers play syncopated chord stabs, often a clave-like pattern. João Gilberto’s guitar style and Antônio Carlos Jobim’s songs defined it.',
-    ],
+      'Bossa guitar: the thumb plays root and fifth on beats 1 and 2 while the fingers play syncopated chord stabs, often a clave-like pattern. João Gilberto’s guitar style and Antônio Carlos Jobim’s songs defined it.', 'Samba guitar often plays a fast pattern that imitates the surdo drum and tamborim, while bossa nova reduces it to a gentle, steady thumb with syncopated chord hits. The harmony is jazzy, with major 7th, minor 7th, 9th and diminished chords moving smoothly.', 'Practise the bossa pattern slowly: thumb on beats 1 and 2 (in 2/4), fingers pinching chords on the syncopated off-beats. Keep the thumb absolutely steady and quiet. Then apply it to a progression such as Dm7–G7–Cmaj7 in the progression builder.'],
     keyPoints: ['Samba: fast 2/4, beat 2 accent.', 'Bossa: relaxed, thumb bass + syncopated chords.', 'Jobim and João Gilberto.'],
     diagrams: [{ type: 'rhythm', grid: 'x--x--x---x--x--', caption: 'A bossa-nova-style chord rhythm over a two-beat bass (one bar of sixteenths).' }],
     related: ['C.4.16', 'C.4.17'],
@@ -583,8 +559,7 @@ export default {
   'C.5.2': {
     summary: 'The basic rock beat: hi-hat eighths, kick on 1 and 3, snare on 2 and 4. Pop and funk vary the kick and add sixteenths and ghost notes.',
     more: [
-      'Rock: kick 1 and 3 (and the "&" of 3), snare 2 and 4. Disco: kick on every beat ("four on the floor"), open hi-hat on the "&". Funk: syncopated kicks, sixteenth hi-hats and ghost notes. Program these in the looper and play over them.',
-    ],
+      'Rock: kick 1 and 3 (and the "&" of 3), snare 2 and 4. Disco: kick on every beat ("four on the floor"), open hi-hat on the "&". Funk: syncopated kicks, sixteenth hi-hats and ghost notes. Program these in the looper and play over them.', 'Each of these beats suggests a strumming approach. Over a rock beat, play eighth-note strums with accents on 2 and 4. Over four-on-the-floor disco, play sixteenth-note funk chops. Over a funk beat, play short muted scratches with chord stabs on the syncopated kick hits.', 'Use the looper to program each beat and play along for a few minutes. Then try playing the drum beat yourself on muted strings: kick = low string, snare = a muted chop, hi-hat = light strum. This helps you feel how the guitar fits into the drum pattern.'],
     keyPoints: ['Rock: K 1&3, S 2&4, HH 8ths.', 'Four on the floor: kick every beat.', 'Funk: 16ths, syncopated kick, ghosts.'],
     diagrams: [{ type: 'rhythm', grid: 'x---x-x-', caption: 'Rock kick: 1, 3 and the "&" of 3.' }, { type: 'rhythm', grid: '--x---x-', caption: 'Snare on 2 and 4.' }],
     related: ['C.5.1', 'C.4.7', 'C.5.5'],
@@ -593,8 +568,7 @@ export default {
   'C.5.3': {
     summary: 'Drum rudiments are the basic sticking patterns: single strokes (RLRL), double strokes (RRLL) and paradiddles (RLRR LRLL). They build control and appear in grooves and fills.',
     more: [
-      'The Percussive Arts Society lists 40 standard rudiments. Guitarists can borrow them as picking patterns (D = R, U = L): a paradiddle picking pattern gives interesting string-crossing accents.',
-    ],
+      'The Percussive Arts Society lists 40 standard rudiments. Guitarists can borrow them as picking patterns (D = R, U = L): a paradiddle picking pattern gives interesting string-crossing accents.', 'Rudiments are useful to guitarists because the same patterns of alternation shape picking. Single strokes match alternate picking, doubles match two-notes-per-string runs, and paradiddles create accent patterns across strings that sound fresh in solos and rhythm parts.', 'Try a paradiddle on one muted string with D U D D U D U U, accenting the first note of each group. Then put it on a chord: the accents create a built-in groove. Drummers practise rudiments slowly with a metronome and you should too.'],
     keyPoints: ['Singles RLRL, doubles RRLL.', 'Paradiddle RLRR LRLL.', '40 PAS rudiments.'],
     diagrams: [{ type: 'table', head: ['Rudiment', 'Sticking'], rows: [['Single stroke roll', 'R L R L R L R L'], ['Double stroke roll', 'R R L L R R L L'], ['Paradiddle', 'R L R R L R L L'], ['Flam', 'lR rL (grace note + main)']], caption: 'Core rudiments.' }],
     related: ['C.5.4', 'C.4.14'],
@@ -602,8 +576,7 @@ export default {
   'C.5.4': {
     summary: 'Drum fills are short breaks, usually in the last bar (or last beats) of a phrase, that lead into the next section, often ending with a crash on beat 1.',
     more: [
-      'Fills follow hypermeter (C.3.12): end of 4-bar or 8-bar phrases. As a guitarist, a fill is your cue that a section change is coming. Guitar fills do the same job: a short lick at the end of a vocal line.',
-    ],
+      'Fills follow hypermeter (C.3.12): end of 4-bar or 8-bar phrases. As a guitarist, a fill is your cue that a section change is coming. Guitar fills do the same job: a short lick at the end of a vocal line.', 'Most fills happen in the last beat or two of a phrase, starting on beat 3 or 4 of bar 4 or 8. A fill that starts earlier signals a big change, while a very short fill (one beat) keeps the energy steady. A crash cymbal on the next downbeat confirms the new section.', 'For a guitarist, fills are moments to listen rather than play busily. Either leave space or play a short pickup lick that ends exactly on the next downbeat. Learning to count phrases makes you ready for every fill without watching the drummer.'],
     keyPoints: ['End of phrases.', 'Lead to a crash on 1.', 'Cue for section changes.'],
     related: ['C.3.12', 'C.5.3'],
     links: [LOOPER],
@@ -611,8 +584,7 @@ export default {
   'C.5.5': {
     summary: 'In a DAW, drums are programmed on a grid (step sequencer or piano roll). Vary velocities, add ghost notes, swing and small timing shifts so they sound human.',
     more: [
-      'Start with kick and snare, then hi-hats. Lower velocities on off-beats, add a fill every 4 or 8 bars, and use swing to taste. This app’s looper has 30+ drum styles with seeded variations and fills that you can study and play over.',
-    ],
+      'Start with kick and snare, then hi-hats. Lower velocities on off-beats, add a fill every 4 or 8 bars, and use swing to taste. This app’s looper has 30+ drum styles with seeded variations and fills that you can study and play over.', 'Realistic drums depend on small human details. Vary hi-hat velocities (loud on the beat, softer on the off-beats), nudge snares slightly late for a laid-back feel, and avoid identical bars by adding small variations every few bars. Real drummers never hit two notes exactly the same.', 'Once you have a beat, build a song structure: verse beat, chorus beat with an open hi-hat or ride, fills at section ends and a breakdown. Recording guitar to a programmed beat is excellent timing practice, and the looper here lets you do exactly that.'],
     keyPoints: ['Grid programming.', 'Vary velocity and timing.', 'Fill every 4–8 bars.'],
     related: ['C.5.2', 'C.4.25'],
     links: [LOOPER],

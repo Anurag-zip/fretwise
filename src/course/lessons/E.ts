@@ -68,16 +68,14 @@ export default {
   'E.1.5': {
     summary: 'Doubly augmented and doubly diminished intervals go one more semitone beyond augmented or diminished. They are rare and mainly appear in chromatic harmony and theory exercises.',
     more: [
-      'Example: C♭ to G♯ is a doubly augmented 5th (9 semitones); C♯ to G♭ a doubly diminished 5th (4 semitones). You will rarely need them, but they show that interval names follow spelling strictly.',
-    ],
+      'Example: C♭ to G♯ is a doubly augmented 5th (9 semitones); C♯ to G♭ a doubly diminished 5th (4 semitones). You will rarely need them, but they show that interval names follow spelling strictly.', 'These intervals appear when a melody or chord is altered twice in the same direction while keeping its letter names. In chromatic harmony, for instance, an augmented sixth chord with a raised root can create a doubly augmented fourth against the bass. Composers spell it that way to show which way each voice moves.', 'For guitarists the practical point is that the fret distance tells you the sound, but the spelling tells you the function. When you see a strange interval name in a score, count the semitones to hear it, then look at the letters to understand where the notes are heading.'],
     keyPoints: ['One semitone beyond aug/dim.', 'Rare; theory and chromatic music.'],
     related: ['E.1.4'],
   },
   'E.1.6': {
     summary: 'A melodic interval is two notes one after another; a harmonic interval is two notes sounding together.',
     more: [
-      'Melodic intervals make tunes; harmonic intervals make double stops and chords. On guitar, play an interval melodically first (one note then the other), then harmonically (both together) to learn its sound both ways.',
-    ],
+      'Melodic intervals make tunes; harmonic intervals make double stops and chords. On guitar, play an interval melodically first (one note then the other), then harmonically (both together) to learn its sound both ways.', 'Harmonic intervals are judged as consonant or dissonant mainly by how they sound together: thirds and sixths blend sweetly, fifths and octaves sound open, seconds and sevenths rub. Melodic intervals are judged more by how easy they are to sing: steps are smooth, large leaps are dramatic.', 'Good melodies usually mix the two ideas: mostly steps, with occasional leaps that are then balanced by a step in the opposite direction. Good accompaniments use harmonic intervals to support the melody. Practise both: sing a melody in steps and leaps, then play it in thirds as double stops.'],
     keyPoints: ['Melodic = in sequence.', 'Harmonic = together.', 'Practise both.'],
     diagrams: [{ type: 'staff', clef: 'treble', items: ['C4', 'E4', '|', 'C4+E4'], labels: ['C', 'E', 'C+E'], caption: 'A major 3rd melodic (left) and harmonic (right).' }],
     related: ['E.1.1', 'E.2.1'],
@@ -105,8 +103,7 @@ export default {
   'E.1.9': {
     summary: 'Counting semitones is the fastest way to measure an interval on the guitar: one fret = one semitone. 3 = minor 3rd, 4 = major 3rd, 7 = perfect 5th, 12 = octave.',
     more: [
-      'Memorise the 0–12 table. Combine semitone counting with letter counting to name the interval correctly (6 semitones can be A4 or d5).',
-    ],
+      'Memorise the 0–12 table. Combine semitone counting with letter counting to name the interval correctly (6 semitones can be A4 or d5).', 'On the guitar, semitone counting is especially easy because one fret equals one semitone. On a single string, the interval between two notes is simply the number of frets between them. Across strings you must add the interval between the strings (usually 5 semitones, or 4 between G and B).', 'Use the table to check your intervals quickly. For example, from A (5th fret of the low E) to E (7th fret of the A string): the string gap is 5 semitones plus 2 frets = 7 semitones, a perfect 5th. With a little practice you will see these shapes without counting.'],
     keyPoints: ['1 fret = 1 semitone.', 'Learn the 0–12 table.', 'Letters decide the spelling.'],
     diagrams: [INTERVAL_TABLE],
     related: ['E.1.3', 'E.2.2'],
@@ -124,8 +121,7 @@ export default {
   'E.1.11': {
     summary: 'A unison is two notes of the same pitch; an octave is the same letter 12 semitones higher, with double the frequency.',
     more: [
-      'Guitarists use unisons for tuning (fret 5 against the next open string) and octaves everywhere: the octave shape two strings up, two frets higher (three when crossing the B string). Octave melodies are a jazz (Wes Montgomery) and rock staple.',
-    ],
+      'Guitarists use unisons for tuning (fret 5 against the next open string) and octaves everywhere: the octave shape two strings up, two frets higher (three when crossing the B string). Octave melodies are a jazz (Wes Montgomery) and rock staple.', 'Octaves are perfectly consonant because the higher note vibrates exactly twice as fast. Their wave patterns line up every cycle, so the ear hears them as the same note in a different register. This is why almost every musical culture treats notes an octave apart as equivalent.', 'On guitar, octaves are useful for melodies because they sound thick and clear even with distortion. Mute the string between the two fretted notes by lightly touching it with the underside of your first finger, and strum all three strings for an easy, powerful octave sound.'],
     keyPoints: ['Unison = same pitch.', 'Octave = 2:1 frequency.', 'Octave shape: 2 strings up, 2 frets up (3 over B).'],
     diagrams: [{ type: 'fretboard', notes: ['6:3:G', '4:5:G', '5:3:C', '3:5:C', '3:7:D', '1:10:D'], frets: [2, 11], caption: 'Octave shapes: two strings up and two frets higher, or three frets when the B string is crossed.' }],
     related: ['E.1.7', 'E.2.2'],
@@ -159,8 +155,7 @@ export default {
   'E.1.15': {
     summary: 'Interval class (ic) treats an interval and its inversion as the same and ignores octaves, giving just six classes: ic1 (m2/M7) to ic6 (tritone).',
     more: [
-      'It is used in set theory (Section Y) to compare chords independent of voicing. A major triad contains ic3, ic4 and ic5.',
-    ],
+      'It is used in set theory (Section Y) to compare chords independent of voicing. A major triad contains ic3, ic4 and ic5.', 'Interval classes simplify comparison. Because a major 3rd up is the same pitch classes as a minor 6th down, theory that is interested only in which notes are present, not their order or register, treats them as one class. This is why there are only six classes for twelve semitones.', 'For a guitarist, interval classes explain why different voicings of the same chord sound related. Whether you play C–E (a major 3rd) or E–C (a minor 6th), the same two pitch classes create the same basic colour. Interval classes are the building blocks of interval vectors.'],
     keyPoints: ['Six classes ic1–ic6.', 'Interval = its inversion.', 'Used in set theory.'],
     diagrams: [{ type: 'table', head: ['ic', 'Intervals'], rows: [['1', 'm2, M7'], ['2', 'M2, m7'], ['3', 'm3, M6'], ['4', 'M3, m6'], ['5', 'P4, P5'], ['6', 'Tritone']], caption: 'Interval classes.' }],
     related: ['E.1.16', 'E.1.8'],
@@ -168,8 +163,7 @@ export default {
   'E.1.16': {
     summary: 'An interval vector counts how many of each interval class (ic1–ic6) a chord or scale contains, as six numbers. The major triad is <001110>.',
     more: [
-      'It shows a set’s sound at a glance: the major scale <254361> is rich in ic5 (fourths/fifths), which makes it smooth; whole-tone scale <060603> has no ic1 or ic5, giving its floating quality.',
-    ],
+      'It shows a set’s sound at a glance: the major scale <254361> is rich in ic5 (fourths/fifths), which makes it smooth; whole-tone scale <060603> has no ic1 or ic5, giving its floating quality.', 'To compute a vector, list every pair of notes in the set, find each pair’s interval class and count them. A three-note chord has three pairs; a seven-note scale has twenty-one. The totals in each of the six slots always add up to the number of pairs.', 'Vectors make the “character” of a sound visible. A set with many ic1 and ic6 (semitones and tritones) sounds tense; one with many ic5 sounds open and stable. Comparing the vectors of different chords helps composers choose sounds with similar or contrasting colours.'],
     keyPoints: ['Six counts for ic1–ic6.', 'Major triad <001110>.', 'Summarises a set’s colour.'],
     related: ['E.1.15'],
   },
@@ -223,8 +217,7 @@ export default {
   'E.2.4': {
     summary: 'Singing intervals connects your ear to your instrument. Play a note, sing it, then sing the interval and check it on the guitar.',
     more: [
-      'Start with the major scale from do: do–re, do–mi, do–sol. Then sing intervals above random notes. Singers and guitarists who sing intervals improvise more melodically.',
-    ],
+      'Start with the major scale from do: do–re, do–mi, do–sol. Then sing intervals above random notes. Singers and guitarists who sing intervals improvise more melodically.', 'Use reference songs as memory hooks for each interval, but always check them against an instrument, because memory can drift. Many players also use solfège or sargam syllables, which link each scale degree to a sound and make singing intervals within a key much easier.', 'Combine singing with guitar: play a root, sing the target interval, then play the note to check. Over time, you will find you can sing a phrase and then find it immediately on the fretboard, which is the foundation of playing by ear and improvising melodically.'],
     keyPoints: ['Play, sing, check.', 'Start with do–mi, do–sol.', 'Builds inner hearing.'],
     related: ['E.2.1', 'B.1.10'],
     links: [{ label: 'Check your pitch with the tuner', to: '/tuner' }],
@@ -232,8 +225,7 @@ export default {
   'E.2.5': {
     summary: 'On the staff, 2nds go line→space, 3rds line→line, 5ths line→line skipping one; then add accidentals for the quality.',
     more: [
-      'Odd intervals (3rd, 5th, 7th) have both notes on lines or both on spaces; even intervals (2nd, 4th, 6th, octave) mix a line and a space.',
-    ],
+      'Odd intervals (3rd, 5th, 7th) have both notes on lines or both on spaces; even intervals (2nd, 4th, 6th, octave) mix a line and a space.', 'To write a specific interval, first count letters for the number, then adjust with accidentals for the quality. For a major 6th above E: count six letters (E F G A B C) to get C, then check: E to C is a minor 6th, so raise it to C♯ for a major 6th.', 'Practise by writing intervals above and below given notes and then checking them on the guitar. Seeing intervals on the staff and on the fretboard at the same time makes both reading and theory easier, and it prepares you for harmony exercises later in the course.'],
     keyPoints: ['Odd numbers: line–line or space–space.', 'Even numbers: line–space.', 'Accidentals set quality.'],
     diagrams: [{ type: 'staff', clef: 'treble', items: ['E4+G4', 'E4+B4', 'E4+D5', '|', 'E4+F4', 'E4+A4', 'E4+C5'], labels: ['3rd', '5th', '7th', '2nd', '4th', '6th'], caption: 'Odd intervals line–line; even intervals line–space.' }],
     related: ['E.1.17', 'B.3.3'],
