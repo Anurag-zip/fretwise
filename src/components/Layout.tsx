@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { metronome } from '../audio/metronome'
-import { BookOpen, ChevronDown, CircleDot, Dumbbell, Ear, Grid3x3, Guitar, Home, ListMusic, LogOut, Map, Music2, Sparkles, Repeat, Timer, Wand2, Waves } from 'lucide-react'
+import { AudioLines, BookOpen, ChevronDown, CircleDot, Dumbbell, Ear, Grid3x3, Guitar, Home, ListMusic, LogOut, Map, Music2, Sparkles, Repeat, Timer, Wand2, Waves } from 'lucide-react'
 import { useAuth } from '../lib/auth'
 import { MetronomeDock } from './MetronomeControls'
 
@@ -14,6 +14,7 @@ const NAV = [
   { to: '/solos', label: 'Riffs & Solos', icon: Sparkles },
   { to: '/theory', label: 'Music Theory', icon: BookOpen },
   { to: '/looper', label: 'Looper', icon: Repeat },
+  { to: '/studio', label: 'Studio', icon: AudioLines },
 ]
 
 /** Smaller tools, grouped under one menu on wide screens. */

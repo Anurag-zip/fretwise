@@ -28,6 +28,7 @@ const Progressions = lazy(() => import('./pages/Progressions'))
 const EarTraining = lazy(() => import('./pages/EarTraining'))
 const Derive = lazy(() => import('./pages/Derive'))
 const Looper = lazy(() => import('./pages/Looper'))
+const Studio = lazy(() => import('./pages/Studio'))
 
 function Protected({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth()
@@ -73,6 +74,7 @@ export default function App() {
                 <Route path="ear" element={<EarTraining />} />
                 <Route path="derive" element={<Derive />} />
                 <Route path="looper" element={<Looper />} />
+                <Route path="studio" element={<Studio />} />
                 <Route path="theory" element={<Theory />} />
                 <Route path="theory/:sectionId" element={<TheorySection />} />
                 <Route path="theory/topic/:topicId" element={<TheoryTopic />} />
