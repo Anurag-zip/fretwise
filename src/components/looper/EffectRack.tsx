@@ -21,14 +21,30 @@ const PRESETS: { name: string; for: string; effects: { type: EffectType; params?
 
 const CATEGORIES = [...new Set(EFFECTS.map((e) => e.category))]
 
-export default function EffectRack({ trackId, effects }: { trackId: string; effects: EffectSlot[] }) {
+/** What the rack can do to a track's effects: the looper and the Studio both provide these. */
+export interface EffectActions {
+  addEffects: (trackId: string, list: { type: EffectType; params?: EffectParams }[]) => void
+  updateEffect: (trackId: string, effectId: string, patch: { on?: boolean; params?: EffectParams }) => void
+  removeEffect: (trackId: string, effectId: string) => void
+  moveEffect: (trackId: string, effectId: string, by: number) => void
+}
+
+const looperActions: EffectActions = {
+  addEffects: (t, l) => looper.addEffects(t, l),
+  updateEffect: (t, e, p) => looper.updateEffect(t, e, p),
+  removeEffect: (t, e) => looper.removeEffect(t, e),
+  moveEffect: (t, e, by) => looper.moveEffect(t, e, by),
+}
+
+export default function EffectRack({ trackId, effects, actions = looperActions }: { trackId: string; effects: EffectSlot[]; actions?: EffectActions }) {
   const [adding, setAdding] = useState(false)
+  const fx = actions
 
   return (
     <div className="space-y-2">
       {effects.length === 0 && <p className="text-xs text-muted">No effects yet. Add reverb, echo, distortion and more, or start from a preset.</p>}
-      {effects.map((fx, i) => (
-        <EffectCard key={fx.id} trackId={trackId} fx={fx} first={i === 0} last={i === effects.length - 1} />
+      {effects.map((e, i) => (
+        <EffectCard key={e.id} trackId={trackId} fx={e} first={i === 0} last={i === effects.length - 1} actions={actions} />
       ))}
       {adding ? (
         <div className="space-y-3 rounded-xl border border-amber/40 bg-panel-2 p-3">
@@ -49,7 +65,7 @@ export default function EffectRack({ trackId, effects }: { trackId: string; effe
                   className="chip"
                   title={`For ${p.for}: ${p.effects.map((e) => effectDef(e.type).name).join(' → ')}`}
                   onClick={() => {
-                    looper.addEffects(trackId, p.effects)
+                    fx.addEffects(trackId, p.effects)
                     setAdding(false)
                   }}
                 >
@@ -68,7 +84,7 @@ export default function EffectRack({ trackId, effects }: { trackId: string; effe
                     className="chip"
                     title={e.about}
                     onClick={() => {
-                      looper.addEffects(trackId, [{ type: e.type }])
+                      fx.addEffects(trackId, [{ type: e.type }])
                       setAdding(false)
                     }}
                   >
@@ -88,26 +104,26 @@ export default function EffectRack({ trackId, effects }: { trackId: string; effe
   )
 }
 
-function EffectCard({ trackId, fx, first, last }: { trackId: string; fx: EffectSlot; first: boolean; last: boolean }) {
+function EffectCard({ trackId, fx, first, last, actions }: { trackId: string; fx: EffectSlot; first: boolean; last: boolean; actions: EffectActions }) {
   const def = effectDef(fx.type)
   const [open, setOpen] = useState(true)
-  const set = (id: string, value: number | string) => looper.updateEffect(trackId, fx.id, { params: { [id]: value } })
+  const set = (id: string, value: number | string) => actions.updateEffect(trackId, fx.id, { params: { [id]: value } })
   return (
     <div className={`rounded-xl border p-2.5 ${fx.on ? 'border-line bg-panel-2' : 'border-line/50 bg-panel-2/40 opacity-60'}`}>
       <div className="flex items-center gap-2">
-        <button className={`rounded-full p-1 ${fx.on ? 'bg-sage/20 text-sage' : 'bg-panel text-muted'}`} onClick={() => looper.updateEffect(trackId, fx.id, { on: !fx.on })} aria-label={fx.on ? `Switch ${def.name} off` : `Switch ${def.name} on`} aria-pressed={fx.on}>
+        <button className={`rounded-full p-1 ${fx.on ? 'bg-sage/20 text-sage' : 'bg-panel text-muted'}`} onClick={() => actions.updateEffect(trackId, fx.id, { on: !fx.on })} aria-label={fx.on ? `Switch ${def.name} off` : `Switch ${def.name} on`} aria-pressed={fx.on}>
           <Power size={13} />
         </button>
         <button className="flex-1 text-left text-sm font-semibold" onClick={() => setOpen((o) => !o)} title={def.about}>
           {def.name}
         </button>
-        <button className="p-1 text-muted hover:text-cream disabled:opacity-30" disabled={first} onClick={() => looper.moveEffect(trackId, fx.id, -1)} aria-label="Move earlier in the chain">
+        <button className="p-1 text-muted hover:text-cream disabled:opacity-30" disabled={first} onClick={() => actions.moveEffect(trackId, fx.id, -1)} aria-label="Move earlier in the chain">
           <ChevronUp size={14} />
         </button>
-        <button className="p-1 text-muted hover:text-cream disabled:opacity-30" disabled={last} onClick={() => looper.moveEffect(trackId, fx.id, 1)} aria-label="Move later in the chain">
+        <button className="p-1 text-muted hover:text-cream disabled:opacity-30" disabled={last} onClick={() => actions.moveEffect(trackId, fx.id, 1)} aria-label="Move later in the chain">
           <ChevronDown size={14} />
         </button>
-        <button className="p-1 text-muted hover:text-coral" onClick={() => looper.removeEffect(trackId, fx.id)} aria-label={`Remove ${def.name}`}>
+        <button className="p-1 text-muted hover:text-coral" onClick={() => actions.removeEffect(trackId, fx.id)} aria-label={`Remove ${def.name}`}>
           <X size={14} />
         </button>
       </div>
