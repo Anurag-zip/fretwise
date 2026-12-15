@@ -36,18 +36,19 @@ const looperActions: EffectActions = {
   moveEffect: (t, e, by) => looper.moveEffect(t, e, by),
 }
 
-export default function EffectRack({ trackId, effects, actions = looperActions }: { trackId: string; effects: EffectSlot[]; actions?: EffectActions }) {
-  const [adding, setAdding] = useState(false)
+/** `wide` lays the chain out side by side, like pedals on a board, and opens the picker when it is empty. */
+export default function EffectRack({ trackId, effects, actions = looperActions, wide = false }: { trackId: string; effects: EffectSlot[]; actions?: EffectActions; wide?: boolean }) {
+  const [adding, setAdding] = useState(wide && effects.length === 0)
   const fx = actions
 
   return (
-    <div className="space-y-2">
-      {effects.length === 0 && <p className="text-xs text-muted">No effects yet. Add reverb, echo, distortion and more, or start from a preset.</p>}
+    <div className={wide ? 'grid items-start gap-2 md:grid-cols-2 2xl:grid-cols-3' : 'space-y-2'}>
+      {effects.length === 0 && !adding && <p className="text-xs text-muted">No effects yet. Add reverb, echo, distortion and more, or start from a preset.</p>}
       {effects.map((e, i) => (
         <EffectCard key={e.id} trackId={trackId} fx={e} first={i === 0} last={i === effects.length - 1} actions={actions} />
       ))}
       {adding ? (
-        <div className="space-y-3 rounded-xl border border-amber/40 bg-panel-2 p-3">
+        <div className={`space-y-3 ${wide ? 'col-span-full' : 'rounded-xl border border-amber/40 bg-panel-2 p-3'}`}>
           <div className="flex items-center justify-between">
             <span className="text-sm font-semibold">Add an effect</span>
             <button className="text-muted hover:text-cream" onClick={() => setAdding(false)} aria-label="Close">
@@ -96,7 +97,7 @@ export default function EffectRack({ trackId, effects, actions = looperActions }
           ))}
         </div>
       ) : (
-        <button className="chip inline-flex items-center gap-1 border-amber/50 text-amber" onClick={() => setAdding(true)}>
+        <button className="chip inline-flex items-center gap-1 justify-self-start border-amber/50 text-amber" onClick={() => setAdding(true)}>
           <Plus size={12} /> Add effect
         </button>
       )}

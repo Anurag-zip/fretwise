@@ -35,3 +35,25 @@ body { @apply bg-ink text-cream font-sans antialiased; }
 
 input[type="range"] { accent-color: var(--color-amber); }
 ::selection { background: color-mix(in oklab, var(--color-amber) 40%, transparent); }
+
+/* ── Studio ───────────────────────────────────────────────────
+   Tool surfaces are quiet and square-ish; amber is kept for time, playback and the primary action. */
+@utility tool { @apply inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-md px-2 text-xs font-medium text-cream/80 outline-none transition-colors hover:bg-panel-2 hover:text-cream focus-visible:ring-2 focus-visible:ring-amber disabled:pointer-events-none disabled:opacity-30; }
+@utility tool-on { @apply bg-cream/15 text-cream; }
+@utility opt { @apply inline-flex items-center justify-center gap-1.5 rounded-md bg-panel-2 px-2.5 py-1.5 text-xs font-medium text-cream/85 outline-none transition-colors hover:bg-line hover:text-cream focus-visible:ring-2 focus-visible:ring-amber disabled:pointer-events-none disabled:opacity-35; }
+@utility opt-on { @apply bg-cream text-ink hover:bg-cream hover:text-ink; }
+@utility field { @apply rounded-md border border-line bg-ink px-2 py-1.5 text-xs text-cream outline-none focus:border-amber; }
+
+/* a slim slider whose filled part takes the colour in --fill */
+@utility slim {
+  appearance: none;
+  height: 16px;
+  background: transparent;
+  cursor: pointer;
+  &::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: linear-gradient(to right, var(--fill, var(--color-cream)) var(--at, 0%), var(--color-line) var(--at, 0%)); }
+  &::-webkit-slider-thumb { appearance: none; width: 11px; height: 11px; margin-top: -4px; border-radius: 50%; background: var(--color-cream); }
+  &::-moz-range-track { height: 3px; border-radius: 2px; background: var(--color-line); }
+  &::-moz-range-progress { height: 3px; border-radius: 2px; background: var(--fill, var(--color-cream)); }
+  &::-moz-range-thumb { width: 11px; height: 11px; border: 0; border-radius: 50%; background: var(--color-cream); }
+  &:focus-visible { outline: 2px solid var(--color-amber); outline-offset: 2px; border-radius: 4px; }
+}

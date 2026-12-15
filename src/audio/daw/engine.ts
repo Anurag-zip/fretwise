@@ -366,8 +366,10 @@ class Daw {
     this.commit({ ...this.p, tracks })
   }
 
+  /** Makes a track the current one; a clip selected on another track is let go, so its editor closes. */
   focus(trackId: string | null) {
-    this.emit({ focusTrack: trackId })
+    const sc = this.state.selectedClip
+    this.emit({ focusTrack: trackId, selectedClip: sc && sc.track !== trackId ? null : sc })
   }
 
   // ── Effects (the looper's effect rack works on these too) ─

@@ -5,13 +5,16 @@
 import { useEffect, useRef, useState } from 'react'
 import { daw } from '../../audio/daw/engine'
 import { rangePeak } from '../../audio/daw/dsp'
-import { beatSeconds, clipDuration, clipEnd, snapTime, trimEnd, trimStart, type Clip, type DawTrack, type Project } from '../../audio/daw/project'
+import { beatSeconds, clipDuration, clipEnd, clipTitle, snapTime, trimEnd, trimStart, type Clip, type DawTrack, type Project } from '../../audio/daw/project'
 import { dragPointer } from './hooks'
 
 export interface View {
   left: number
   width: number
 }
+
+/** Waveforms and notes are drawn dark on the track's colour. */
+const INK = '#12100e'
 
 type Mode = 'move' | 'start' | 'end' | 'fadeIn' | 'fadeOut'
 
@@ -20,7 +23,7 @@ export default function ClipView({ track, clip, p, pps, view, selected, sources,
   const c = preview ?? clip
   const left = c.start * pps
   const width = Math.max(4, clipDuration(c, p) * pps)
-  const header = track.height >= 60 ? 15 : 0
+  const header = track.height >= 60 ? 17 : 0
 
   const begin = (e: React.PointerEvent, mode: Mode) => {
     if (e.button !== 0) return
@@ -66,33 +69,33 @@ export default function ClipView({ track, clip, p, pps, view, selected, sources,
   const visible = left + width >= view.left - 50 && left <= view.left + view.width + 50
   return (
     <div
-      className={`group absolute top-0.5 bottom-0.5 overflow-hidden rounded-md border ${selected ? 'border-amber ring-1 ring-amber' : 'border-white/15'} ${preview ? 'opacity-80' : ''}`}
-      style={{ left, width, background: `${track.color}26` }}
+      className={`group absolute inset-y-0.5 cursor-grab overflow-hidden rounded text-ink active:cursor-grabbing ${selected ? 'z-[3] ring-2 ring-cream' : ''} ${track.mute ? 'opacity-35 grayscale' : preview ? 'opacity-85' : ''}`}
+      style={{ left, width, background: `color-mix(in oklab, ${track.color} 85%, ${INK})` }}
       onPointerDown={(e) => begin(e, 'move')}
       onDoubleClick={(e) => {
         e.stopPropagation()
         daw.select({ start: clip.start, end: clipEnd(clip, p), tracks: [track.id] })
       }}
-      title={`${clip.name} · drag to move (Alt: no snapping), drag the edges to trim, double-click to select`}
+      title={`${clipTitle(clip)}: drag to move, drag the edges to trim, double-click to select its time`}
     >
       {header > 0 && (
-        <div className="pointer-events-none truncate px-1.5 text-[10px] leading-[15px] font-medium" style={{ background: `${track.color}55`, height: header }}>
-          {clip.name}
-          {clip.type === 'audio' && clip.gain !== 1 && <span className="text-muted"> · {(20 * Math.log10(clip.gain)).toFixed(1)} dB</span>}
+        <div className="pointer-events-none truncate px-2 text-[11px] leading-[18px] font-semibold" style={{ height: header }}>
+          {clipTitle(clip)}
+          {clip.type === 'audio' && Math.abs(clip.gain - 1) > 0.005 && <span className="ml-2 font-normal">{(20 * Math.log10(clip.gain)).toFixed(1)} dB</span>}
         </div>
       )}
-      {visible && clip.type === 'audio' && <WaveCanvas clip={c as Extract<Clip, { type: 'audio' }>} color={track.color} left={left} width={width} pps={pps} view={view} height={track.height - 4 - header} top={header} sources={sources} />}
-      {visible && c.type === 'notes' && <NotesPreview clip={c} p={p} pps={pps} color={track.color} height={track.height - 4 - header} top={header} drums={track.kind === 'drums'} />}
+      {visible && clip.type === 'audio' && <WaveCanvas clip={c as Extract<Clip, { type: 'audio' }>} color={INK} left={left} width={width} pps={pps} view={view} height={track.height - 4 - header} top={header} sources={sources} />}
+      {visible && c.type === 'notes' && <NotesPreview clip={c} p={p} pps={pps} height={track.height - 4 - header} top={header} drums={track.kind === 'drums'} />}
       {c.type === 'audio' && (
         <>
           <FadeShape side="in" seconds={c.fadeIn} pps={pps} top={header} />
           <FadeShape side="out" seconds={c.fadeOut} pps={pps} top={header} />
-          <div className="absolute z-10 hidden h-2.5 w-2.5 cursor-ew-resize rounded-sm bg-cream group-hover:block" style={{ left: Math.min(width - 10, c.fadeIn * pps), top: header }} onPointerDown={(e) => begin(e, 'fadeIn')} title="Fade in" />
-          <div className="absolute z-10 hidden h-2.5 w-2.5 cursor-ew-resize rounded-sm bg-cream group-hover:block" style={{ right: Math.min(width - 10, c.fadeOut * pps), top: header }} onPointerDown={(e) => begin(e, 'fadeOut')} title="Fade out" />
+          <div className="absolute z-10 hidden h-3 w-3 cursor-ew-resize rounded-sm bg-cream ring-1 ring-ink group-hover:block" style={{ left: Math.min(width - 10, c.fadeIn * pps), top: header }} onPointerDown={(e) => begin(e, 'fadeIn')} title="Fade in" />
+          <div className="absolute z-10 hidden h-3 w-3 cursor-ew-resize rounded-sm bg-cream ring-1 ring-ink group-hover:block" style={{ right: Math.min(width - 10, c.fadeOut * pps), top: header }} onPointerDown={(e) => begin(e, 'fadeOut')} title="Fade out" />
         </>
       )}
-      <div className="absolute inset-y-0 left-0 w-1.5 cursor-w-resize hover:bg-amber/50" onPointerDown={(e) => begin(e, 'start')} title="Trim the start" />
-      <div className="absolute inset-y-0 right-0 w-1.5 cursor-e-resize hover:bg-amber/50" onPointerDown={(e) => begin(e, 'end')} title="Trim the end" />
+      <div className="absolute inset-y-0 left-0 w-2 cursor-w-resize hover:bg-cream/70" onPointerDown={(e) => begin(e, 'start')} title="Trim the start" />
+      <div className="absolute inset-y-0 right-0 w-2 cursor-e-resize hover:bg-cream/70" onPointerDown={(e) => begin(e, 'end')} title="Trim the end" />
     </div>
   )
 }
@@ -102,14 +105,14 @@ function FadeShape({ side, seconds, pps, top }: { side: 'in' | 'out'; seconds: n
   const w = seconds * pps
   return (
     <svg className="pointer-events-none absolute bottom-0" style={{ [side === 'in' ? 'left' : 'right']: 0, top, width: w }} viewBox="0 0 100 100" preserveAspectRatio="none">
-      <path d={side === 'in' ? 'M0 0 L100 0 L0 100 Z' : 'M0 0 L100 0 L100 100 Z'} fill="rgba(0,0,0,.35)" />
-      <line x1={side === 'in' ? 0 : 0} y1={side === 'in' ? 100 : 0} x2={100} y2={side === 'in' ? 0 : 100} stroke="rgba(239,230,214,.6)" strokeWidth={2} vectorEffect="non-scaling-stroke" />
+      <path d={side === 'in' ? 'M0 0 L100 0 L0 100 Z' : 'M0 0 L100 0 L100 100 Z'} fill="rgba(18,16,14,.4)" />
+      <line x1={side === 'in' ? 0 : 0} y1={side === 'in' ? 100 : 0} x2={100} y2={side === 'in' ? 0 : 100} stroke="#efe6d6" strokeWidth={2} vectorEffect="non-scaling-stroke" />
     </svg>
   )
 }
 
 /** Draws the visible part of an audio clip's waveform. */
-function WaveCanvas({ clip, color, left, width, pps, view, height, top, sources }: { clip: Extract<Clip, { type: 'audio' }>; color: string; left: number; width: number; pps: number; view: View; height: number; top: number; sources: number }) {
+export function WaveCanvas({ clip, color, left, width, pps, view, height, top, sources }: { clip: Extract<Clip, { type: 'audio' }>; color: string; left: number; width: number; pps: number; view: View; height: number; top: number; sources: number }) {
   const ref = useRef<HTMLCanvasElement>(null)
   // the canvas covers only the visible part of the clip (canvases can't be 100 000 px wide)
   const from = Math.max(0, Math.floor(view.left - left - 20))
@@ -130,7 +133,7 @@ function WaveCanvas({ clip, color, left, width, pps, view, height, top, sources 
     const peaks = daw.peaks(clip.source)
     const info = daw.sourceInfo(clip.source)
     const mid = h / 2
-    g.fillStyle = 'rgba(255,255,255,.08)'
+    g.fillStyle = 'rgba(128,128,128,.4)'
     g.fillRect(0, mid, w, 1)
     if (!peaks || !info) return
     const sr = info.sampleRate
@@ -153,8 +156,8 @@ function WaveCanvas({ clip, color, left, width, pps, view, height, top, sources 
   return <canvas ref={ref} className="pointer-events-none absolute" style={{ left: from, top, width: w, height: h }} />
 }
 
-function NotesPreview({ clip, p, pps, color, height, top, drums }: { clip: Extract<Clip, { type: 'notes' }>; p: Project; pps: number; color: string; height: number; top: number; drums: boolean }) {
-  if (!clip.notes.length) return <div className="pointer-events-none absolute inset-x-0 px-1.5 text-[10px] text-muted" style={{ top: top + 2 }}>Empty part: open the editor below</div>
+function NotesPreview({ clip, p, pps, height, top, drums }: { clip: Extract<Clip, { type: 'notes' }>; p: Project; pps: number; height: number; top: number; drums: boolean }) {
+  if (!clip.notes.length) return <div className="pointer-events-none absolute inset-x-0 px-2 text-[11px]" style={{ top: top + 2 }}>Empty. Add notes in the editor below.</div>
   const pitches = clip.notes.map((n) => n.pitch)
   const lo = Math.min(...pitches) - 1
   const hi = Math.max(...pitches) + 1
@@ -162,9 +165,9 @@ function NotesPreview({ clip, p, pps, color, height, top, drums }: { clip: Extra
   const rh = Math.max(1.5, Math.min(6, (height - 4) / rows))
   const spb = beatSeconds(p) * pps
   return (
-    <svg className="pointer-events-none absolute left-0" style={{ top: top + 2, height: height - 4, width: '100%' }}>
+    <svg className="pointer-events-none absolute left-0" style={{ top: top + 2, height: height - 6, width: '100%' }}>
       {clip.notes.map((n) => (
-        <rect key={n.id} x={n.beat * spb} y={(hi - n.pitch) * ((height - 4 - rh) / Math.max(1, rows - 1))} width={Math.max(2, drums ? 3 : n.len * spb - 1)} height={rh} rx={1} fill={color} opacity={0.45 + n.vel * 0.55} />
+        <rect key={n.id} x={n.beat * spb} y={(hi - n.pitch) * ((height - 6 - rh) / Math.max(1, rows - 1))} width={Math.max(2, drums ? 3 : n.len * spb - 1)} height={rh} rx={1} fill={INK} opacity={0.4 + n.vel * 0.5} />
       ))}
     </svg>
   )
