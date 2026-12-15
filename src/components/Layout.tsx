@@ -74,11 +74,14 @@ function ToolsMenu() {
 export default function Layout() {
   const { user, signOut } = useAuth()
   const { pathname } = useLocation()
+  // the Studio fills the window like an app, and has its own transport and click
+  const workspace = pathname === '/studio'
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [pathname])
-  // Space toggles the metronome anywhere (except while typing)
+  // Space toggles the metronome anywhere (except while typing, and in the Studio, where it plays the song)
   useEffect(() => {
+    if (workspace) return metronome.stop()
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement
       if (e.code !== 'Space' || /INPUT|SELECT|TEXTAREA|BUTTON/.test(t.tagName)) return
@@ -87,11 +90,11 @@ export default function Layout() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [])
+  }, [workspace])
   return (
-    <div className="min-h-screen pb-24">
-      <header className="sticky top-0 z-30 border-b border-line bg-ink/85 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3">
+    <div className={workspace ? 'flex min-h-dvh flex-col lg:h-dvh lg:overflow-hidden' : 'min-h-screen pb-24'}>
+      <header className="sticky top-0 z-30 shrink-0 border-b border-line bg-ink/85 backdrop-blur">
+        <div className={`flex items-center gap-4 px-4 ${workspace ? 'py-2' : 'mx-auto max-w-7xl py-3'}`}>
           <NavLink to="/" className="flex items-center gap-2">
             <Music2 className="text-amber" size={22} />
             <span className="font-display text-xl tracking-tight">Fretwise</span>
@@ -125,10 +128,10 @@ export default function Layout() {
           ))}
         </nav>
       </header>
-      <main className="mx-auto max-w-7xl px-4 py-6">
+      <main className={workspace ? 'flex min-h-0 flex-1 flex-col' : 'mx-auto max-w-7xl px-4 py-6'}>
         <Outlet />
       </main>
-      <MetronomeDock />
+      {!workspace && <MetronomeDock />}
     </div>
   )
 }

@@ -124,6 +124,12 @@ export const barSeconds = (p: Pick<Project, 'bpm' | 'meter'>) => METERS[p.meter]
 export const beatsPerBar = (p: Pick<Project, 'meter'>) => METERS[p.meter].beats
 
 export const clipDuration = (c: Clip, p: Pick<Project, 'bpm'>) => (c.type === 'audio' ? c.duration : c.beats * beatSeconds(p))
+/** What to call a clip on screen: an untouched generated part is named after its chords or groove. */
+export function clipTitle(c: Clip): string {
+  if (c.type === 'audio' || c.name !== 'Part' || !c.gen) return c.name
+  return c.gen.kind === 'drums' ? drumStyle(c.gen.groove.style).name : c.gen.chords
+}
+
 export const clipEnd = (c: Clip, p: Pick<Project, 'bpm'>) => c.start + clipDuration(c, p)
 
 /** The end of the last clip, in seconds. */

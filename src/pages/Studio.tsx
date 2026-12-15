@@ -1,84 +1,116 @@
-import { useEffect, useRef, useState } from 'react'
-import { AudioLines, SlidersHorizontal } from 'lucide-react'
-import { PageHeader } from '../components/Layout'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { daw } from '../audio/daw/engine'
 import { KEY_SEMITONES } from '../audio/daw/midiInput'
+import { projectEnd } from '../audio/daw/project'
 import { useAuth } from '../lib/auth'
+import AddTrackDialog from '../components/daw/AddTrackDialog'
 import EditorDock from '../components/daw/EditorDock'
-import Mixer from '../components/daw/Mixer'
+import StartScreen from '../components/daw/StartScreen'
+import StudioHelp from '../components/daw/StudioHelp'
 import Timeline from '../components/daw/Timeline'
 import Toolbar from '../components/daw/Toolbar'
-import { typing, useDaw } from '../components/daw/hooks'
+import { dragPointer, typing, useDaw, useWidth } from '../components/daw/hooks'
 
-const HEADER_W = 212
+const DOCK_KEY = 'fretwise-daw-dock'
+/** Height of the dock when only its tabs show, and the room the bars and the timeline always keep. */
+const DOCK_BAR = 41
+const KEEP = 400
+const isAudio = (f: File) => f.type.startsWith('audio/') || /\.(wav|mp3|ogg|oga|flac|m4a|aac|webm|opus)$/i.test(f.name)
 
 /**
- * The Studio: a multitrack editor in the spirit of classic audio editors. Record up to 30 minutes
- * from the microphone, import audio, add drums, bass, keys and every looper instrument (each with
- * its own editor), cut and paste across tracks, put effects on anything and export WAV files.
+ * The Studio: a multitrack recorder and editor that fills the window. Transport on top, the
+ * arrangement in the middle, and a resizable dock with the editor for whatever is selected.
  */
 export default function Studio() {
   const s = useDaw()
   const { user } = useAuth()
-  const [pps, setPps] = useState(40)
-  const [bottom, setBottom] = useState<'editor' | 'mixer'>('editor')
+  const [pps, setPps] = useState(48)
+  const [adding, setAdding] = useState(false)
+  const [help, setHelp] = useState(false)
   const [drag, setDrag] = useState(false)
+  const [dock, setDock] = useState(() => Number(localStorage.getItem(DOCK_KEY)) || 350)
+  const [open, setOpen] = useState(true)
   const box = useRef<HTMLDivElement>(null)
-  const [fitWidth, setFitWidth] = useState(800)
+  const file = useRef<HTMLInputElement>(null)
+  const width = useWidth(box, 1200)
 
   useEffect(() => {
     void daw.setUser(user?.uid ?? null)
   }, [user?.uid])
   useEffect(() => () => daw.stop(), [])
-
-  useEffect(() => {
-    const el = box.current
-    if (!el) return
-    const ro = new ResizeObserver(() => setFitWidth(Math.max(200, el.clientWidth - HEADER_W - 24)))
-    ro.observe(el)
-    return () => ro.disconnect()
-  }, [])
-
   useShortcuts()
+
+  const importFiles = (files: Iterable<File>, trackId?: string) => {
+    for (const f of files) if (isAudio(f)) void daw.importFile(f, trackId)
+  }
+  const pickFiles = () => file.current?.click()
 
   const onDrop = (e: React.DragEvent) => {
     e.preventDefault()
     setDrag(false)
-    const el = (document.elementFromPoint(e.clientX, e.clientY) as HTMLElement | null)?.closest<HTMLElement>('[data-track]')
-    const target = el?.dataset.track
-    const track = s.project.tracks.find((t) => t.id === target && t.kind === 'audio')
-    for (const f of e.dataTransfer.files) if (f.type.startsWith('audio/') || /\.(wav|mp3|ogg|oga|flac|m4a|aac|webm|opus)$/i.test(f.name)) void daw.importFile(f, track?.id)
+    const lane = document.elementFromPoint(e.clientX, e.clientY)?.closest<HTMLElement>('[data-track]')
+    const track = s.project.tracks.find((t) => t.id === lane?.dataset.track && t.kind === 'audio')
+    importFiles(e.dataTransfer.files, track?.id)
+  }
+
+  const resizeDock = (e: React.PointerEvent) => {
+    e.preventDefault()
+    let h = dock
+    dragPointer(
+      e,
+      (_dx, dy) => {
+        h = Math.max(200, Math.min(window.innerHeight - KEEP, dock - dy))
+        setDock(h)
+      },
+      () => localStorage.setItem(DOCK_KEY, String(Math.round(h))),
+    )
   }
 
   return (
-    <div className="space-y-4">
-      <PageHeader title="Studio" subtitle="Record, arrange and mix songs up to 30 minutes long: microphone takes, drums, bass, keys, guitars and more, each with its own editor." />
-      <div
-        ref={box}
-        className="relative space-y-3"
-        onDragOver={(e) => {
-          if (e.dataTransfer.types.includes('Files')) {
-            e.preventDefault()
-            setDrag(true)
-          }
+    <div
+      ref={box}
+      className="relative flex min-h-0 flex-1 flex-col"
+      onDragOver={(e) => {
+        if (!e.dataTransfer.types.includes('Files')) return
+        e.preventDefault()
+        setDrag(true)
+      }}
+      onDragLeave={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setDrag(false)}
+      onDrop={onDrop}
+    >
+      <h1 className="sr-only">Studio</h1>
+      <Toolbar s={s} pps={pps} setPps={setPps} viewWidth={width} onImport={pickFiles} onAddTrack={() => setAdding(true)} onHelp={() => setHelp(true)} />
+
+      {s.loading ? (
+        <p className="grid flex-1 place-items-center text-muted">Opening your song…</p>
+      ) : s.project.tracks.length === 0 ? (
+        <StartScreen onAddTrack={() => setAdding(true)} onImport={pickFiles} />
+      ) : (
+        <>
+          <div className="h-[52vh] shrink-0 lg:h-auto lg:min-h-0 lg:flex-1 lg:shrink">
+            <Timeline s={s} pps={pps} setPps={setPps} onAddTrack={() => setAdding(true)} />
+          </div>
+          <div className="relative shrink-0 border-t border-black bg-panel lg:h-(--dock)" style={{ '--dock': open ? `min(${dock}px, 100dvh - ${KEEP}px)` : `${DOCK_BAR}px` } as CSSProperties}>
+            {open && <div className="absolute inset-x-0 -top-1 z-30 hidden h-2 cursor-ns-resize hover:bg-cream/25 lg:block" onPointerDown={resizeDock} title="Drag to resize the editor" />}
+            <EditorDock s={s} open={open} setOpen={setOpen} />
+          </div>
+        </>
+      )}
+
+      <input
+        ref={file}
+        type="file"
+        accept="audio/*"
+        multiple
+        hidden
+        onChange={(e) => {
+          importFiles(e.target.files ?? [])
+          e.target.value = ''
         }}
-        onDragLeave={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setDrag(false)}
-        onDrop={onDrop}
-      >
-        <Toolbar s={s} pps={pps} setPps={setPps} fitWidth={fitWidth} />
-        {s.loading ? <div className="card p-8 text-center text-muted">Opening your song…</div> : <Timeline s={s} pps={pps} setPps={setPps} />}
-        <div className="flex gap-1">
-          <button className={`chip inline-flex items-center gap-1 ${bottom === 'editor' ? 'chip-on' : ''}`} onClick={() => setBottom('editor')}>
-            <AudioLines size={12} /> Editor
-          </button>
-          <button className={`chip inline-flex items-center gap-1 ${bottom === 'mixer' ? 'chip-on' : ''}`} onClick={() => setBottom('mixer')}>
-            <SlidersHorizontal size={12} /> Mixer
-          </button>
-        </div>
-        {bottom === 'editor' ? <EditorDock s={s} /> : <Mixer s={s} />}
-        {drag && <div className="pointer-events-none absolute inset-0 z-50 flex items-center justify-center rounded-2xl border-2 border-dashed border-amber bg-ink/70 text-lg text-amber">Drop audio files to import them</div>}
-      </div>
-      <HowItWorks />
+      />
+      {drag && <div className="pointer-events-none absolute inset-2 z-50 grid place-items-center rounded-xl border-2 border-dashed border-cream bg-ink/80 text-xl font-semibold">Drop audio files to add them to the song</div>}
+      <AddTrackDialog open={adding} onClose={() => setAdding(false)} />
+      <StudioHelp open={help} onClose={() => setHelp(false)} />
     </div>
   )
 }
@@ -89,7 +121,7 @@ function useShortcuts() {
     let octave = 0
     const down = new Map<string, number>()
     const onDown = (e: KeyboardEvent) => {
-      if (typing(e)) return
+      if (typing(e) || document.querySelector('[role="dialog"]')) return
       const mod = e.ctrlKey || e.metaKey
       const k = e.key.toLowerCase()
       const run = (f: () => void) => {
@@ -112,14 +144,16 @@ function useShortcuts() {
       if (e.altKey) return
       if (e.key === ' ') return run(() => daw.toggle())
       if (e.key === 'Home') return run(() => daw.seek(0))
+      if (e.key === 'End') return run(() => daw.seek(projectEnd(daw.state.project)))
       if (e.key === 'Delete' || e.key === 'Backspace') {
         const st = daw.state
+        const clip = st.selectedClip
         if (st.selection.end > st.selection.start) return run(() => daw.deleteSelection(true))
-        if (st.selectedClip) return run(() => daw.deleteClip(st.selectedClip!.track, st.selectedClip!.clip))
+        if (clip) return run(() => daw.deleteClip(clip.track, clip.clip))
         return
       }
       if (e.repeat) return
-      // the note keyboard works on an armed or focused instrument track; elsewhere R records
+      // the note keyboard plays the armed or focused instrument track
       const focus = daw.state.project.tracks.find((t) => t.id === daw.state.focusTrack)
       const live = daw.state.project.tracks.some((t) => t.kind !== 'audio' && t.armed) || (focus && focus.kind !== 'audio')
       if (live && k in KEY_SEMITONES) {
@@ -144,25 +178,4 @@ function useShortcuts() {
       window.removeEventListener('keyup', onUp)
     }
   }, [])
-}
-
-function HowItWorks() {
-  const items: [string, string][] = [
-    ['Record', 'Arm an audio track (●) and press R or the red button. One bar of clicks counts you in. Takes can be up to 30 minutes; use headphones so the speakers do not leak into the microphone.'],
-    ['Instruments', 'Add track → drums, bass, keys, guitars, ukulele, strings, synths… Each writes a part from your chords and has its own editor: a drum grid, a piano roll, or chords and strums.'],
-    ['Play notes', 'With an instrument track selected, play it from a MIDI keyboard or the computer keyboard (A W S E D F T G Y H U J K, Z / X change octave). Press R to record what you play.'],
-    ['Edit', 'Drag across tracks to select a range, then cut, copy, paste, delete, silence or duplicate it. Drag clips to move them, their edges to trim, and the top corners to fade. Alt drags without snapping.'],
-    ['Effects', 'Each track has the looper\'s effect rack (reverb, delay, distortion, EQ, compressor…). Audio clips also have amplify, normalize, fades, reverse and invert on the selection.'],
-    ['Export', 'Song → export the mix, the selection or every track (stems) as WAV, or bounce them to a new audio track. Songs are saved in this browser, recordings included.'],
-  ]
-  return (
-    <div className="card grid gap-3 p-4 text-sm sm:grid-cols-2 lg:grid-cols-3">
-      {items.map(([h, t]) => (
-        <div key={h}>
-          <p className="font-semibold text-amber">{h}</p>
-          <p className="mt-0.5 text-muted">{t}</p>
-        </div>
-      ))}
-    </div>
-  )
 }

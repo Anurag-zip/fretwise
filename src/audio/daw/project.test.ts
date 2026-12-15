@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   clipEnd,
+  clipTitle,
   compatible,
   copyRange,
   defaultGenerator,
@@ -46,6 +47,14 @@ const note = (beat: number, len: number, pitch = 60): MidiNote => ({ id: id(), b
 const notes = (start: number, beats: number, list: MidiNote[]): NoteClip => ({ id: id(), name: 'n', type: 'notes', start, beats, notes: list })
 
 describe('DAW project', () => {
+  it('names generated parts after their chords or groove, and keeps names you gave', () => {
+    const part: NoteClip = { id: 'c', name: 'Part', type: 'notes', start: 0, beats: 4, notes: [], gen: { kind: 'part', chords: 'Am F C G', style: '', seed: 1 } }
+    expect(clipTitle(part)).toBe('Am F C G')
+    expect(clipTitle({ ...part, name: 'Chorus' })).toBe('Chorus')
+    expect(clipTitle({ ...part, gen: undefined })).toBe('Part')
+    expect(clipTitle({ ...part, gen: defaultGenerator({ kind: 'drums', sound: 'acoustic' }) })).not.toBe('Part')
+  })
+
   it('formats time and bars', () => {
     expect(formatTime(65.25)).toBe('1:05.250')
     expect(formatTime(0)).toBe('0:00.000')

@@ -7,10 +7,13 @@ import { Trash2 } from 'lucide-react'
 import { daw } from '../../../audio/daw/engine'
 import { beatsPerBar, noteAt, pitchRange, quantize, transpose, type DawTrack, type MidiNote, type NoteClip, type Project } from '../../../audio/daw/project'
 import { fmt, midiName } from '../../../theory/notes'
-import { dragPointer } from '../hooks'
+import { Slim } from '../controls'
+import { dragPointer, useWidth } from '../hooks'
+import { beatScale } from '../format'
+import { ClipPlayhead } from './EditorShell'
 
-const ROW = 14
-const KEYS_W = 48
+const ROW = 15
+const KEYS_W = 56
 
 const GRIDS: { value: number; label: string }[] = [
   { value: 1, label: '1/4' },
@@ -27,11 +30,14 @@ export default function PianoRoll({ track, clip, p }: { track: DawTrack; clip: N
   const [lo, hi] = pitchRange(track)
   const rows = hi - lo + 1
   const [grid, setGrid] = useState(0.25)
-  const [beatW, setBeatW] = useState(48)
+  // fills the window until you zoom
+  const [zoom, setZoom] = useState<number | null>(null)
   const [sel, setSel] = useState<Set<string>>(new Set())
   const [draft, setDraft] = useState<MidiNote[] | null>(null)
   const [lastLen, setLastLen] = useState(0.5)
   const scroll = useRef<HTMLDivElement>(null)
+  const fit = (useWidth(scroll) - KEYS_W) / Math.max(1, clip.beats)
+  const beatW = zoom ?? Math.max(28, Math.min(160, fit))
   const notes = draft ?? clip.notes
   const width = Math.max(1, clip.beats) * beatW
 
@@ -128,11 +134,10 @@ export default function PianoRoll({ track, clip, p }: { track: DawTrack; clip: N
     commit(notes.filter((n) => !sel.has(n.id)))
     setSel(new Set())
   }
-  const bars = Math.round(clip.beats / beatsPerBar(p))
 
   return (
     <div
-      className="space-y-2 outline-none"
+      className="flex min-h-0 flex-1 flex-col outline-none"
       tabIndex={0}
       onKeyDown={(e) => {
         if ((e.key === 'Delete' || e.key === 'Backspace') && sel.size) {
@@ -147,10 +152,10 @@ export default function PianoRoll({ track, clip, p }: { track: DawTrack; clip: N
         }
       }}
     >
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
-        <label className="flex items-center gap-1 text-muted">
+      <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1.5 border-b border-black/60 px-3 py-2 text-xs text-muted">
+        <label className="flex items-center gap-1.5">
           Grid
-          <select className="rounded-md border border-line bg-panel-2 px-1 py-0.5 text-cream" value={grid} onChange={(e) => setGrid(Number(e.target.value))}>
+          <select className="field py-1" value={grid} onChange={(e) => setGrid(Number(e.target.value))}>
             {GRIDS.map((g) => (
               <option key={g.label} value={g.value}>
                 {g.label}
@@ -158,78 +163,56 @@ export default function PianoRoll({ track, clip, p }: { track: DawTrack; clip: N
             ))}
           </select>
         </label>
-        <button className="chip" onClick={() => applyTo((l) => quantize(l, grid))} title="Snap note starts and lengths to the grid">
+        <button className="opt py-1" onClick={() => applyTo((l) => quantize(l, grid))} title="Snap note starts and lengths to the grid">
           Quantize {selected.length ? 'selected' : 'all'}
         </button>
         <span className="flex items-center gap-1">
-          <span className="text-muted">Transpose</span>
+          <span className="mr-0.5">Transpose</span>
           {[-12, -1, 1, 12].map((d) => (
-            <button key={d} className="chip px-2" onClick={() => applyTo((l) => transpose(l, d, [lo, hi]))} title={Math.abs(d) === 12 ? 'An octave' : 'A semitone'}>
-              {d > 0 ? `+${d}` : d}
+            <button key={d} className="opt px-2 py-1 tabular-nums" onClick={() => applyTo((l) => transpose(l, d, [lo, hi]))} title={`${Math.abs(d) === 12 ? 'An octave' : 'A semitone'} ${d > 0 ? 'up' : 'down'}`}>
+              {d > 0 ? `+${d}` : `−${-d}`}
             </button>
           ))}
         </span>
-        <label className="flex items-center gap-1 text-muted" title="How hard the selected notes are played">
+        <label className="flex items-center gap-1.5">
           Velocity
-          <input type="range" min={0.1} max={1} step={0.05} value={target[0]?.vel ?? 0.8} onChange={(e) => applyTo((l) => l.map((n) => ({ ...n, vel: Number(e.target.value) })))} className="w-20" />
+          <Slim label="Velocity: how hard the notes are played" className="w-20" min={0.1} max={1} step={0.05} value={target[0]?.vel ?? 0.8} onChange={(vel) => applyTo((l) => l.map((n) => ({ ...n, vel })))} />
         </label>
-        <label className="flex items-center gap-1 text-muted">
-          Bars
-          <input
-            type="number"
-            min={1}
-            max={64}
-            className="w-12 rounded-md border border-line bg-panel-2 px-1 py-0.5 text-cream"
-            value={bars}
-            onChange={(e) => {
-              const b = Math.max(1, Math.min(64, Number(e.target.value) || 1))
-              const beats = b * beatsPerBar(p)
-              daw.setClip(track.id, { ...clip, beats, notes: clip.notes.filter((n) => n.beat < beats).map((n) => ({ ...n, len: Math.min(n.len, beats - n.beat) })) })
-            }}
-          />
-        </label>
-        <label className="flex items-center gap-1 text-muted">
+        <label className="flex items-center gap-1.5">
           Zoom
-          <input type="range" min={16} max={160} value={beatW} onChange={(e) => setBeatW(Number(e.target.value))} className="w-20" />
+          <Slim label="Zoom" className="w-20" min={16} max={200} step={1} value={beatW} onChange={setZoom} />
         </label>
-        <button className="chip inline-flex items-center gap-1 disabled:opacity-40" disabled={!sel.size} onClick={removeSelected}>
-          <Trash2 size={11} /> Delete
+        <button className="opt py-1" disabled={!sel.size} onClick={removeSelected}>
+          <Trash2 size={13} /> Delete
         </button>
-        <span className="text-muted">
-          {notes.length} notes{sel.size ? ` · ${sel.size} selected` : ''}
-        </span>
+        <span className="tabular-nums">{sel.size ? `${sel.size} of ${notes.length} selected` : `${notes.length} notes`}</span>
       </div>
 
-      <div ref={scroll} className="flex max-h-80 overflow-y-auto rounded-xl border border-line bg-ink">
-        {/* keyboard */}
-        <div className="sticky left-0 z-10 shrink-0 border-r border-line bg-panel" style={{ width: KEYS_W, height: rows * ROW }}>
-          {Array.from({ length: rows }, (_, i) => {
-            const m = hi - i
-            const black = BLACK.has(m % 12)
-            return (
-              <button
-                key={m}
-                className={`block w-full border-b border-black/30 pr-1 text-right text-[9px] leading-none ${black ? 'bg-ink text-muted' : 'bg-cream/85 text-ink'} hover:bg-amber`}
-                style={{ height: ROW }}
-                onPointerDown={() => daw.audition(track.id, m)}
-                aria-label={`Play ${midiName(m)}`}
-              >
-                {m % 12 === 0 ? fmt(midiName(m)) : ''}
-              </button>
-            )
-          })}
-        </div>
-        {/* grid */}
-        <div className="flex-1 overflow-x-auto">
-          <svg width={width} height={rows * ROW} className="block cursor-crosshair select-none" onPointerDown={onGridDown}>
+      <div ref={scroll} className="min-h-0 flex-1 overflow-auto bg-ink">
+        <div className="relative flex" style={{ width: KEYS_W + width, height: rows * ROW }}>
+          {/* keyboard */}
+          <div className="sticky left-0 z-[6] shrink-0 border-r border-black bg-cream" style={{ width: KEYS_W }}>
+            {Array.from({ length: rows }, (_, i) => {
+              const m = hi - i
+              const black = BLACK.has(m % 12)
+              return (
+                <button key={m} className="group block w-full" style={{ height: ROW }} onPointerDown={() => daw.audition(track.id, m)} tabIndex={-1} aria-label={`Play ${midiName(m)}`}>
+                  <span className={`flex h-full items-center justify-end pr-1.5 text-[10px] leading-none font-semibold text-ink ${black ? 'w-3/5 rounded-r-sm bg-ink group-hover:bg-amber' : `group-hover:bg-amber ${m % 12 === 0 || m % 12 === 5 ? 'border-b border-ink/40' : ''}`}`}>{m % 12 === 0 ? fmt(midiName(m)) : ''}</span>
+                </button>
+              )
+            })}
+          </div>
+          {/* grid */}
+          <svg width={width} height={rows * ROW} className="block shrink-0 cursor-crosshair select-none" onPointerDown={onGridDown}>
             {Array.from({ length: rows }, (_, i) => (
-              <rect key={i} x={0} y={i * ROW} width={width} height={ROW} fill={BLACK.has((hi - i) % 12) ? '#16130f' : '#1d1a16'} />
+              <rect key={i} x={0} y={i * ROW} width={width} height={ROW - 1} fill={BLACK.has((hi - i) % 12) ? '#181512' : '#25211c'} />
             ))}
             {Array.from({ length: Math.ceil(clip.beats / grid) + 1 }, (_, i) => {
               const b = i * grid
               const isBar = Math.abs(b / beatsPerBar(p) - Math.round(b / beatsPerBar(p))) < 1e-6
               const isBeat = Math.abs(b - Math.round(b)) < 1e-6
-              return <line key={i} x1={b * beatW} x2={b * beatW} y1={0} y2={rows * ROW} stroke={isBar ? '#5a5046' : isBeat ? '#3a332b' : '#28231e'} strokeWidth={isBar ? 1.5 : 1} />
+              if (!isBeat && grid * beatW < 7) return null
+              return <line key={i} x1={b * beatW} x2={b * beatW} y1={0} y2={rows * ROW} stroke="var(--color-cream)" strokeOpacity={isBar ? 0.35 : isBeat ? 0.13 : 0.05} />
             })}
             {notes.map((n) => {
               const on = sel.has(n.id)
@@ -237,15 +220,16 @@ export default function PianoRoll({ track, clip, p }: { track: DawTrack; clip: N
               const w = Math.max(4, n.len * beatW - 1)
               return (
                 <g key={n.id} onDoubleClick={() => commit(notes.filter((x2) => x2.id !== n.id))}>
-                  <rect x={x} y={(hi - n.pitch) * ROW + 1} width={w} height={ROW - 2} rx={2} fill={track.color} fillOpacity={0.4 + n.vel * 0.6} stroke={on ? '#efe6d6' : 'rgba(0,0,0,.4)'} strokeWidth={on ? 1.5 : 1} className="cursor-grab" onPointerDown={(e) => onNoteDown(e, n, 'move')} />
-                  <rect x={x + w - 5} y={(hi - n.pitch) * ROW + 1} width={5} height={ROW - 2} fill="transparent" className="cursor-ew-resize" onPointerDown={(e) => onNoteDown(e, n, 'len')} />
+                  <rect x={x} y={(hi - n.pitch) * ROW} width={w} height={ROW - 1} rx={2.5} fill={track.color} fillOpacity={0.4 + n.vel * 0.6} stroke={on ? 'var(--color-cream)' : 'var(--color-ink)'} strokeWidth={on ? 2 : 1} className="cursor-grab" onPointerDown={(e) => onNoteDown(e, n, 'move')} />
+                  <rect x={x + w - 5} y={(hi - n.pitch) * ROW} width={5} height={ROW - 1} fill="transparent" className="cursor-ew-resize" onPointerDown={(e) => onNoteDown(e, n, 'len')} />
                 </g>
               )
             })}
           </svg>
+          <ClipPlayhead clip={clip} p={p} pxPerSecond={beatScale(beatW, p)} offset={KEYS_W} />
         </div>
       </div>
-      <p className="text-[11px] text-muted">Click to add a note (drag to make it longer), drag to move, drag the right edge to resize, double-click to delete. Shift-click selects several; Alt turns off snapping. Click the keys to hear a note.</p>
+      <p className="hidden shrink-0 border-t border-black/60 px-3 py-1.5 text-xs text-muted sm:block">Click to add a note, double-click to delete one. Drag a note to move it, or its right edge to make it longer.</p>
     </div>
   )
 }
